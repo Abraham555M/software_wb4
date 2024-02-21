@@ -20,12 +20,14 @@ class DatabaseSeeder extends Seeder
         $this->call(MeasurementUnitSeeder::class);
         $this->call(ParameterSeeder::class);
         $this->call(SensorModelSeeder::class);
-        
-        
+
+
         $this->call(BlocksSeeder::class);
         $this->call(WF13ES22_Seeder::class);
         $this->call(WF14ES22_Seeder::class);
-        
+
+        $this->call(PersonSeeder::class);
+
         /*
         $this->call(SenderSeeder::class);
         $this->call(UserBlocksSeeder::class);

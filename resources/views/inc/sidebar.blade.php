@@ -1,11 +1,11 @@
 <!--  BEGIN SIDEBAR  -->
 <div class="sidebar-wrapper sidebar-theme">
-        
+
     <nav id="sidebar">
         <div class="shadow-bottom"></div>
 
         <ul class="list-unstyled menu-categories" id="accordionExample">
-            
+
             <li class="menu">
                 <a href="#submenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -22,10 +22,29 @@
                     </li>
                     <li>
                         <a href="javascript:void(0);"> Submenu 2 </a>
-                    </li>                           
+                    </li>
                 </ul>
             </li>
-            
+            <li class="menu">
+                <a href="#cruds" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <div class="">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-airplay"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path><polygon points="12 15 17 21 7 21 12 15"></polygon></svg>
+                        <span>CRUDS</span>
+                    </div>
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </a>
+                <ul class="collapse submenu list-unstyled" id="cruds" data-parent="#accordionExample">
+                    <li>
+                        <a href="{{route('person')}}"> Persona </a>
+                    </li>
+                    <li>
+                        <a href="{{route('slot')}}"> Slot </a>
+                    </li>
+                </ul>
+            </li>
+
             <li class="menu">
                 <a href="#componentes" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -42,10 +61,10 @@
                     </li>
                     <li>
                         <a href="{{route('measurement_unit')}}" > Unidades de Medición </a>
-                    </li>                           
+                    </li>
                     <li>
                         <a href="{{route('parameter')}}" > Parametros </a>
-                    </li>                           
+                    </li>
                     <li>
                         <a href="{{route('sensor_model')}}" > Modelos de Sensor </a>
                     </li>
@@ -70,7 +89,7 @@
                 </a>
             </li>
 
-            
+
             {{-- INICIO DE MENU DE MUESTRA --}}
             @php
                 $category_name = (!empty($category_name))? $category_name : '';
@@ -117,7 +136,7 @@
                     </li>
                     <li class="{{ ($page_name === 'todo-list') ? 'active' : '' }}">
                         <a href="/apps/todoList"> Todo List </a>
-                    </li>                            
+                    </li>
                     <li class="{{ ($page_name === 'notes') ? 'active' : '' }}">
                         <a href="/apps/notes"> Notes </a>
                     </li>
@@ -155,7 +174,7 @@
                     </li>
                     <li class="{{ ($page_name === 'modals') ? 'active' : '' }}">
                         <a href="/components/modals"> Modals </a>
-                    </li>                            
+                    </li>
                     <li class="{{ ($page_name === 'cards') ? 'active' : '' }}">
                         <a href="/components/cards"> Cards </a>
                     </li>
@@ -220,7 +239,7 @@
                     </li>
                     <li class="{{ ($page_name === 'breadcrumbs') ? 'active' : '' }}">
                         <a href="/elements/breadcrumbs"> Breadcrumbs </a>
-                    </li>                            
+                    </li>
                     <li class="{{ ($page_name === 'buttons') ? 'active' : '' }}">
                         <a href="/elements/buttons"> Buttons </a>
                     </li>
@@ -377,10 +396,10 @@
                     </li>
                     <li class="{{ ($page_name === 'maxlength') ? 'active' : '' }}">
                         <a href="/forms/maxlength"> Maxlength </a>
-                    </li>                          
+                    </li>
                     <li class="{{ ($page_name === 'checkbox_radio') ? 'active' : '' }}">
                         <a href="/forms/checkbox_radio"> Checkbox &amp; Radio </a>
-                    </li>                            
+                    </li>
                     <li class="{{ ($page_name === 'switches') ? 'active' : '' }}">
                         <a href="/forms/switches"> Switches </a>
                     </li>
@@ -407,7 +426,7 @@
                     </li>
                 </ul>
             </li>
-            
+
             <li class="menu {{ ($category_name === 'users') ? 'active' : '' }}">
                 <a href="#users" data-active="{{ ($category_name === 'users') ? 'true' : 'false' }}" data-toggle="collapse" aria-expanded="{{ ($category_name === 'users') ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
@@ -459,7 +478,7 @@
                     </li>
                     <li class="{{ ($page_name === 'dashboard') ? 'active' : '' }}">
                         <a href="#pages-error" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"> Error <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg> </a>
-                        <ul class="collapse list-unstyled sub-submenu" id="pages-error" data-parent="#pages"> 
+                        <ul class="collapse list-unstyled sub-submenu" id="pages-error" data-parent="#pages">
                             <li class="{{ ($page_name === 'error404') ? 'active' : '' }}">
                                 <a href="/pages/error_404"> 404 </a>
                             </li>
@@ -580,7 +599,7 @@
             @endif
 
         </ul>
-        
+
     </nav>
 
 </div>

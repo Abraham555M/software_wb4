@@ -28,16 +28,117 @@ class Slot extends Model
         'slot_status',
         'slot_visible',
         'slot_supervise',
-    ];    
+    ];
+    static public function listado_datatable ($columnName, $columnSortOrder, $searchValue, $start, $rowperpage){
+        if($rowperpage < 0){
+            $rowperpage = null;
+        }
+
+        return DB::select(
+            DB::raw("
+                with
+                datos_input as (
+                    select
+                    :skip::int as start,
+                    :rowperpage::int as rowperpage,
+                    :searchvalue::varchar(50) as palabra
+                ),
+                slot_datos as (
+                    select
+					s.slot_id
+					,b.block_name
+					,so.sensor_codename
+					,p.parameter_name
+					,s.up_danger_limit
+					,s.up_risk_limit
+
+					,count(s.slot_id) over() as totalrecords
+					from slot s
+					JOIN sensor so ON s.sensor_id = so.sensor_id
+					JOIN parameter p ON p.parameter_id = s.parameter_id
+					JOIN block b ON b.block_id = s.block_id
+                ),
+                slot_busqueda as (
+                    select p.* , count(slot_id) over() as totalrecordswithfilter
+                    from slot_datos p
+                    cross join datos_input di
+                    where up_danger_limit::text ilike  '%'||di.palabra||'%'
+					or up_risk_limit::text ilike  '%'||di.palabra||'%'
+                ),
+                slot_paginado as (
+                    select
+                    *
+                    from slot_busqueda
+                    order by ".$columnName." ".$columnSortOrder."
+                    offset (select start from datos_input)
+                    limit (select rowperpage from datos_input)
+                )
+                select * from slot_paginado
+            "),
+            ["searchvalue"=>$searchValue, "skip"=> $start, "rowperpage"=>$rowperpage ]
+        );
+    }
+    static public function cambiar_estado($slot_id, $estado){
+        return self::actualizar($slot_id,[
+            "slot_status" => $estado
+        ]);
+    }
+
+    static public function dar_baja ($slot_id){
+        return self::cambiar_estado($slot_id, 0);
+    }
+
+    static public function dar_alta ($slot_id){
+        return self::cambiar_estado($slot_id, 1);
+    }
+
+    static public function actualizar($slot_id, $data){
+        if(empty($slot_id) || empty($data)){
+            return respuesta::error("Datos no validos para realizar el cambio de informacion.");
+        }
+
+        $res = self::where("slot_id", $slot_id)
+                ->update($data);
+
+        if(isset($res)){
+            return respuesta::ok();
+        } else {
+            return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
+    }
+
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($slot_id)
+    {
+        if (empty($slot_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+
+        $bs = self::where("slot_id", $slot_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
 
     static public function get_detalle($slot_id){
         if(empty($slot_id)){
             return respuesta::error("Parametros no validos.");
         }
 
-        $res = DB::select( 
+        $res = DB::select(
             DB::raw('
-                select 
+                select
                     sl.slot_id as id
                     ,sl.block_id as id_block
                     ,sl.sensor_id as id_sensor
@@ -55,7 +156,7 @@ class Slot extends Model
                 from slot sl
                 left join sensor s
                 on sl.sensor_id = s.sensor_id
-                left join sensor_model sm 
+                left join sensor_model sm
                 on sm.sm_id = s.sm_id
                 left join measurement_unit mu
                 on mu.mu_id = sm.mu_id
@@ -80,9 +181,9 @@ class Slot extends Model
             return respuesta::error("Parametros no validos.");
         }
 
-        $res = DB::select( 
+        $res = DB::select(
             DB::raw('
-                select 
+                select
                     sl.slot_id as id
                     ,sl.block_id as id_block
                     ,sl.sensor_id as id_sensor
@@ -102,7 +203,7 @@ class Slot extends Model
                 from slot sl
                 left join sensor s
                 on sl.sensor_id = s.sensor_id
-                left join sensor_model sm 
+                left join sensor_model sm
                 on sm.sm_id = s.sm_id
                 left join measurement_unit mu
                 on mu.mu_id = sm.mu_id
@@ -119,21 +220,6 @@ class Slot extends Model
             return respuesta::ok($res);
         } else {
             return respuesta::error("No se puede obtener la informacion");
-        }
-    }
-
-    static public function get($sensor_id)
-    {
-        if (empty($sensor_id)) {
-            return respuesta::error("Parametros incompletos");
-        }
-
-        $bs = self::where("block_sensors.id_sensor", $sensor_id)
-            ->first();
-        if (isset($bs)) {
-            return respuesta::ok($bs);
-        } else {
-            return respuesta::error("Hubo un problema en la consulta.");
         }
     }
 
@@ -194,8 +280,6 @@ class Slot extends Model
             return respuesta::error("No se encontro el sensor.");
         }
     }
-
-
     static public function list_superviced()
     {
         $result = DB::select(
@@ -223,6 +307,7 @@ class Slot extends Model
         }
     }
 
-    
+
+
 
 }
