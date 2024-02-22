@@ -57,6 +57,9 @@
                     <li>
                         <a href="{{route('sensor')}}"> Sensor </a>
                     </li>
+                    <li>
+                        <a href="{{route('sender')}}"> Sender </a>
+                    </li>
                 </ul>
             </li>
 
