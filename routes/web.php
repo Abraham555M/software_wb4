@@ -25,6 +25,7 @@ use App\Http\Controllers\BlockController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\SlotController;
 use App\Http\Controllers\MeasurementController;
+use App\Http\Controllers\SensorController;
 use App\Models\SenderType;
 
 Route::post('datacwt', [CWTController::class, 'receive']);
@@ -53,6 +54,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/sensor_model', [SensorModelController::class, 'index'])->name('sensor_model');
     Route::get('/person', [PersonController::class, 'index'])->name('person');
     Route::get('/slot', [SlotController::class, 'index'])->name('slot');
+    Route::get('/sensor', [SensorController::class, 'index'])->name('sensor');
 
     // Estaciones
     Route::get('/block', [BlockController::class, 'index'])->name('block');
@@ -157,6 +159,30 @@ Route::group([
     Route::post('dar_baja', [ParameterController::class, 'dar_baja']);
     Route::post('dar_alta', [ParameterController::class, 'dar_alta']);
     Route::post('create', [ParameterController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/sensor',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [SensorController::class, 'lista_ajax']);
+    Route::post('data', [SensorController::class, 'data']);
+    Route::post('update', [SensorController::class, 'update']);
+    Route::post('dar_baja', [SensorController::class, 'dar_baja']);
+    Route::post('dar_alta', [SensorController::class, 'dar_alta']);
+    Route::post('create', [SensorController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/sensor_model',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [SensorModelController::class, 'lista_ajax']);
+    Route::post('data', [SensorModelController::class, 'data']);
+    Route::post('update', [SensorModelController::class, 'update']);
+    Route::post('dar_baja', [SensorModelController::class, 'dar_baja']);
+    Route::post('dar_alta', [SensorModelController::class, 'dar_alta']);
+    Route::post('create', [SensorModelController::class, 'create']);
 });
 
 if(ENV("APP_DEBUG")){
