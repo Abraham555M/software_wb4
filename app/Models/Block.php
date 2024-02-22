@@ -19,10 +19,10 @@ class Block extends Model
         if(empty($user_id)){
             return respuesta::error("Parametros no validos.");
         }
-        
-        $res = DB::select( 
+
+        $res = DB::select(
             DB::raw("
-                select 
+                select
                     b.block_id as id
                     ,b.block_codename
                     ,b.block_name
@@ -83,7 +83,7 @@ class Block extends Model
                                 "block_config as config"
                             )->first();
         }
-        
+
         if(isset($estacion)){
             $sensores = Slot::where("block_id", $estacion_id)
                         ->where('slot_status', 1)
@@ -141,9 +141,9 @@ class Block extends Model
 
     static public function update_last_connection($sender_id){
         if(empty($sender_id)){
-         return respuesta::error("Parametros no validos.");   
+         return respuesta::error("Parametros no validos.");
         }
-        
+
         $res = self::leftJoin("sender_block as sb", "sb.block_id", "block.block_id" )
                 ->where("sb.sender_id", $sender_id)
                 ->where("sb.sb_status", 1)
@@ -160,28 +160,28 @@ class Block extends Model
         if(empty($user_id) || empty($sm_id) || empty($fecha_inicio) || empty($fecha_fin)){
             return respuesta::error("Parametros no validos.");
         }
-        
-        $res = DB::select( 
+
+        $res = DB::select(
             DB::raw("
                 with
                 datos_input as (
-                    select 
+                    select
                         :fecha_inicio::date as fecha_inicio
                         ,:fecha_fin::date as fecha_fin
                         ,:user_id::int as user_id
                         ,:sm_id::int as sm_id
                 ),
                 fechas as(
-                    select 
+                    select
                         t.dia
                     from datos_input di
                     ,generate_series(di.fecha_inicio,di.fecha_fin,'1 day') as t(dia)
                 ),
                 data_slot as(
                     select distinct
-                        
+
                         sl.slot_id
-                        
+
                     from datos_input di
                     left join user_block ub
                     on ub.user_id = di.user_id
@@ -206,7 +206,7 @@ class Block extends Model
                     left join measurement m
                         on f.dia=(m.measurement_date::date)
                         and m.slot_id = ds.slot_id--45
-                
+
                 ),
                 datos_agrupados as(
                     select distinct
@@ -235,7 +235,7 @@ class Block extends Model
             $rowperpage = null;
         }
 
-        return DB::select( 
+        return DB::select(
             DB::raw("
                 with
                 datos_input as (
@@ -251,13 +251,8 @@ class Block extends Model
                     ,b.block_codename
                     ,b.block_name
                     ,b.block_serial
-                    ,b.parent_block_id
-                    ,b.block_canvas_order
                     ,b.block_longitude
                     ,b.block_latitude
-                    ,b.block_description
-                    ,b.block_max_time_offline
-                    ,b.block_reporting_period
                     ,b.block_status
                     ,count(b.block_id) over() as totalrecords
                     from block b
@@ -269,7 +264,6 @@ class Block extends Model
                     where block_codename ilike  '%'||di.palabra||'%'
                     or block_name ilike  '%'||di.palabra||'%'
                     or block_serial ilike  '%'||di.palabra||'%'
-                    or block_description ilike  '%'||di.palabra||'%'
                 ),
                 block_paginado as (
                     select
@@ -309,7 +303,6 @@ class Block extends Model
     }
 
     static public function cambiar_estado($block_id, $estado){
-        
 
         return self::actualizar($block_id,[
             "block_status" => $estado

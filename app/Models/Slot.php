@@ -51,7 +51,7 @@ class Slot extends Model
 					,p.parameter_name
 					,s.up_danger_limit
 					,s.up_risk_limit
-
+                    ,s.slot_status
 					,count(s.slot_id) over() as totalrecords
 					from slot s
 					JOIN sensor so ON s.sensor_id = so.sensor_id

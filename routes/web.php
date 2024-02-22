@@ -24,6 +24,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BlockController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\SlotController;
+use App\Http\Controllers\MeasurementController;
 use App\Models\SenderType;
 
 Route::post('datacwt', [CWTController::class, 'receive']);
@@ -46,6 +47,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/logs', [LogController::class, 'index'])->name('logs');
     Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios');
     Route::get('/sender_type', [SenderTypeController::class, 'index'])->name('sender_type');
+    Route::get('/measurement', [MeasurementController::class, 'index'])->name('measurement');
     Route::get('/measurement_unit', [MeasurementUnitController::class, 'index'])->name('measurement_unit');
     Route::get('/parameter', [ParameterController::class, 'index'])->name('parameter');
     Route::get('/sensor_model', [SensorModelController::class, 'index'])->name('sensor_model');
@@ -53,7 +55,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/slot', [SlotController::class, 'index'])->name('slot');
 
     // Estaciones
-    Route::get('/block', [SensorModelController::class, 'index'])->name('block');
+    Route::get('/block', [BlockController::class, 'index'])->name('block');
 
     Route::get('/lista_sender_request_ajax', [LogController::class, 'lista_sender_request_ajax']);
     Route::get('/lista_user_ajax', [UserController::class, 'lista_user_ajax']);
@@ -120,6 +122,18 @@ Route::group([
     Route::post('dar_baja', [SlotController::class, 'dar_baja']);
     Route::post('dar_alta', [SlotController::class, 'dar_alta']);
     Route::post('create', [SlotController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/measurement',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [MeasurementController::class, 'lista_ajax']);
+    Route::post('data', [MeasurementController::class, 'data']);
+    Route::post('update', [MeasurementController::class, 'update']);
+    Route::post('dar_baja', [MeasurementController::class, 'dar_baja']);
+    Route::post('dar_alta', [MeasurementController::class, 'dar_alta']);
+    Route::post('create', [MeasurementController::class, 'create']);
 });
 
 if(ENV("APP_DEBUG")){

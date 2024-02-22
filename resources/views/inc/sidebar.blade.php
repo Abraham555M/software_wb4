@@ -42,6 +42,12 @@
                     <li>
                         <a href="{{route('slot')}}"> Slot </a>
                     </li>
+                    <li>
+                        <a href="{{route('block')}}"> Block </a>
+                    </li>
+                    <li>
+                        <a href="{{route('measurement')}}"> Measurement </a>
+                    </li>
                 </ul>
             </li>
 
