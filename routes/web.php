@@ -135,6 +135,29 @@ Route::group([
     Route::post('dar_alta', [MeasurementController::class, 'dar_alta']);
     Route::post('create', [MeasurementController::class, 'create']);
 });
+Route::group([
+    'prefix' => 'crud/measurement_unit',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [MeasurementUnitController::class, 'lista_ajax']);
+    Route::post('data', [MeasurementUnitController::class, 'data']);
+    Route::post('update', [MeasurementUnitController::class, 'update']);
+    Route::post('dar_baja', [MeasurementUnitController::class, 'dar_baja']);
+    Route::post('dar_alta', [MeasurementUnitController::class, 'dar_alta']);
+    Route::post('create', [MeasurementUnitController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/parameter',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [ParameterController::class, 'lista_ajax']);
+    Route::post('data', [ParameterController::class, 'data']);
+    Route::post('update', [ParameterController::class, 'update']);
+    Route::post('dar_baja', [ParameterController::class, 'dar_baja']);
+    Route::post('dar_alta', [ParameterController::class, 'dar_alta']);
+    Route::post('create', [ParameterController::class, 'create']);
+});
 
 if(ENV("APP_DEBUG")){
 

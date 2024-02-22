@@ -37,7 +37,7 @@
                 </a>
                 <ul class="collapse submenu list-unstyled" id="cruds" data-parent="#accordionExample">
                     <li>
-                        <a href="{{route('person')}}"> Persona </a>
+                        <a href="{{route('person')}}"> Person </a>
                     </li>
                     <li>
                         <a href="{{route('slot')}}"> Slot </a>
@@ -47,6 +47,12 @@
                     </li>
                     <li>
                         <a href="{{route('measurement')}}"> Measurement </a>
+                    </li>
+                    <li>
+                        <a href="{{route('measurement_unit')}}"> Measurement Unit </a>
+                    </li>
+                    <li>
+                        <a href="{{route('parameter')}}"> Parameter </a>
                     </li>
                 </ul>
             </li>

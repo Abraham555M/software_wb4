@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('titulo','USUARIOS')
+@section('titulo','PARAMETER')
 
-@include("pages.usuarios.index.script")
-@include("pages.usuarios.index.head")
+@include("pages.parameter.index.script")
+@include("pages.parameter.index.head")
 
 @section('content')
 
@@ -24,13 +24,13 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Rol</th>
+                                    <th>Nombre Clave</th>
+                                    <th>Nombre</th>
+                                    <th>Descripcion</th>
                                     <th>Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                     </div>
@@ -41,6 +41,6 @@
 
     </div>
 
-    @include("pages.usuarios.componentes.modal");
+    @include("pages.parameter.componentes.modal");
 
 @endsection
