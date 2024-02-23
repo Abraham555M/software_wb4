@@ -11,7 +11,6 @@ use App\Models\Request;
 
 class Person extends Model
 {
-
     protected $table = 'person';
     protected $primaryKey = 'person_id';
 
