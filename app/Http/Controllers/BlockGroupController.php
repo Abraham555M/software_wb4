@@ -94,19 +94,19 @@ class BlockGroupController extends Controller
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
 
-        $block_group_id  = $request->input("block_group_id ", 0);
+        $block_group_id  = $request->input("block_group_id", 0);
 
         return BlockGroup::dar_baja($block_group_id );
     }
 
     public function dar_alta (Request $request){
         $user_request = Auth::guard('web')->user();
-        if( $user_request["psis_rol_usuario"] != '000023' ){
+        if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
 
-        $block_group_id  = $request->input("block_group_id ", 0);
+        $block_group_id  = $request->input("block_group_id", 0);
 
-        return BlockGroup::dar_alta($block_group_id );
+        return BlockGroup::dar_alta($block_group_id);
     }
 }

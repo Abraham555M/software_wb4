@@ -17,7 +17,7 @@ class BlockGroup extends Model
         'block_group_name',
         'user_id_owner',
         'block_group_contador',
-        'block_group_status',
+        'block_group_status'
     ];
     static public function listado_datatable ($columnName, $columnSortOrder, $searchValue, $start, $rowperpage){
         if($rowperpage < 0){

@@ -60,6 +60,9 @@
                     <li>
                         <a href="{{route('sender')}}"> Sender </a>
                     </li>
+                    <li>
+                        <a href="{{route('block_group')}}"> Block Group </a>
+                    </li>
                 </ul>
             </li>
 

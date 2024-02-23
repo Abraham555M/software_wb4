@@ -27,7 +27,7 @@ class BlockGroupSeeder extends Seeder
                 'block_group_name' => 'PRUEBAS DTU',
                 'user_id_owner' => 2,
                 'block_group_contador' => 5,
-                'block_group_status' => 1,
+                'block_group_status' => 0,
                 'created_at' => $now,
                 'updated_at' => $now
             ],[
