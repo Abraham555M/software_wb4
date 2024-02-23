@@ -28,6 +28,7 @@ use App\Http\Controllers\MeasurementController;
 use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SenderController;
 use App\Http\Controllers\BlockGroupController;
+use App\Http\Controllers\SenderBlockController;
 use App\Models\SenderType;
 
 Route::post('datacwt', [CWTController::class, 'receive']);
@@ -59,6 +60,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/sensor', [SensorController::class, 'index'])->name('sensor');
     Route::get('/sender', [SenderController::class, 'index'])->name('sender');
     Route::get('/block_group', [BlockGroupController::class, 'index'])->name('block_group');
+    Route::get('/sender_block', [SenderBlockController::class, 'index'])->name('sender_block');
 
     // Estaciones
     Route::get('/block', [BlockController::class, 'index'])->name('block');
@@ -211,6 +213,18 @@ Route::group([
     Route::post('dar_baja', [BlockGroupController::class, 'dar_baja']);
     Route::post('dar_alta', [BlockGroupController::class, 'dar_alta']);
     Route::post('create', [BlockGroupController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/sender_block',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [SenderBlockController::class, 'lista_ajax']);
+    Route::post('data', [SenderBlockController::class, 'data']);
+    Route::post('update', [SenderBlockController::class, 'update']);
+    Route::post('dar_baja', [SenderBlockController::class, 'dar_baja']);
+    Route::post('dar_alta', [SenderBlockController::class, 'dar_alta']);
+    Route::post('create', [SenderBlockController::class, 'create']);
 });
 
 if(ENV("APP_DEBUG")){

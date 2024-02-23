@@ -63,6 +63,12 @@
                     <li>
                         <a href="{{route('block_group')}}"> Block Group </a>
                     </li>
+                    <li>
+                        <a href="{{route('sensor_model')}}"> Sensor Model </a>
+                    </li>
+                    <li>
+                        <a href="{{route('sender_block')}}"> Sender Block </a>
+                    </li>
                 </ul>
             </li>
 

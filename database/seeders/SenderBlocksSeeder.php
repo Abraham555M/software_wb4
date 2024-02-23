@@ -4,7 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use DB;
+use Illuminate\Support\Facades\DB;
+use App\Models\Person;
+
 
 class SenderBlocksSeeder extends Seeder
 {
@@ -20,6 +22,8 @@ class SenderBlocksSeeder extends Seeder
                 // 'sb_id' => 1,
                 'block_id' => 4,
                 'sender_id' => 1,
+                'sb_date_start' => '02/05/22',
+                'sb_date_finish' => '02/05/25',
                 'sb_status' => 1,
             ]
         ]);
