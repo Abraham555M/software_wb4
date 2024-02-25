@@ -17,11 +17,11 @@ class UserController extends Controller
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
 
-        return View::make('pages.usuarios.index.content')
+        return View::make('pages.user_table.index.content')
             ->with("psis_user_roles", $user_roles);
     }
 
-    public function lista_user_ajax (Request $request){
+    public function lista_ajax (Request $request){
         ## Read value
         $draw = $request->get('draw');
         $start = $request->get("start");
@@ -36,7 +36,7 @@ class UserController extends Controller
         $columnName = $columnName_arr[$columnIndex]['data']; // Column name
         $columnSortOrder = $order_arr[0]['dir']; // asc or desc
         $searchValue = (is_null($search_arr['value'])) ? '' : $search_arr['value']; // Search value
-        
+
         $lista = User::listado_datatable($columnName, $columnSortOrder, $searchValue, $start, $rowperpage );
 
         $totalRecords = (count($lista)>0)? $lista[0]->totalrecords: 0;
@@ -58,19 +58,19 @@ class UserController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        
+
         $user_id = $request->input("user_id", 0);
 
         return User::get($user_id);
 
     }
 
-    public function create (Request $request){
+/*    public function create (Request $request){
         $user_request = Auth::guard('web')->user();
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        
+
         try {
             $validatedData = $request->validate([
                 'name' => 'required|min:4',
@@ -94,18 +94,18 @@ class UserController extends Controller
         }
 
         $data_request = $request->only(['name', 'user_email', 'psis_user_role']);
-        
+
         $data_request["name"] = strtolower($data_request['name']);
         $data_request["user_email"] = strtolower($data_request['user_email']);
-        
+
         $data_request["password"] = Hash::make($request->input("password"));
 
-        return respuesta::ok($data_request);    
+        return respuesta::ok($data_request);
     }
 
     public function update (Request $request){
         $user_request = Auth::guard('web')->user();
-        
+
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
@@ -138,7 +138,7 @@ class UserController extends Controller
 
         return User::actualizar($user_id, $data_request);
     }
-
+*/
     public function dar_baja (Request $request){
         $user_request = Auth::guard('web')->user();
         if( $user_request["psis_user_role"] != '000023' ){
@@ -146,7 +146,7 @@ class UserController extends Controller
         }
 
         $user_id = $request->input("user_id", 0);
-        
+
         return User::dar_baja($user_id);
     }
 
@@ -157,7 +157,7 @@ class UserController extends Controller
         }
 
         $user_id = $request->input("user_id", 0);
-        
+
         return User::dar_alta($user_id);
     }
 }

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class SenderRequest extends Model
 {
     use HasFactory;
-    
+
     protected $primaryKey = "sr_id";
     protected $table = "sender_request";
     protected $fillable = [
@@ -30,7 +30,7 @@ class SenderRequest extends Model
             $rowperpage = null;
         }
 
-        return DB::select( 
+        return DB::select(
             DB::raw("
                 with
                 datos_input as (
@@ -43,11 +43,11 @@ class SenderRequest extends Model
                     select count(sr.sr_id) as totalrecords from sender_request sr
                 ),
                 request_busqueda as (
-                    select sr.* 
+                    select sr.*
                     , count(sr_id) over() as totalrecordswithfilter
                     from sender_request sr
                     cross join datos_input di
-                    where 
+                    where
                     sender_serial ilike  '%'||di.palabra||'%'
                     or
                     sr_content_request ilike '%'||di.palabra||'%'
@@ -65,6 +65,81 @@ class SenderRequest extends Model
             "),
             ["searchvalue"=>$searchValue, "skip"=> $start, "rowperpage"=>$rowperpage ]
         );
+    }
+    static public function listado_datatable_p ($columnName, $columnSortOrder, $searchValue, $start, $rowperpage){
+        if($rowperpage < 0){
+            $rowperpage = null;
+        }
+
+        return DB::select(
+            DB::raw("
+                with
+                datos_input as (
+                    select
+                    :skip::int as start,
+                    :rowperpage::int as rowperpage,
+                    :searchvalue::varchar(50) as palabra
+                ),
+				sender_request_datos as (
+                    select
+					sr.sr_id
+					,s.sender_serial
+					,sr.sr_user_agent
+					,sr.sr_datetime_sender
+					,sr.sr_header
+					,sr.psis_sr_status
+					,count(sr.sr_id) over() as totalrecords
+					from sender_request sr
+					JOIN sender s ON s.sender_id = sr.sender_id
+				),
+                sender_request_busqueda as (
+                    select p.* , count(sr_id) over() as totalrecordswithfilter
+                    from sender_request_datos p
+                    cross join datos_input di
+                    where sr_user_agent::text ilike  '%'||di.palabra||'%'
+					or sr_datetime_sender::text ilike  '%'||di.palabra||'%'
+					or sr_header::text ilike  '%'||di.palabra||'%'
+                ),
+                sender_request_paginado as (
+                    select
+                    *
+                    from sender_request_busqueda
+                    --order by ".$columnName." ".$columnSortOrder."
+                    offset (select start from datos_input)
+                    limit (select rowperpage from datos_input)
+                )
+                select * from sender_request_paginado
+            "),
+            ["searchvalue"=>$searchValue, "skip"=> $start, "rowperpage"=>$rowperpage ]
+        );
+    }
+    static public function cambiar_estado($sr_id, $estado){
+        return self::actualizar($sr_id,[
+            "psis_sr_status" => $estado
+        ]);
+    }
+
+    static public function dar_baja ($sr_id){
+        return self::cambiar_estado($sr_id, 0);
+    }
+
+    static public function dar_alta ($sr_id){
+        return self::cambiar_estado($sr_id, 1);
+    }
+
+    static public function actualizar($sr_id, $data){
+        if(empty($sr_id) || empty($data)){
+            return respuesta::error("Datos no validos para realizar el cambio de informacion.");
+        }
+
+        $res = self::where("sr_id", $sr_id)
+                ->update($data);
+
+        if(isset($res)){
+            return respuesta::ok();
+        } else {
+            return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
     }
 
 }

@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
         $this->call(PersonSeeder::class);
         $this->call(BlockGroupSeeder::class);
         $this->call(SenderBlocksSeeder::class);
+        $this->call(SenderRequestSeeder::class);
 
         /*
         $this->call(SenderSeeder::class);

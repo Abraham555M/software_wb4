@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use App\Models\Person;
+use App\Models\SenderBlock;
 
 
 class SenderBlocksSeeder extends Seeder
@@ -17,6 +17,10 @@ class SenderBlocksSeeder extends Seeder
      */
     public function run()
     {
+        $now = date("Y-m-d h:i:s");
+        // https://bcrypt-generator.com/
+        SenderBlock::truncate();
+
         DB::table('sender_block')->insert([
             [
                 // 'sb_id' => 1,

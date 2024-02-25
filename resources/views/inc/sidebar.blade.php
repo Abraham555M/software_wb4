@@ -69,6 +69,12 @@
                     <li>
                         <a href="{{route('sender_block')}}"> Sender Block </a>
                     </li>
+                    <li>
+                        <a href="{{route('sensor_sender')}}"> Sensor Sender </a>
+                    </li>
+                    <li>
+                        <a href="{{route('sender_type')}}"> Sender Type </a>
+                    </li>
                 </ul>
             </li>
 

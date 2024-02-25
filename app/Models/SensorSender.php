@@ -80,11 +80,10 @@ class SensorSender extends Model
 
 				),
                 sensor_sender_busqueda as (
-                    select p.* , count(sb_id) over() as totalrecordswithfilter
+                    select p.* , count(ss_id) over() as totalrecordswithfilter
                     from sensor_sender_datos p
                     cross join datos_input di
-                    where sb_date_start::text ilike  '%'||di.palabra||'%'
-					or sb_date_finish::text ilike  '%'||di.palabra||'%'
+                    where ss_channel::text ilike  '%'||di.palabra||'%'
                 ),
                 sensor_sender_paginado as (
                     select

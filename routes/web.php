@@ -29,6 +29,10 @@ use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SenderController;
 use App\Http\Controllers\BlockGroupController;
 use App\Http\Controllers\SenderBlockController;
+use App\Http\Controllers\SensorSenderController;
+use App\Http\Controllers\SenderRequestController;
+use App\Http\Controllers\UserBlockController;
+
 use App\Models\SenderType;
 
 Route::post('datacwt', [CWTController::class, 'receive']);
@@ -61,6 +65,10 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/sender', [SenderController::class, 'index'])->name('sender');
     Route::get('/block_group', [BlockGroupController::class, 'index'])->name('block_group');
     Route::get('/sender_block', [SenderBlockController::class, 'index'])->name('sender_block');
+    Route::get('/sensor_sender', [SensorSenderController::class, 'index'])->name('sensor_sender');
+    Route::get('/sender_request', [SenderRequestController::class, 'index'])->name('sender_request');
+    Route::get('/user', [UserController::class, 'index'])->name('user');
+    Route::get('/user_block', [UserBlockController::class, 'index'])->name('user_block');
 
     // Estaciones
     Route::get('/block', [BlockController::class, 'index'])->name('block');
@@ -80,6 +88,7 @@ Route::group([
     Route::post('dar_baja', [UserController::class, 'dar_baja']);
     Route::post('dar_alta', [UserController::class, 'dar_alta']);
     Route::post('create', [UserController::class, 'create']);
+     Route::get('lista_ajax', [UserController::class, 'lista_ajax']);
 });
 
 Route::group([
@@ -227,6 +236,41 @@ Route::group([
     Route::post('create', [SenderBlockController::class, 'create']);
 });
 
+Route::group([
+    'prefix' => 'crud/sensor_sender',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [SensorSenderController::class, 'lista_ajax']);
+    Route::post('data', [SensorSenderController::class, 'data']);
+    Route::post('update', [SensorSenderController::class, 'update']);
+    Route::post('dar_baja', [SensorSenderController::class, 'dar_baja']);
+    Route::post('dar_alta', [SensorSenderController::class, 'dar_alta']);
+    Route::post('create', [SensorSenderController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/sender_request',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [SenderRequestController::class, 'lista_ajax']);
+    Route::post('data', [SenderRequestController::class, 'data']);
+    Route::post('update', [SenderRequestController::class, 'update']);
+    Route::post('dar_baja', [SenderRequestController::class, 'dar_baja']);
+    Route::post('dar_alta', [SenderRequestController::class, 'dar_alta']);
+    Route::post('create', [SenderRequestController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/user_block',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [UserBlockController::class, 'lista_ajax']);
+    Route::post('data', [UserBlockController::class, 'data']);
+    Route::post('update', [UserBlockController::class, 'update']);
+    Route::post('dar_baja', [UserBlockController::class, 'dar_baja']);
+    Route::post('dar_alta', [UserBlockController::class, 'dar_alta']);
+    Route::post('create', [UserBlockController::class, 'create']);
+});
 if(ENV("APP_DEBUG")){
 
     Route::middleware(["auth:web"])->group(function(){
