@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use App\Http\Controllers\respuesta;
 use App\Models\Sensor;
+use App\Models\SensorModel;
 use App\Models\ParameterSystem;
 use Illuminate\Validation\ValidationException;
 
@@ -15,9 +16,11 @@ class SensorController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
+        $sensor_model_list = SensorModel::lista_sensor_model();
 
         return View::make('pages.sensor.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_user_roles", $user_roles)
+            ->with("lista_sensor_model", $sensor_model_list);
     }
 
     public function lista_ajax (Request $request){
@@ -57,11 +60,9 @@ class SensorController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sensor_id= $request->input("sensor_id", 0);
 
         return Sensor::get($sensor_id);
-
     }
 
     public function dar_baja (Request $request){
@@ -69,7 +70,6 @@ class SensorController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sensor_id = $request->input("sensor_id", 0);
 
         return Sensor::dar_baja($sensor_id);
@@ -80,9 +80,46 @@ class SensorController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sensor_id = $request->input("sensor_id", 0);
 
         return Sensor::dar_alta($sensor_id);
+    }
+
+    public function create (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        /*
+        try {
+            $validatedData = $request->validate([
+            ]);
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }*/
+        $data_request = $request->only(['sm_id', 'sensor_codename', 'sensor_serial']);
+        $data_request["sensor_status"] = 1;
+
+        return Sensor::crear($data_request);
+    }
+
+    public function update (Request $request){
+        $user_request = Auth::guard('web')->user();
+
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        /*
+        try {
+            $validatedData = $request->validate([
+            ]);
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }
+        */
+        $sensor_id= $request->input("sensor_id", 0);
+        $data_request = $request->only(['sm_id', 'sensor_codename', 'sensor_serial']);
+
+        return Sensor::actualizar($sensor_id, $data_request);
     }
 }

@@ -6,6 +6,9 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Sensor",
         fields: [
+            "sm_id",
+            "sensor_codename",
+            "sensor_serial"
         ],
         create_requiere : [],
         pk: "sensor_id",
@@ -19,28 +22,11 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == password_confirmation){
-            return true;
-        }
-
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        return true;
     }
 
     crud.validation_before_update = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == "" && password_confirmation == ""){
-            return true;
-        }
-
-        if(password == password_confirmation){
-            return true
-        }
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

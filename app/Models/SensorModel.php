@@ -104,4 +104,16 @@ class SensorModel extends Model
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
     }
+
+    static public function lista_sensor_model(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                sm_id,
+                sm_name
+            FROM sensor_model;
+            "),
+            [ ]
+        );
+    }
 }

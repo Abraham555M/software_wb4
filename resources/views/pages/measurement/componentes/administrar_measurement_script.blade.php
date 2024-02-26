@@ -9,7 +9,6 @@ $(document).ready(function() {
             "sensor_id",
             "measurement_date",
             "measurement_value",
-            "measurement_status"
         ],
         create_requiere : [],
         pk: "measurement_id",

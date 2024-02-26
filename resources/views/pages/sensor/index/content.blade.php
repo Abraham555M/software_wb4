@@ -24,9 +24,9 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Nombre Clave</th>
-                                    <th>Numero de serie</th>
+                                    <th>Name</th>
+                                    <th>Sensor Codename</th>
+                                    <th>Serial</th>
                                     <th>Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
