@@ -6,6 +6,14 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "SLOT",
         fields: [
+            "block_id",
+            "sensor_id",
+            "parameter_id",
+            "up_danger_limit",
+            "up_risk_limit",
+            "down_risk_limit",
+            "down_danger_limit",
+            "psis_monitoring_status"
         ],
         create_requiere : [],
         pk: "slot_id",

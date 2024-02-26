@@ -12,64 +12,102 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id="block-list">
                         <div class="form-group">
-                            <label>Nombre de usuario *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="text" class="form-control" id="name" name="name">
-                            </div>
+                            <label>Name Block *</label>
+                            <select class="form-control" name="block_id" id="block_id">
+                                <option value="" disabled>Elije un block</option>
+                                @foreach ($lista_bloques as $key => $p)
+                                <option value="{{$p->block_id}}" >{{$p->block_name}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
+
+                    <div class="col-12 col-md-6" id="sensor-list">
+                        <div class="form-group">
+                            <label>Name Sensor *</label>
+                            <select class="form-control" name="sensor_id" id="sensor_id">
+                                <option value="" disabled>Elije un sensor</option>
+                                @foreach ($lista_sensor as $key => $p)
+                                <option value="{{$p->sensor_id}}" >{{$p->sensor_codename}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6" id="parameter-list">
+                        <div class="form-group">
+                            <label>Name Parameter *</label>
+                            <select class="form-control" name="parameter_id" id="parameter_id">
+                                <option value="" disabled>Elije un parameter</option>
+                                @foreach ($lista_parameter as $key => $p)
+                                <option value="{{$p->parameter_id}}" >{{$p->parameter_name}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Correo electrónico *</label>
+                            <label>Up Danger Limit *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5">@</span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="user-email" name="name">
+                                <input type="ext" class="form-control" id="up_danger_limit" name="up_danger_limit">
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Rol *</label>
-                            <select class="form-control" name="user_rol" id="user_rol">
+                            <label>Up Risk Limit</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="up_risk_limit" name="up_risk_limit">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Down Risk Limit</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="down_risk_limit" name="down_risk_limit">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Down Ranger Limit</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="down_danger_limit" name="down_danger_limit">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Monithoring Status *</label>
+                            <select class="form-control" name="psis_monitoring_status" id="psis_monitoring_status">
                                 <option value="" disabled>Elije un rol</option>
-                                @foreach ($psis_user_roles as $key => $rol)
+                                @foreach ($psis_monitoring_status as $key => $rol)
                                 <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
 
-                    <div class="col-12 col-md-4">
-                        <div class="form-group">
-                            <label>Contraseña *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
-                                </div>
-                                <input type="password" class="form-control" id="password" name="name">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4">
-                        <div class="form-group">
-                            <label>Confirmación Contraseña</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
-                                </div>
-                                <input type="password" class="form-control" id="password_confirm" name="name">
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </form>
             <div class="row">

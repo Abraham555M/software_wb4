@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titulo','PERSONA')
+@section('titulo','SLOT')
 
 @include("pages.slot.index.script")
 @include("pages.slot.index.head")
@@ -21,18 +21,21 @@
                     <div class="widget-content">
                         <div class="table-responsive">
                             <table id="tabla_lista" class="table table-bordered mb-4">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Nombre Estación</th>
-                                    <th>Codigo Sensor</th>
-                                    <th>Parametro</th>
-                                    <th>Limite alto</th>
-                                    <th>Limite bajo</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
-                                </tr>
-                            </thead>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Block Name</th>
+                                        <th>Sensor Codename</th>
+                                        <th>Parameter name</th>
+                                        <th>Up Danger Limit</th>
+                                        <th>Up Risk Limit</th>
+                                        <th>Down Risk Limit</th>
+                                        <th>Down Danger Limit</th>
+                                        <th>Monithoring Status</th>
+                                        <th>Estado</th>
+                                        <th>Opciones</th>
+                                    </tr>
+                                </thead>
                             </table>
                         </div>
                     </div>

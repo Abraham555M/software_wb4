@@ -88,6 +88,9 @@
                 { data: 'parameter_name' },
                 { data: 'up_danger_limit' },
                 { data: 'up_risk_limit' },
+                { data: 'down_risk_limit' },
+                { data: 'down_danger_limit' },
+                { data: 'psis_value' },
                 {
                     data: 'slot_status',
                     render: function( data, type, row ) {

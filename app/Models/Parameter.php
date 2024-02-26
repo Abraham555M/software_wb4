@@ -96,6 +96,16 @@ class Parameter extends Model
         }
     }
 
-
+    static public function lista_parameter(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            parameter_id,
+            parameter_name
+            FROM parameter;
+            "),
+            [ ]
+        );
+    }
 
 }
