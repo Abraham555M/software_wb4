@@ -83,12 +83,13 @@
             ],
             columns: [
                 { data: 'block_id' },
-                { data: 'psis_block_type' },
+                { data: 'psis_value' },
                 { data: 'block_codename' },
                 { data: 'block_name' },
                 { data: 'block_serial' },
                 { data: 'block_longitude' },
                 { data: 'block_latitude' },
+                { data: 'block_description' },
                 {
                     data: 'block_status',
                     render: function( data, type, row ) {

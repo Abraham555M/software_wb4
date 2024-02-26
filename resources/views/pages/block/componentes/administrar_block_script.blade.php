@@ -6,27 +6,13 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Block",
         fields: [
-            "name",
-            {
-                name: "psis_user_role",
-                id_field: "user_rol"
-            },
-            {
-                name: "user_email",
-                id_field: "user-email",
-                requiere_create: true,
-                requiere_update: false,
-            },
-            {
-                name: "password",
-                requiere_create: true,
-                requiere_update: false,
-            },
-            {
-                name: "password_confirmation",
-                send: false,
-                requiere: false
-            }
+            "psis_block_type",
+            "block_codename",
+            "block_name",
+            "block_serial",
+            "block_longitude",
+            "block_latitude",
+            "block_description"
         ],
         create_requiere : [],
         pk: "block_id",
@@ -44,7 +30,7 @@ $(document).ready(function() {
     }
 
     crud.validation_before_update = function(){
-        return truen
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

@@ -24,12 +24,13 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Tipo</th>
-                                    <th>Nombre Clave</th>
-                                    <th>Nombre</th>
+                                    <th>Block Type</th>
+                                    <th>Codename</th>
+                                    <th>Name</th>
                                     <th>Serial</th>
-                                    <th>Longitud</th>
-                                    <th>Latitud</th>
+                                    <th>Longitude</th>
+                                    <th>Latitude</th>
+                                    <th>Descrition</th>
                                     <th>Estado</th>
                                     <th>Opciones</th>
                                 </tr>

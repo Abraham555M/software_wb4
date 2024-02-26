@@ -51,12 +51,16 @@ class Slot extends Model
 					,p.parameter_name
 					,s.up_danger_limit
 					,s.up_risk_limit
+				   	,s.down_risk_limit
+				   	,s.down_danger_limit
+				   	,ps.psis_value
                     ,s.slot_status
 					,count(s.slot_id) over() as totalrecords
 					from slot s
 					JOIN sensor so ON s.sensor_id = so.sensor_id
 					JOIN parameter p ON p.parameter_id = s.parameter_id
 					JOIN block b ON b.block_id = s.block_id
+				   	JOIN parameter_system ps ON ps.psis_code = s.psis_monitoring_status
                 ),
                 slot_busqueda as (
                     select p.* , count(slot_id) over() as totalrecordswithfilter

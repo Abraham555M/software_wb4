@@ -16,10 +16,10 @@ use Illuminate\Support\Facades\Hash;
 class BlockController extends Controller
 {
     public function index() {
-        $user_roles = ParameterSystem::list_byType('000002');
+        $user_roles = ParameterSystem::list_byType('000001');
 
         return View::make('pages.block.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_block_type", $user_roles);
     }
 
     public function lista_ajax (Request $request){
@@ -49,7 +49,6 @@ class BlockController extends Controller
             "iTotalDisplayRecords" => $totalRecordswithFilter,
             "aaData" => $lista
         ];
-
         return json_encode($response);
     }
 
@@ -59,19 +58,17 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_id = $request->input("block_id", 0);
 
         return Block::get($block_id);
-
     }
-/*
+
     public function create (Request $request){
         $user_request = Auth::guard('web')->user();
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
+        /*
         try {
             $validatedData = $request->validate([
                 'psis_block_type' => 'required|min:6',
@@ -81,10 +78,7 @@ class BlockController extends Controller
                 'parent_block_id' => 'required',
                 'block_longitude' => 'required',
                 'block_latitude' => 'required',
-                'block_altitude' => 'required',
-                'block_description' => 'required',
-                // 'password' => 'required|string|min:6|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-_]).{6,}$/', // Mayuscula, minuscula, número, caracter [#?!@$%^&*-_]
-                'password' => 'required|string|min:6|regex:/^(?=.*[a-z])(?=.*[A-Z]).*$/', // Mayuscula, minuscula, número, caracter [#?!@$%^&*-_]
+                'block_description' => 'required'
             ],[
                 'name.required' => "El usuario es obligatorio",
                 'name.min' => "El nombre de usuario debe ser almenos :min catacteres.",
@@ -99,16 +93,11 @@ class BlockController extends Controller
 
         } catch (ValidationException $e) {
             return respuesta::error($e->getMessage());
-        }
+        }*/
+        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description']);
+        $data_request["block_status"] = 1;
 
-        $data_request = $request->only(['name', 'user_email', 'psis_user_role']);
-
-        $data_request["name"] = strtolower($data_request['name']);
-        $data_request["user_email"] = strtolower($data_request['user_email']);
-
-        $data_request["password"] = Hash::make($request->input("password"));
-
-        return respuesta::ok($data_request);
+        return Block::crear($data_request);
     }
 
     public function update (Request $request){
@@ -117,7 +106,7 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
+        /*
         try {
             $validatedData = $request->validate([
                 'name' => 'required|min:4',
@@ -133,19 +122,12 @@ class BlockController extends Controller
         } catch (ValidationException $e) {
             return respuesta::error($e->getMessage());
         }
+        */
+        $block_id = $request->input("block_id", 0);
+        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description']);
 
-        $user_id = $request->input("user_id", 0);
-        $data_request = $request->only(['name', 'user_email', 'psis_user_role']);
-
-        $data_request["name"] = strtolower($data_request['name']);
-        $data_request["user_email"] = strtolower($data_request['user_email']);
-
-        if ($request->filled('password')) {
-            $data_request["password"] = Hash::make($request->input("password"));
-        }
-
-        return Block::actualizar($user_id, $data_request);
-    }*/
+        return Block::actualizar($block_id, $data_request);
+    }
 
     public function dar_baja (Request $request){
         $user_request = Auth::guard('web')->user();

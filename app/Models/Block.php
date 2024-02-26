@@ -247,15 +247,17 @@ class Block extends Model
                 block_datos as (
                     select
                     b.block_id
-                    ,b.psis_block_type
+                    ,ps.psis_value
                     ,b.block_codename
                     ,b.block_name
                     ,b.block_serial
                     ,b.block_longitude
                     ,b.block_latitude
+                    ,b.block_description
                     ,b.block_status
                     ,count(b.block_id) over() as totalrecords
                     from block b
+					JOIN parameter_system ps ON ps.psis_code = b.psis_block_type
                 ),
                 block_busqueda as (
                     select b.* , count(block_id) over() as totalrecordswithfilter
