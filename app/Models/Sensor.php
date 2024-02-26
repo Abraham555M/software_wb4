@@ -94,6 +94,30 @@ class Sensor extends Model
         }
     }
 
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($sensor_id)
+    {
+        if (empty($sensor_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+
+        $bs = self::where("sensor_id", $sensor_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
+
     static public function lista_sensor(){
         return DB::select(
             DB::raw("

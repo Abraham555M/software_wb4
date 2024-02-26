@@ -24,10 +24,10 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre Clave</th>
-                                    <th>Fecha</th>
-                                    <th>Valor</th>
-                                    <th>Estado</th>
+                                    <th>Sensor codename</th>
+                                    <th>Date</th>
+                                    <th>Value</th>
+                                    <th>Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
                             </thead>

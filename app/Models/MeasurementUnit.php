@@ -87,30 +87,8 @@ class MeasurementUnit extends Model
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
     }
-/*
-    static public function crear($data){
-        $res = self::create($data);
-        if(isset($res)){
-            return respuesta::ok($res);
-        } else {
-            return respuesta::error("No se ha podido registrar");
-        }
-    }
 
-    static public function get($person_id){
-        if(empty($person_id)){
-            return respuesta::error("Datos no validos para la busqueda.");
-        }
-
-        $res = self::where("person_id", $person_id)
-                ->first();
-
-        if(isset($res)){
-            return respuesta::ok($res);
-        } else {
-            return respuesta::error("No se ha encontrado data relacionada.");
-        }
-    }*/
+    
 
 }
 

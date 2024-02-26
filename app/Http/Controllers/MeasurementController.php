@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Measurement;
+use App\Models\Sensor;
 use App\Models\ParameterSystem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -14,9 +15,11 @@ class MeasurementController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
+        $sensor_list = Sensor::lista_sensor();
 
         return View::make('pages.measurement.index.content')
-        ->with("psis_user_roles", $user_roles);
+        ->with("psis_user_roles", $user_roles)
+        ->with("lista_sensor", $sensor_list);
     }
     public function lista_ajax (Request $request){
         ## Read value
@@ -81,4 +84,43 @@ class MeasurementController extends Controller
 
         return Measurement::dar_alta($measurement_id);
     }
+
+    public function create (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        /*
+        try {
+            $validatedData = $request->validate([
+            ]);
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }*/
+        $data_request = $request->only(['sensor_id', 'measurement_date', 'measurement_value']);
+        $data_request["measurement_status"] = 1;
+
+        return Measurement::crear($data_request);
+    }
+
+    public function update (Request $request){
+        $user_request = Auth::guard('web')->user();
+
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        /*
+        try {
+            $validatedData = $request->validate([
+            ]);
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }
+        */
+        $measurement_id = $request->input("measurement_id", 0);
+        $data_request = $request->only(['sensor_id', 'measurement_date', 'measurement_value']);
+
+        return Measurement::actualizar($measurement_id, $data_request);
+    }
+
 }

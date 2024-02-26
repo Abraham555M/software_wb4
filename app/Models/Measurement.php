@@ -130,4 +130,43 @@ class Measurement extends Model
     static public function dar_alta ($measurement_id){
         return self::cambiar_estado($measurement_id, 1);
     }
+
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($measurement_id)
+    {
+        if (empty($measurement_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+
+        $bs = self::where("measurement_id", $measurement_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
+
+    static public function actualizar($measurement_id, $data){
+        if(empty($measurement_id) || empty($data)){
+            return respuesta::error("Datos no validos para realizar el cambio de informacion.");
+        }
+
+        $res = self::where("measurement_id", $measurement_id)
+                ->update($data);
+
+        if(isset($res)){
+            return respuesta::ok();
+        } else {
+            return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
+    }
 }
