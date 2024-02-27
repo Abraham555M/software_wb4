@@ -88,7 +88,30 @@ class MeasurementUnit extends Model
         }
     }
 
-    
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($mu_id)
+    {
+        if (empty($mu_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+        $bs = self::where("mu_id", $mu_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
+
+
 
 }
 

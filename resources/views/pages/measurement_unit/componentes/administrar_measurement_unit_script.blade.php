@@ -6,7 +6,8 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Unidad de Medicion",
         fields: [
-            
+            "mu_code",
+            "mu_group",
         ],
         create_requiere : [],
         pk: "mu_id",
