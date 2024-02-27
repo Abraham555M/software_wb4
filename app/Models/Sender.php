@@ -71,7 +71,6 @@ class Sender extends Model
                     select
 					s.sender_id
 					,st.st_name
-					,st.st_model
 					,s.sender_serial
 					,s.sender_max_time_offline
 					,s.sender_status
@@ -84,7 +83,6 @@ class Sender extends Model
                     from sender_datos p
                     cross join datos_input di
                     where st_name::text ilike  '%'||di.palabra||'%'
-					or st_model::text ilike  '%'||di.palabra||'%'
 					or sender_serial::text ilike  '%'||di.palabra||'%'
 					or sender_max_time_offline::text ilike  '%'||di.palabra||'%'
                 ),
@@ -119,7 +117,6 @@ class Sender extends Model
         if(empty($sender_id) || empty($data)){
             return respuesta::error("Datos no validos para realizar el cambio de informacion.");
         }
-
         $res = self::where("sender_id", $sender_id)
                 ->update($data);
 
@@ -130,6 +127,27 @@ class Sender extends Model
         }
     }
 
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
 
+    static public function get($sender_id)
+    {
+        if (empty($sender_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+        $bs = self::where("sender_id", $sender_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
 
 }

@@ -125,7 +125,6 @@ class Slot extends Model
         if (empty($slot_id)) {
             return respuesta::error("Parametros incompletos");
         }
-
         $bs = self::where("slot_id", $slot_id)
             ->first();
         if (isset($bs)) {

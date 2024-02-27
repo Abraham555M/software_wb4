@@ -84,7 +84,6 @@
             columns: [
                 { data: 'sender_id' },
                 { data: 'st_name' },
-                { data: 'st_model' },
                 { data: 'sender_serial' },
                 { data: 'sender_max_time_offline' },
                 {

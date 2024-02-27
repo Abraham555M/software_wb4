@@ -25,7 +25,6 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Nombre</th>
-                                    <th>Modelo</th>
                                     <th>Numero Serial</th>
                                     <th>Max Fuera de Linea</th>
                                     <th>Estatus</th>
