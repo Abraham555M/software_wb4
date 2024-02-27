@@ -105,6 +105,29 @@ class SensorModel extends Model
         }
     }
 
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($sm_id)
+    {
+        if (empty($sm_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+        $bs = self::where("sm_id", $sm_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
+
     static public function lista_sensor_model(){
         return DB::select(
             DB::raw("

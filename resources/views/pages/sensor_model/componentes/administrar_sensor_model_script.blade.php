@@ -6,6 +6,13 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Sensor Model",
         fields: [
+            "parameter_id",
+            "mu_id",
+            "sm_name",
+            "sm_codename",
+            "sm_model",
+            "sm_max_limit",
+            "sm_min_limit",
         ],
         create_requiere : [],
         pk: "sm_id",
@@ -19,28 +26,11 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == password_confirmation){
-            return true;
-        }
-
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+       return true;
     }
 
     crud.validation_before_update = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == "" && password_confirmation == ""){
-            return true;
-        }
-
-        if(password == password_confirmation){
-            return true
-        }
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+       return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

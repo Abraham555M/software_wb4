@@ -111,7 +111,17 @@ class MeasurementUnit extends Model
         }
     }
 
-
+    static public function lista_measurement_unit(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            mu_id
+            ,mu_code
+            FROM measurement_unit
+            "),
+            [ ]
+        );
+    }
 
 }
 

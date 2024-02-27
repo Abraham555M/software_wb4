@@ -12,64 +12,84 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id="lista-organizacion">
                         <div class="form-group">
-                            <label>Nombre de usuario *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="text" class="form-control" id="name" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label>Correo electrónico *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5">@</span>
-                                </div>
-                                <input type="text" class="form-control" id="user-email" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-12 col-md-4">
-                        <div class="form-group">
-                            <label>Rol *</label>
-                            <select class="form-control" name="user_rol" id="user_rol">
-                                <option value="" disabled>Elije un rol</option>                                                   
-                                @foreach ($psis_user_roles as $key => $rol)
-                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>                                              
-                                @endforeach                                                    
+                            <label>Parameter Name *</label>
+                            <select class="form-control" name="parameter_id" id="parameter_id">
+                                <option value="" disabled>Elije un nombre</option>
+                                @foreach ($lista_parameter as $key => $p)
+                                <option value="{{$p->parameter_id}}" >{{$p->parameter_name}}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6" id="lista-organizacion">
                         <div class="form-group">
-                            <label>Contraseña *</label>
+                            <label>Measurement unit code *</label>
+                            <select class="form-control" name="mu_id" id="mu_id">
+                                <option value="" disabled>Elije un codigo</option>
+                                @foreach ($lista_mu as $key => $p)
+                                <option value="{{$p->mu_id}}" >{{$p->mu_code}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Name *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password" name="name">
+                                <input type="text" class="form-control" id="sm_name" name="sm_name">
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Confirmación Contraseña</label>
+                            <label>Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password_confirm" name="name">
+                                <input type="text" class="form-control" id="sm_codename" name="sm_codename">
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label>Modelo *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="sm_model" name="sm_model">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label>Limite maximo *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="sm_max_limit" name="sm_max_limit">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label>Limite minimo *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="sm_min_limit" name="sm_min_limit">
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </form>
             <div class="row">
@@ -82,7 +102,7 @@
         <div class="modal-footer">
             <button class="btn" data-dismiss="modal"> <i data-feather="x-circle"></i> Cerrar</button>
             <button type="button" class="btn btn-primary btn-confirmar">Confirmar</button>
-            
+
         </div>
     </div>
     </div>
