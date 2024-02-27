@@ -96,7 +96,30 @@ class Parameter extends Model
         }
     }
 
-    
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($parameter_id)
+    {
+        if (empty($parameter_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+
+        $bs = self::where("parameter_id", $parameter_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
+        }
+    }
+
 
     static public function lista_parameter(){
         return DB::select(

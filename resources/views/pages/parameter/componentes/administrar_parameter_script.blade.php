@@ -6,27 +6,9 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Parametros",
         fields: [
-            "name",
-            {
-                name: "psis_user_role",
-                id_field: "user_rol"
-            },
-            {
-                name: "user_email",
-                id_field: "user-email",
-                requiere_create: true,
-                requiere_update: false,
-            },
-            {
-                name: "password",
-                requiere_create: true,
-                requiere_update: false,
-            },
-            {
-                name: "password_confirmation",
-                send: false,
-                requiere: false
-            }
+            "parameter_codename",
+            "parameter_name",
+            "parameter_description",
         ],
         create_requiere : [],
         pk: "parameter_id",
@@ -40,28 +22,11 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == password_confirmation){
-            return true;
-        }
-
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        return true;
     }
 
     crud.validation_before_update = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == "" && password_confirmation == ""){
-            return true;
-        }
-
-        if(password == password_confirmation){
-            return true
-        }
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {
