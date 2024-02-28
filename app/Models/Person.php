@@ -118,7 +118,6 @@ class Person extends Model
         if(empty($person_id)){
             return respuesta::error("Datos no validos para la busqueda.");
         }
-
         $res = self::where("person_id", $person_id)
                 ->first();
 

@@ -85,7 +85,7 @@
                 { data: 'user_id' },
                 { data: 'name' },
                 { data: 'user_email' },
-                { data: 'psis_value' },
+                { data: 'psis_user_role' },
                 {
                     data: 'user_status',
                     render: function( data, type, row ) {

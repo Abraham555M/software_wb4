@@ -6,9 +6,12 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Sensor Sender",
         fields: [
-
+            "sensor_id",
+            "sender_id",
+            "ss_channel",
+            "ss_config",
         ],
-        create_requiere : ["name", "user-email", "password"],
+        create_requiere : [],
         pk: "ss_id",
         rutas : {
             crear: "crud/sensor_sender/create",
@@ -24,7 +27,7 @@ $(document).ready(function() {
     }
 
     crud.validation_before_update = function(){
-        return true; 
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

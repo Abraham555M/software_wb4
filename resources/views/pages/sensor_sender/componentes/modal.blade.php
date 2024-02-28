@@ -12,61 +12,46 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id="sensor-list">
                         <div class="form-group">
-                            <label>Nombre de usuario *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="text" class="form-control" id="name" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label>Correo electrónico *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5">@</span>
-                                </div>
-                                <input type="text" class="form-control" id="user-email" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-12 col-md-4">
-                        <div class="form-group">
-                            <label>Rol *</label>
-                            <select class="form-control" name="user_rol" id="user_rol">
-                                <option value="" disabled>Elije un rol</option>                                                   
-                                @foreach ($psis_user_roles as $key => $rol)
-                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>                                              
-                                @endforeach                                                    
+                            <label>Codename Sensor *</label>
+                            <select class="form-control" name="sensor_id" id="sensor_id">
+                                <option value="" disabled>Elije un sensor</option>
+                                @foreach ($lista_sensor as $key => $p)
+                                <option value="{{$p->sensor_id}}" >{{$p->sensor_codename}}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6" id="sender-list">
                         <div class="form-group">
-                            <label>Contraseña *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
-                                </div>
-                                <input type="password" class="form-control" id="password" name="name">
-                            </div>
+                            <label>Sender Serial *</label>
+                            <select class="form-control" name="sender_id" id="sender_id">
+                                <option value="" disabled>Elije un sensor</option>
+                                @foreach ($lista_sender as $key => $p)
+                                <option value="{{$p->sender_id}}" >{{$p->sender_serial}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-4">
                         <div class="form-group">
-                            <label>Confirmación Contraseña</label>
+                            <label>Channel *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password_confirm" name="name">
+                                <input type="text" class="form-control" id="ss_channel" name="ss_channel">
+                            </div>
+                        </div>
+                    </div><div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label>Config *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="ss_config" name="ss_config">
                             </div>
                         </div>
                     </div>
@@ -82,7 +67,7 @@
         <div class="modal-footer">
             <button class="btn" data-dismiss="modal"> <i data-feather="x-circle"></i> Cerrar</button>
             <button type="button" class="btn btn-primary btn-confirmar">Confirmar</button>
-            
+
         </div>
     </div>
     </div>

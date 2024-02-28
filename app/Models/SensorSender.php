@@ -72,11 +72,12 @@ class SensorSender extends Model
 					,s.sensor_codename
 					,se.sender_serial
 					,ss.ss_channel
+                    ,ss.ss_config
 					,ss.ss_status
 					,count(ss.ss_id) over() as totalrecords
 					from sensor_sender ss
 					JOIN sensor s  ON s.sensor_id = ss.sensor_id
-					JOIN sender se ON se.sender_id = ss.sensor_id
+					JOIN sender se ON se.sender_id = ss.sender_id
 
 				),
                 sensor_sender_busqueda as (
@@ -127,5 +128,27 @@ class SensorSender extends Model
         }
     }
 
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($ss_id){
+        if(empty($ss_id)){
+            return respuesta::error("Datos no validos para la busqueda.");
+        }
+        $res = self::where("ss_id", $ss_id)
+                ->first();
+
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha encontrado data relacionada.");
+        }
+    }
 
 }

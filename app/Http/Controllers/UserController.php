@@ -91,6 +91,7 @@ class UserController extends Controller
             return respuesta::error($e->getMessage());
         }
         $data_request = $request->only(['name', 'user_email', 'psis_user_role']);
+        $data_request["user_status"] = 1;
 
         $data_request["name"] = strtolower($data_request['name']);
         $data_request["user_email"] = strtolower($data_request['user_email']);

@@ -86,6 +86,7 @@
                 { data: 'sensor_codename' },
                 { data: 'sender_serial' },
                 { data: 'ss_channel' },
+                { data: 'ss_config' },
                 {
                     data: 'ss_status',
                     render: function( data, type, row ) {

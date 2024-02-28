@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use App\Http\Controllers\respuesta;
 use App\Models\SensorSender;
+use App\Models\Sender;
+use App\Models\Sensor;
 use App\Models\ParameterSystem;
 use Illuminate\Validation\ValidationException;
 
@@ -15,9 +17,13 @@ class SensorSenderController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
+        $sensor_list = Sensor::lista_sensor();
+        $sender_list = Sender::lista_sender();
 
         return View::make('pages.sensor_sender.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_user_roles", $user_roles)
+            ->with("lista_sensor", $sensor_list)
+            ->with("lista_sender", $sender_list);
     }
 
     public function lista_ajax (Request $request){
@@ -57,7 +63,6 @@ class SensorSenderController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $ss_id = $request->input("ss_id", 0);
 
         return SensorSender::get($ss_id);
@@ -69,7 +74,6 @@ class SensorSenderController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $ss_id = $request->input("ss_id", 0);
 
         return SensorSender::dar_baja($ss_id);
@@ -80,9 +84,31 @@ class SensorSenderController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $ss_id = $request->input("ss_id", 0);
 
         return SensorSender::dar_alta($ss_id);
+    }
+
+    public function create (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $data_request = $request->only(['sensor_id', 'sender_id', 'ss_channel', 'ss_config']);
+        $data_request['ss_status'] = 1;
+
+        return SensorSender::crear($data_request);
+    }
+
+    public function update (Request $request){
+        $user_request = Auth::guard('web')->user();
+
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $ss_id = $request->input("ss_id", 0);
+        $data_request = $request->only(['sensor_id', 'sender_id', 'ss_channel', 'ss_config']);
+
+        return SensorSender::actualizar($ss_id, $data_request);
     }
 }
