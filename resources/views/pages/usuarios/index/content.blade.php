@@ -30,7 +30,7 @@
                                     <th>Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                     </div>
@@ -44,3 +44,4 @@
     @include("pages.usuarios.componentes.modal");
 
 @endsection
+

@@ -16,7 +16,7 @@ class UsuariosIniciales extends Seeder
      */
     public function run()
     {
-        
+
         $now = date("Y-m-d h:i:s");
         // https://bcrypt-generator.com/
         User::truncate();

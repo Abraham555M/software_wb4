@@ -24,7 +24,7 @@ class PersonSeeder extends Seeder
 
         DB::table('person')->insert([
             [
-                // 'person_id' => 1,
+                'user_id' => 1,
                 'person_name' => 'Lucas',
                 'person_lastname' => 'Mateo',
                 'psis_document_type' => 'DNI',
@@ -35,7 +35,7 @@ class PersonSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now
             ],[
-                // 'person_id' => 2,
+                'user_id' => 2,
                 'person_name' => 'Jose',
                 'person_lastname' => 'Matias',
                 'psis_document_type' => 'RUC',

@@ -6,6 +6,11 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "User",
         fields: [
+            "name",
+            "user_email",
+            "psis_user_role",
+            "password",
+            "password_confirmation"
         ],
         create_requiere : [],
         pk: "user_id",
@@ -19,11 +24,28 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-       return true;
+        let password = $("#password").val();
+        let password_confirmation= $("#password_confirm").val();
+        if(password == password_confirmation){
+            return true;
+        }
+
+        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
+        return false;
     }
 
     crud.validation_before_update = function(){
-        return true;
+        let password = $("#password").val();
+        let password_confirmation= $("#password_confirm").val();
+        if(password == "" && password_confirmation == ""){
+            return true;
+        }
+
+        if(password == password_confirmation){
+            return true
+        }
+        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
+        return false;
     }
 
 	$("body").on("click", ".btn-editar", function () {

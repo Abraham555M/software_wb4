@@ -150,4 +150,16 @@ class Sender extends Model
         }
     }
 
+    static public function lista_sender(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                sender_id,
+                sender_serial
+                FROM sender;
+            "),
+            [ ]
+        );
+    }
+
 }

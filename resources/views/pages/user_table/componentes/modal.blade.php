@@ -30,19 +30,19 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5">@</span>
                                 </div>
-                                <input type="text" class="form-control" id="user-email" name="name">
+                                <input type="text" class="form-control" id="user_email" name="user_email">
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="col-12 col-md-4">
                         <div class="form-group">
                             <label>Rol *</label>
-                            <select class="form-control" name="user_rol" id="user_rol">
-                                <option value="" disabled>Elije un rol</option>                                                   
+                            <select class="form-control" name="psis_user_role" id="psis_user_role">
+                                <option value="" disabled>Elije un rol</option>
                                 @foreach ($psis_user_roles as $key => $rol)
-                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>                                              
-                                @endforeach                                                    
+                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password" name="name">
+                                <input type="password" class="form-control" id="password" name="password">
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password_confirm" name="name">
+                                <input type="password" class="form-control" id="password_confirm" name="password_confirm">
                             </div>
                         </div>
                     </div>
@@ -77,12 +77,10 @@
                     <span>(*)Datos Obligatorios - La contraseña solo es obligatoria cuando se va a crear un registro.</span>
                 </div>
             </div>
-
         </div>
         <div class="modal-footer">
             <button class="btn" data-dismiss="modal"> <i data-feather="x-circle"></i> Cerrar</button>
             <button type="button" class="btn btn-primary btn-confirmar">Confirmar</button>
-            
         </div>
     </div>
     </div>

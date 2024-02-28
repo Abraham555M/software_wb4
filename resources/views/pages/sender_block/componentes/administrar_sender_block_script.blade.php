@@ -6,7 +6,10 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Sender Block",
         fields: [
-           
+            "sender_id",
+            "block_id",
+            "sb_date_start",
+            "sb_date_finish",
         ],
         create_requiere : [],
         pk: "sb_id",

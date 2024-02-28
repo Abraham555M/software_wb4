@@ -16,7 +16,7 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        
+
         const tabla_ajax =  $('#tabla_lista').DataTable({
             processing: true,
             serverSide: true,
@@ -86,7 +86,7 @@
                 { data: 'name' },
                 { data: 'user_email' },
                 { data: 'psis_user_role' },
-                { 
+                {
                     data: 'user_status',
                     render: function( data, type, row ) {
                         switch (data) {
@@ -101,7 +101,7 @@
 					    }
                     }
                 },
-                { 
+                {
 					data: 'user_id',
 					render: function( data, type, row ) {
 						let boton_editar = '<span title="Editar" row_id="'+data+'" class="icon-option icon-option-primary btn-editar"><i data-feather="edit"></i></span>';
@@ -113,7 +113,7 @@
 						} else if(marca_estado == 0){
 							boton_estado = '<span title="Dar Alta" row_id="'+data+'" class="icon-option icon-option-activate btn-dar-alta"><i data-feather="check-circle"></i></span>';
 						}
-                        
+
 						return boton_editar+' '+boton_estado;
 					}
 				}

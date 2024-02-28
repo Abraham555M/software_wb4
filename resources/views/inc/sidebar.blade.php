@@ -75,6 +75,12 @@
                     <li>
                         <a href="{{route('sender_type')}}"> Sender Type </a>
                     </li>
+                    <li>
+                        <a href="{{route('user_block')}}"> User Block </a>
+                    </li>
+                    <li>
+                        <a href="{{route('user')}}"> User </a>
+                    </li>
                 </ul>
             </li>
 

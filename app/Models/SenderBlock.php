@@ -61,7 +61,7 @@ class SenderBlock extends Model
                     select
                     *
                     from sender_block_busqueda
-                   -- order by ".$columnName." ".$columnSortOrder."
+                    order by ".$columnName." ".$columnSortOrder."
                     offset (select start from datos_input)
                     limit (select rowperpage from datos_input)
                 )
@@ -96,6 +96,29 @@ class SenderBlock extends Model
             return respuesta::ok();
         } else {
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
+    }
+
+    static public function crear($data){
+        $res = self::create($data);
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha podido registrar");
+        }
+    }
+
+    static public function get($sb_id)
+    {
+        if (empty($sb_id)) {
+            return respuesta::error("Parametros incompletos");
+        }
+        $bs = self::where("sb_id", $sb_id)
+            ->first();
+        if (isset($bs)) {
+            return respuesta::ok($bs);
+        } else {
+            return respuesta::error("Hubo un problema en la consulta.");
         }
     }
 
