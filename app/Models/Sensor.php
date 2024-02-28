@@ -16,7 +16,7 @@ class Sensor extends Model
     protected $fillable = [
         'sm_id',
         'sensor_codename',
-        'sensor_serie',
+        'sensor_serial',
         'sensor_status',
     ];
 

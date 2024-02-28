@@ -17,7 +17,7 @@ class SenderBlock extends Model
 
     protected $fillable = [
         'block_id',
-        'sender_id ',
+        'sender_id',
         'sb_date_start',
         'sb_date_finish',
         'sb_status',
