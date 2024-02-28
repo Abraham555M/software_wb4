@@ -28,7 +28,7 @@
                                     <th>User</th>
                                     <th>Fecha</th>
                                     <th>Header</th>
-                                    <th>Estatus</th>
+                                    <th>SR Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
                             </thead>

@@ -6,9 +6,14 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Sender Request",
         fields: [
+            "sender_id",
+            "sr_user_agent",
+            "sr_datetime_sender",
+            "sr_header",
+            "psis_sr_status",
         ],
         create_requiere : [],
-        pk: "user_id",
+        pk: "sr_id",
         rutas : {
             crear: "crud/sender_request/create",
             obtener_data: "crud/sender_request/data",

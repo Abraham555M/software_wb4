@@ -8,16 +8,19 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use App\Http\Controllers\respuesta;
 use App\Models\SenderRequest;
+use App\Models\Sender;
 use App\Models\ParameterSystem;
 use Illuminate\Validation\ValidationException;
 
 class SenderRequestController extends Controller
 {
     public function index() {
-        $user_roles = ParameterSystem::list_byType('000002');
+        $user_roles = ParameterSystem::list_byType('000004');
+        $sender_list = Sender::lista_sender();
 
         return View::make('pages.sender_request.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_sr_status", $user_roles)
+            ->with("lista_sender", $sender_list);
     }
 
     public function lista_ajax (Request $request){
@@ -57,7 +60,6 @@ class SenderRequestController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sr_id= $request->input("sr_id", 0);
 
         return SenderRequest::get($sr_id);
@@ -68,7 +70,6 @@ class SenderRequestController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sr_id = $request->input("sr_id", 0);
 
         return SenderRequest::dar_baja($sr_id);
@@ -83,5 +84,26 @@ class SenderRequestController extends Controller
         $sr_id = $request->input("sr_id", 0);
 
         return SenderRequest::dar_alta($sr_id);
+    }
+
+    public function create (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $data_request = $request->only(['sender_id', 'sr_user_agent', 'sr_datetime_sender', 'sr_header', 'psis_sr_status']);
+
+        return SenderRequest::crear($data_request);
+    }
+
+    public function update (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $sr_id= $request->input("sr_id", 0);
+        $data_request = $request->only(['sender_id', 'sr_user_agent', 'sr_datetime_sender', 'sr_header', 'psis_sr_status']);
+
+        return SenderRequest::actualizar($sr_id, $data_request);
     }
 }

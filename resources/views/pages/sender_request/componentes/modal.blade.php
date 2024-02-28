@@ -12,62 +12,59 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label>Nombre de usuario *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="text" class="form-control" id="name" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label>Correo electrónico *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5">@</span>
-                                </div>
-                                <input type="text" class="form-control" id="user-email" name="name">
-                            </div>
-                        </div>
-                    </div>
-                    
                     <div class="col-12 col-md-4">
                         <div class="form-group">
-                            <label>Rol *</label>
-                            <select class="form-control" name="user_rol" id="user_rol">
-                                <option value="" disabled>Elije un rol</option>                                                   
-                                @foreach ($psis_user_roles as $key => $rol)
-                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>                                              
-                                @endforeach                                                    
+                            <label>Sender *</label>
+                            <select class="form-control" name="sender_id" id="sender_id">
+                                <option value="" disabled>Elije un sender</option>
+                                @foreach ($lista_sender as $key => $rol)
+                                <option value="{{$rol->sender_id}}" >{{$rol->sender_serial}}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Contraseña *</label>
+                            <label>User Agent *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password" name="name">
+                                <input type="text" class="form-control" id="sr_user_agent" name="sr_user_agent">
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Confirmación Contraseña</label>
+                            <label>Date Time sender *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
                                 </div>
-                                <input type="password" class="form-control" id="password_confirm" name="name">
+                                <input type="date" class="form-control" id="sr_datetime_sender" name="sr_datetime_sender">
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Header *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="sr_header" name="sr_header">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label>Sr Status *</label>
+                            <select class="form-control" name="psis_sr_status" id="psis_sr_status">
+                                <option value="" disabled>Elije un status</option>
+                                @foreach ($psis_sr_status as $key => $rol)
+                                <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -82,7 +79,7 @@
         <div class="modal-footer">
             <button class="btn" data-dismiss="modal"> <i data-feather="x-circle"></i> Cerrar</button>
             <button type="button" class="btn btn-primary btn-confirmar">Confirmar</button>
-            
+
         </div>
     </div>
     </div>

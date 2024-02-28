@@ -87,21 +87,7 @@
                 { data: 'sr_user_agent' },
                 { data: 'sr_datetime_sender' },
                 { data: 'sr_header' },
-                {
-                    data: 'psis_sr_status',
-                    render: function( data, type, row ) {
-                        switch (data) {
-                            case 1:
-                                return '<span class="shadow-none badge badge-primary">Activo</span>';
-                            break;
-                            case 0:
-                                return '<span class="shadow-none badge badge-danger">Inactivo</span>';
-                            break;
-                            default:
-                                return '<span class="shadow-none badge badge-warning">No conocido</span>';
-					    }
-                    }
-                },
+                { data: 'psis_value' },
                 {
 					data: 'sr_id',
 					render: function( data, type, row ) {
