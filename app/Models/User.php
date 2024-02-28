@@ -171,4 +171,16 @@ class User extends Authenticatable implements JWTSubject
         }
     }
 
+    static public function lista_user(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            user_id
+		    ,name
+            FROM user_table
+            "),
+            [ ]
+        );
+    }
+
 }

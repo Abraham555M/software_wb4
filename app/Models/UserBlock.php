@@ -38,7 +38,7 @@ class UserBlock extends Model
 					ub.ub_id
 					,ut.name
 					,b.block_name
-					,ub.psis_ub_role
+					,p.psis_value
 					,ub.ub_notification_status
 					,ub.ub_codename
 					,ub.ub_status
@@ -46,14 +46,14 @@ class UserBlock extends Model
 					from user_block ub
 					JOIN user_table ut ON ub.user_id = ut.user_id
 					JOIN block b ON ub.block_id = b.block_id
+					JOIN parameter_system p ON p.psis_code = ub.psis_ub_role
                 ),
                 user_block_busqueda as (
                     select p.* , count(ub_id) over() as totalrecordswithfilter
                     from user_block_datos p
                     cross join datos_input di
-                    where psis_ub_role::text ilike  '%'||di.palabra||'%'
+                    where ub_codename::text ilike  '%'||di.palabra||'%'
 					or ub_notification_status::text ilike  '%'||di.palabra||'%'
-					or ub_codename::text ilike  '%'||di.palabra||'%'
                 ),
                 user_block_paginado as (
                     select
@@ -120,5 +120,7 @@ class UserBlock extends Model
             return respuesta::error("No se ha encontrado data relacionada.");
         }
     }
+
+
 }
 

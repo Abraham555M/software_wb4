@@ -6,6 +6,11 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "User Block",
         fields: [
+            "user_id",
+            "block_id",
+            "psis_ub_role",
+            "ub_notification_status",
+            "ub_codename",
         ],
         create_requiere : [],
         pk: "ub_id",

@@ -85,7 +85,7 @@
                 { data: 'ub_id' },
                 { data: 'name' },
                 { data: 'block_name' },
-                { data: 'psis_ub_role' },
+                { data: 'psis_value' },
                 { data: 'ub_notification_status' },
                 { data: 'ub_codename' },
                 {
