@@ -170,14 +170,14 @@ class BlockController extends Controller
         return Block::dar_alta($user_id);
     }
 
-    public function detalle_estacion (Request $request){
+    public function detalle_estacion ($block_id){
         $jsonString = '
         {
             "estado":true,
             "mensaje":"OK",
             "status":200,
             "payload":{
-               "block_id":5,
+               "block_id":'.$block_id.',
                "block_codename":"WF13-ES22-01",
                "block_name":"Sapallanga",
                "block_longitude":"-75.1446031000",
