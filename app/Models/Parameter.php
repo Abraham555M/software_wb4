@@ -120,7 +120,6 @@ class Parameter extends Model
         }
     }
 
-
     static public function lista_parameter(){
         return DB::select(
             DB::raw("

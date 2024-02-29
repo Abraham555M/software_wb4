@@ -81,6 +81,12 @@
                     <li>
                         <a href="{{route('user')}}"> User </a>
                     </li>
+                    <li>
+                        <a href="{{route('monitoring_event')}}"> Monitoring Event </a>
+                    </li>
+                    <li>
+                        <a href="{{route('sender_request')}}"> Sender Request </a>
+                    </li>
                 </ul>
             </li>
 

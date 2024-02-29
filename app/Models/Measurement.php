@@ -169,4 +169,5 @@ class Measurement extends Model
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
     }
+
 }

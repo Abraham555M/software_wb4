@@ -32,6 +32,7 @@ use App\Http\Controllers\SenderBlockController;
 use App\Http\Controllers\SensorSenderController;
 use App\Http\Controllers\SenderRequestController;
 use App\Http\Controllers\UserBlockController;
+use App\Http\Controllers\MonitoringEventController;
 
 use App\Models\SenderType;
 
@@ -69,6 +70,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/sender_request', [SenderRequestController::class, 'index'])->name('sender_request');
     Route::get('/user', [UserController::class, 'index'])->name('user');
     Route::get('/user_block', [UserBlockController::class, 'index'])->name('user_block');
+    Route::get('/monitoring_event', [MonitoringEventController::class, 'index'])->name('monitoring_event');
 
     // Estaciones
     Route::get('/block', [BlockController::class, 'index'])->name('block');
@@ -270,6 +272,18 @@ Route::group([
     Route::post('dar_baja', [UserBlockController::class, 'dar_baja']);
     Route::post('dar_alta', [UserBlockController::class, 'dar_alta']);
     Route::post('create', [UserBlockController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/monitoring_event',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [MonitoringEventController::class, 'lista_ajax']);
+    Route::post('data', [MonitoringEventController::class, 'data']);
+    Route::post('update', [MonitoringEventController::class, 'update']);
+    Route::post('dar_baja', [MonitoringEventController::class, 'dar_baja']);
+    Route::post('dar_alta', [MonitoringEventController::class, 'dar_alta']);
+    Route::post('create', [MonitoringEventController::class, 'create']);
 });
 if(ENV("APP_DEBUG")){
 

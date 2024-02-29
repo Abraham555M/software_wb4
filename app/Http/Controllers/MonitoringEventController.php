@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
 use App\Models\MonitoringEvent;
+use App\Models\Parameter;
+use App\Models\Block;
+use App\Models\Sensor;
+use App\Models\Measurement;
 use App\Models\ParameterSystem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -17,9 +21,15 @@ class MonitoringEventController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
+        $parameter_list = Parameter::lista_parameter();
+        $block_list = Block::lista_block();
+        $sensor_list = Sensor::lista_sensor();
 
-        return View::make('pages.parameter.index.content')
-            ->with("psis_user_roles", $user_roles);
+        return View::make('pages.monitoring_event.index.content')
+            ->with("psis_monitoring_status", $user_roles)
+            ->with("lista_parameter", $parameter_list)
+            ->with("lista_block", $block_list)
+            ->with("lista_sensor", $sensor_list);
     }
 
     public function lista_ajax (Request $request){
@@ -49,7 +59,6 @@ class MonitoringEventController extends Controller
             "iTotalDisplayRecords" => $totalRecordswithFilter,
             "aaData" => $lista
         ];
-
         return json_encode($response);
     }
 
@@ -59,10 +68,9 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
+        $me_id = $request->input("me_id", 0);
 
-        $parameter_id = $request->input("parameter_id", 0);
-
-        return MonitoringEvent::get($parameter_id);
+        return MonitoringEvent::get($me_id);
 
     }
     public function create (Request $request){
@@ -70,8 +78,10 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $data_request = $request->only(['parameter_codename', 'parameter_name', 'parameter_description']);
-        $data_request["parameter_status"] = 1;
+        $data_request = $request->only(['parameter_id', 'block_id', 'sensor_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
+        $data_request["me_status"] = 1;
+        $data_request["slot_id"] = 1;
+        $data_request["measurement_id"] = 1;
 
         return MonitoringEvent::crear($data_request);
     }
@@ -81,10 +91,10 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $parameter_id = $request->input("parameter_id", 0);
-        $data_request = $request->only(['parameter_codename', 'parameter_name', 'parameter_description']);
+        $me_id = $request->input("me_id", 0);
+        $data_request = $request->only(['parameter_id', 'block_id', 'sensor_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
 
-        return MonitoringEvent::actualizar($parameter_id, $data_request);
+        return MonitoringEvent::actualizar($me_id, $data_request);
     }
 
     public function dar_baja (Request $request){
@@ -92,9 +102,9 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $parameter_id = $request->input("parameter_id", 0);
+        $me_id = $request->input("me_id", 0);
 
-        return MonitoringEvent::dar_baja($parameter_id);
+        return MonitoringEvent::dar_baja($me_id);
     }
 
     public function dar_alta (Request $request){
@@ -102,8 +112,8 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $parameter_id = $request->input("parameter_id", 0);
+        $me_id = $request->input("me_id", 0);
 
-        return MonitoringEvent::dar_alta($parameter_id);
+        return MonitoringEvent::dar_alta($me_id);
     }
 }

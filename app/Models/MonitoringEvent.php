@@ -22,7 +22,7 @@ class MonitoringEvent extends Model
         'sensor_id',
         'measurement_id',
         'me_description',
-        'me_limit_value',       ,
+        'me_limit_value',       
         'me_status'
     ];
     static public function listado_datatable ($columnName, $columnSortOrder, $searchValue, $start, $rowperpage){
@@ -46,6 +46,7 @@ class MonitoringEvent extends Model
 					,b.block_name
 					,s.sensor_codename
 					,m.measurement_value
+                    ,ps.psis_value
 					,me.me_description
 					,me.me_limit_value
 					,me.me_status
@@ -55,19 +56,19 @@ class MonitoringEvent extends Model
 					JOIN block b on b.block_id = me.block_id
 					JOIN sensor s ON s.sensor_id = me.sensor_id
 					JOIN measurement m ON m.measurement_id = me.measurement_id
+                    JOIN parameter_system ps ON ps.psis_code = me.psis_monitoring_status
                 ),
                 monitoring_event_busqueda as (
                     select p.* , count(me_id) over() as totalrecordswithfilter
                     from monitoring_event_datos p
                     cross join datos_input di
                     where me_limit_value::text ilike  '%'||di.palabra||'%'
-					or me_limit_value::text ilike  '%'||di.palabra||'%'
                 ),
                 monitoring_event_paginado as (
                     select
                     *
                     from monitoring_event_busqueda
-                    --order by ".$columnName." ".$columnSortOrder."
+                    order by ".$columnName." ".$columnSortOrder."
                     offset (select start from datos_input)
                     limit (select rowperpage from datos_input)
                 )
