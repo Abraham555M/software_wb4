@@ -12,6 +12,7 @@ use App\Models\Block;
 use App\Models\ParameterSystem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use stdClass;
 
 class BlockController extends Controller
 {
@@ -170,122 +171,126 @@ class BlockController extends Controller
     }
 
     public function detalle_estacion (Request $request){
-        $objeto = `
+        $jsonString = '
         {
-            "estado": true,
-            "mensaje": "OK",
-            "status": 200,
-            "payload": {
-              "block_id": 5,
-              "block_codename": "WF13-ES22-01",
-              "block_name": "Sapallanga",
-              "block_longitude": "-75.1446031000",
-              "block_latitude": "-12.1153296000",
-              "updated_at": "2024-02-28 18:14:39",
-              "sensors": [
-                {
-                  "slot_id": 3,
-                  "block_id": 5,
-                  "sensor_id": 3,
-                  "sensor_codename": "Cloro Residual", // usar este
-                  "parameter_name": "Cloro Residual",
-                  "unit_code": "mg/L",
-                  "psis_monitoring_status": "000026",
-                  "psis_monitoring_status_value": "ERROR",
-                  "last_measurement" : {
-                      "measurement_id": 1279646,
-                      "measurement_date": "2024-02-28 18:14:39",
-                      "measurement_value": "0.0127"
+            "estado":true,
+            "mensaje":"OK",
+            "status":200,
+            "payload":{
+               "block_id":5,
+               "block_codename":"WF13-ES22-01",
+               "block_name":"Sapallanga",
+               "block_longitude":"-75.1446031000",
+               "block_latitude":"-12.1153296000",
+               "updated_at":"2024-02-28 18:14:39",
+               "sensors":[
+                  {
+                     "slot_id":3,
+                     "block_id":5,
+                     "sensor_id":3,
+                     "sensor_codename":"Cloro Residual",
+                     "parameter_name":"Cloro Residual",
+                     "unit_code":"mg/L",
+                     "psis_monitoring_status":"000026",
+                     "psis_monitoring_status_value":"ERROR",
+                     "last_measurement":{
+                        "measurement_id":1279646,
+                        "measurement_date":"2024-02-28 18:14:39",
+                        "measurement_value":"0.0127"
+                     }
+                  },
+                  {
+                     "slot_id":3,
+                     "block_id":5,
+                     "sensor_id":3,
+                     "sensor_codename":"Temperatura",
+                     "parameter_name":"Temperatura",
+                     "unit_code":"°C",
+                     "psis_monitoring_status":"000024",
+                     "psis_monitoring_status_value":"NORMAL",
+                     "last_measurement":{
+                        "measurement_id":1279646,
+                        "measurement_date":"2024-02-28 14:14:39",
+                        "measurement_value":"23.5"
+                     }
+                  },
+                  {
+                     "slot_id":3,
+                     "block_id":5,
+                     "sensor_id":3,
+                     "sensor_codename":"PH",
+                     "parameter_name":"PH",
+                     "unit_code":"pH",
+                     "psis_monitoring_status":"000024",
+                     "psis_monitoring_status_value":"NORMAL",
+                     "last_measurement":{
+                        "measurement_id":1279646,
+                        "measurement_date":"2024-02-28 15:14:39",
+                        "measurement_value":"8.54"
+                     }
+                  },
+                  {
+                     "slot_id":3,
+                     "block_id":5,
+                     "sensor_id":3,
+                     "sensor_codename":"Turbiedad",
+                     "parameter_name":"Turbiedad",
+                     "unit_code":"NTU",
+                     "psis_monitoring_status":"000024",
+                     "psis_monitoring_status_value":"NORMAL",
+                     "last_measurement":{
+                        "measurement_id":1279646,
+                        "measurement_date":"2024-02-28 15:54:39",
+                        "measurement_value":"4.58"
+                     }
+                  },
+                  {
+                     "slot_id":3,
+                     "block_id":5,
+                     "sensor_id":3,
+                     "sensor_codename":"Caudal de muestra",
+                     "parameter_name":"Caudal",
+                     "unit_code":"L/h",
+                     "psis_monitoring_status":"000024",
+                     "psis_monitoring_status_value":"NORMAL",
+                     "last_measurement":{
+                        "measurement_id":1279646,
+                        "measurement_date":"2024-02-28 16:14:39",
+                        "measurement_value":"24.5"
+                     }
                   }
-                },
-                {
-                  "slot_id": 3,
-                  "block_id": 5,
-                  "sensor_id": 3,
-                  "sensor_codename": "Temperatura", // usar este
-                  "parameter_name": "Temperatura",
-                  "unit_code": "°C",
-                  "psis_monitoring_status": "000024",
-                  "psis_monitoring_status_value": "NORMAL",
-                  "last_measurement": {
-                    "measurement_id": 1279646,
-                    "measurement_date": "2024-02-28 14:14:39",
-                    "measurement_value": "23.5"
+               ],
+               "eventos":[
+                  {
+                     "block_event_id":5,
+                     "psis_event_type":"000027",
+                     "psis_event_type_value":"Cloro fuera de rango",
+                     "block_event_description":"Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
+                     "created_at":"2024-02-28 16:16:39"
+                  },
+                  {
+                     "block_event_id":6,
+                     "psis_event_type":"000028",
+                     "psis_event_type_value":"Turbidez fuera de rango",
+                     "block_event_description":"Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
+                     "created_at":"2024-02-28 20:14:39"
+                  },
+                  {
+                     "block_event_id":7,
+                     "psis_event_type":"000029",
+                     "psis_event_type_value":"Turbidez nomral",
+                     "block_event_description":"Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
+                     "created_at":"2024-02-28 06:14:39"
                   }
-                },
-                {
-                  "slot_id": 3,
-                  "block_id": 5,
-                  "sensor_id": 3,
-                  "sensor_codename": "PH", // usar este
-                  "parameter_name": "PH",
-                  "unit_code": "pH",
-                  "psis_monitoring_status": "000024",
-                  "psis_monitoring_status_value": "NORMAL",
-                  "last_measurement": {
-                    "measurement_id": 1279646,
-                    "measurement_date": "2024-02-28 15:14:39",
-                    "measurement_value": "8.54"
-                  }
-                },
-                {
-                  "slot_id": 3,
-                  "block_id": 5,
-                  "sensor_id": 3,
-                  "sensor_codename": "Turbiedad", // usar este
-                  "parameter_name": "Turbiedad",
-                  "unit_code": "NTU",
-                  "psis_monitoring_status": "000024",
-                  "psis_monitoring_status_value": "NORMAL",
-                  "last_measurement": {
-                    "measurement_id": 1279646,
-                    "measurement_date": "2024-02-28 15:54:39",
-                    "measurement_value": "4.58"
-                  }
-                },
-                {
-                  "slot_id": 3,
-                  "block_id": 5,
-                  "sensor_id": 3,
-                  "sensor_codename": "Caudal de muestra", // usar este
-                  "parameter_name": "Caudal",
-                  "unit_code": "L/h",
-                  "psis_monitoring_status": "000024",
-                  "psis_monitoring_status_value": "NORMAL",
-                  "last_measurement": {
-                    "measurement_id": 1279646,
-                    "measurement_date": "2024-02-28 16:14:39",
-                    "measurement_value": "24.5"
-                  }
-                }
-              ],
-              "eventos": [
-                {
-                  "block_event_id": 5,
-                  "psis_event_type": "000027",
-                  "psis_event_type_value": "Cloro fuera de rango",
-                  "block_event_description": "Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
-                  "created_at": "2024-02-28 16:16:39"
-                },
-                {
-                  "block_event_id": 6,
-                  "psis_event_type": "000028",
-                  "psis_event_type_value": "Turbidez fuera de rango",
-                  "block_event_description": "Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
-                  "created_at": "2024-02-28 20:14:39"
-                },
-                {
-                  "block_event_id": 7,
-                  "psis_event_type": "000029",
-                  "psis_event_type_value": "Turbidez nomral",
-                  "block_event_description": "Parámetro cloro con valor de 0.49mg/L, inferior a 0.5 mg/L",
-                  "created_at": "2024-02-28 06:14:39"
-                }
-              ]
+               ]
             }
-        }
-        `;
+         }
+        ';
 
-        return json_decode($objeto);
+        // $jsonString = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $jsonString);
+        $data = json_decode($jsonString, true);
+
+
+         return $data;
     }
 }
