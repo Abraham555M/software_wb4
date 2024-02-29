@@ -83,10 +83,12 @@
             ],
             columns: [
                 { data: 'person_id' },
+                { data: 'name' },
                 { data: 'nombre_completo' },
-                { data: 'psis_document_type' },
+                { data: 'psis_value' },
                 { data: 'document_number' },
                 { data: 'person_phone' },
+                { data: 'person_email' },
                 { data: 'person_address' },
                 {
                     data: 'person_status',

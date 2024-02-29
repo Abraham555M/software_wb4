@@ -31,7 +31,8 @@ class PersonSeeder extends Seeder
                 'document_number' => '999999',
                 'person_phone' => '11123123',
                 'person_status' => 1,
-                'person_address' => 'gggg@gmail.com',
+                'person_email' => 'gggg@gmail.com',
+                'person_address' => 'Av Prueba 123',
                 'created_at' => $now,
                 'updated_at' => $now
             ],[
@@ -42,7 +43,8 @@ class PersonSeeder extends Seeder
                 'document_number' => '23232323',
                 'person_phone' => '9991919',
                 'person_status' => 0,
-                'person_address' => 'prueba@gmail.com',
+                'person_email' => 'aaa@gmail.com',
+                'person_address' => 'Jr Mas allá 194',
                 'created_at' => $now,
                 'updated_at' => $now
             ]

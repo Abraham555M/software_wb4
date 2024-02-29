@@ -8,17 +8,21 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use App\Http\Controllers\respuesta;
 use App\Models\Person;
+use App\Models\User;
 use App\Models\ParameterSystem;
+use Faker\Provider\de_DE\Person as De_DEPerson;
 use Illuminate\Validation\ValidationException;
 
 
 class PersonController extends Controller
 {
     public function index() {
-        $user_roles = ParameterSystem::list_byType('000002');
+        $user_roles = ParameterSystem::list_byType('000003');
+        $user_list = User::lista_user();
 
         return View::make('pages.person.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_document_type", $user_roles)
+            ->with("lista_user",$user_list);
     }
 
     public function lista_ajax (Request $request){
@@ -58,10 +62,9 @@ class PersonController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
+        $person_id = $request->input("person_id", 0);
 
-        $user_id = $request->input("person_id", 0);
-
-        return Person::get($user_id);
+        return Person::get($person_id);
 
     }
 
@@ -70,10 +73,9 @@ class PersonController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
+        $person_id = $request->input("person_id", 0);
 
-        $user_id = $request->input("person_id", 0);
-
-        return Person::dar_baja($user_id);
+        return Person::dar_baja($person_id);
     }
 
     public function dar_alta (Request $request){
@@ -81,9 +83,29 @@ class PersonController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
+        $person_id= $request->input("person_id", 0);
 
-        $user_id = $request->input("person_id", 0);
+        return Person::dar_alta($person_id);
+    }
+    public function create (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $data_request = $request->only(['user_id', 'person_name', 'person_lastname', 'psis_document_type', 'document_number', 'person_phone', 'person_email', 'person_address']);
+        $data_request["person_status"] = 1;
 
-        return Person::dar_alta($user_id);
+        return Person::crear($data_request);
+    }
+
+    public function update (Request $request){
+        $user_request = Auth::guard('web')->user();
+        if( $user_request["psis_user_role"] != '000023' ){
+            return respuesta::error("No cuenta con permisos para realizar la acción.");
+        }
+        $person_id = $request->input("person_id", 0);
+        $data_request = $request->only(['user_id', 'person_name', 'person_lastname', 'psis_document_type', 'document_number', 'person_phone', 'person_email', 'person_address']);
+
+        return Person::actualizar($person_id, $data_request);
     }
 }

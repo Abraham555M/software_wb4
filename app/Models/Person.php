@@ -43,31 +43,34 @@ class Person extends Model
                     :rowperpage::int as rowperpage,
                     :searchvalue::varchar(50) as palabra
                 ),
-                person_datos as (
+				person_datos as (
                     select
 					p.person_id
+					,u.name
 					,CONCAT(p.person_name,' ',p.person_lastname) as nombre_completo
-					,p.psis_document_type
+					,pe.psis_value
 					,p.document_number
 					,p.person_phone
+					,p.person_email
 					,p.person_address
                     ,p.person_status
-
 					,count(p.person_id) over() as totalrecords
 					from person p
+                    JOIN user_table u ON u.user_id = p.user_id
+					JOIN parameter_system pe ON pe.psis_code = p.psis_document_type
                 ),
                 person_busqueda as (
                     select p.* , count(person_id) over() as totalrecordswithfilter
                     from person_datos p
                     cross join datos_input di
-                    where person_phone::text ilike  '%'||di.palabra||'%'
+                    where person_email::text ilike  '%'||di.palabra||'%'
 					or document_number::text ilike  '%'||di.palabra||'%'
                 ),
                 person_paginado as (
                     select
                     *
                     from person_busqueda
-                    order by ".$columnName." ".$columnSortOrder."
+                    --order by ".$columnName." ".$columnSortOrder."
                     offset (select start from datos_input)
                     limit (select rowperpage from datos_input)
                 )

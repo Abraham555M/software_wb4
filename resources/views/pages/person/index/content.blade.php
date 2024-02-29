@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titulo','PERSONA')
+@section('titulo','PERSON')
 
 @include("pages.person.index.script")
 @include("pages.person.index.head")
@@ -24,11 +24,13 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>User</th>
                                     <th>Name</th>
                                     <th>Tipo documento</th>
                                     <th>Documento</th>
                                     <th>Numero</th>
                                     <th>Correo</th>
+                                    <th>Direccion</th>
                                     <th>Estado</th>
                                     <th>Opciones</th>
                                 </tr>
