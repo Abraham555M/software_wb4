@@ -29,7 +29,7 @@
                             <label>Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_codename" name="block_codename">
                             </div>
@@ -41,7 +41,7 @@
                             <label>Name *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_name" name="block_name">
                             </div>
@@ -53,7 +53,7 @@
                             <label>Serial *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_serial" name="block_serial">
                             </div>
@@ -65,7 +65,7 @@
                             <label>Longitude *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_longitude" name="block_longitude">
                             </div>
@@ -77,7 +77,7 @@
                             <label>Latitude *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_latitude" name="block_latitude">
                             </div>
@@ -89,7 +89,7 @@
                             <label>Description *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_description" name="block_description">
                             </div>

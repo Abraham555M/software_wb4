@@ -39,7 +39,7 @@
                             <label>Date Start *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="date" class="form-control" id="sb_date_start" name="sb_date_start">
                             </div>
@@ -51,7 +51,7 @@
                             <label>Date Finish *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="date" class="form-control" id="sb_date_finish" name="sb_date_finish">
                             </div>

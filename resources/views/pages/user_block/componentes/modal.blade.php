@@ -34,7 +34,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Rol *</label>
                             <select class="form-control" name="psis_ub_role" id="psis_ub_role">
@@ -50,7 +50,7 @@
                             <label>Notification Status *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="ub_notification_status" name="ub_notification_status">
                             </div>
@@ -61,7 +61,7 @@
                             <label>Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="ub_codename" name="ub_codename">
                             </div>

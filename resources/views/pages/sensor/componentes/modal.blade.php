@@ -29,7 +29,7 @@
                             <label>Sensor Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sensor_codename" name="sensor_codename">
                             </div>
@@ -41,7 +41,7 @@
                             <label>Sensor Serial *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sensor_serial" name="sensor_serial">
                             </div>

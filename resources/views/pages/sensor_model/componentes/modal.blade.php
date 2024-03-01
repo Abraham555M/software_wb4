@@ -39,7 +39,7 @@
                             <label>Name *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sm_name" name="sm_name">
                             </div>
@@ -50,7 +50,7 @@
                             <label>Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sm_codename" name="sm_codename">
                             </div>
@@ -61,7 +61,7 @@
                             <label>Modelo *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sm_model" name="sm_model">
                             </div>
@@ -72,9 +72,9 @@
                             <label>Limite maximo *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="sm_max_limit" name="sm_max_limit">
+                                <input type="number" class="form-control" id="sm_max_limit" name="sm_max_limit">
                             </div>
                         </div>
                     </div>
@@ -83,9 +83,9 @@
                             <label>Limite minimo *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="sm_min_limit" name="sm_min_limit">
+                                <input type="number" class="form-control" id="sm_min_limit" name="sm_min_limit">
                             </div>
                         </div>
                     </div>

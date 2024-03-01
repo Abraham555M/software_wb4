@@ -11,7 +11,7 @@
             <form id="formulario_registrar_cliente" type="post" autocomplete="off" action="javascript:void(0);">
 
                 <div class="row">
-                    <div class="col-12 col-md-6" id="sensor-list">
+                    <div class="col-12 col-md-12" id="sensor-list">
                         <div class="form-group">
                             <label>Name Sensor *</label>
                             <select class="form-control" name="sensor_id" id="sensor_id">
@@ -28,7 +28,7 @@
                             <label>Measurement Date *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="date" class="form-control" id="measurement_date" name="measurement_date">
                             </div>
@@ -40,9 +40,9 @@
                             <label>Measurement Value *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="measurement_value" name="measurement_value">
+                                <input type="number" class="form-control" id="measurement_value" name="measurement_value">
                             </div>
                         </div>
                     </div>

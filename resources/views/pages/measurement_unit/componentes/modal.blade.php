@@ -30,7 +30,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="mu_group" name="mu_group">
+                                <input type="number" class="form-control" id="mu_group" name="mu_group">
                             </div>
                         </div>
                     </div>

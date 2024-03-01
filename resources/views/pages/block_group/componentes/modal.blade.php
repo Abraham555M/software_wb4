@@ -30,7 +30,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="user_id_owner" name="user_id_owner">
+                                <input type="number" class="form-control" id="user_id_owner" name="user_id_owner">
                             </div>
                         </div>
                     </div>
@@ -42,7 +42,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="block_group_contador" name="block_group_contador">
+                                <input type="number" class="form-control" id="block_group_contador" name="block_group_contador">
                             </div>
                         </div>
                     </div>

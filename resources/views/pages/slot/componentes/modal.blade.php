@@ -53,9 +53,9 @@
                             <label>Up Danger Limit *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="ext" class="form-control" id="up_danger_limit" name="up_danger_limit">
+                                <input type="number" class="form-control" id="up_danger_limit" name="up_danger_limit">
                             </div>
                         </div>
                     </div>
@@ -65,9 +65,9 @@
                             <label>Up Risk Limit</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="up_risk_limit" name="up_risk_limit">
+                                <input type="number" class="form-control" id="up_risk_limit" name="up_risk_limit">
                             </div>
                         </div>
                     </div>
@@ -77,9 +77,9 @@
                             <label>Down Risk Limit</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="down_risk_limit" name="down_risk_limit">
+                                <input type="number" class="form-control" id="down_risk_limit" name="down_risk_limit">
                             </div>
                         </div>
                     </div>
@@ -89,9 +89,9 @@
                             <label>Down Ranger Limit</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="down_danger_limit" name="down_danger_limit">
+                                <input type="number" class="form-control" id="down_danger_limit" name="down_danger_limit">
                             </div>
                         </div>
                     </div>

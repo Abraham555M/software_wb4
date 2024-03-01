@@ -29,6 +29,7 @@ class SenderRequestSeeder extends Seeder
                 'sr_user_agent' => 'admin',
                 'sr_datetime_sender' => $now,
                 'sr_header' => 'prueba',
+                'psis_sr_status' => '000017',
                 'created_at' => $now,
                 'updated_at' => $now
             ]

@@ -28,7 +28,7 @@
                             <label>Sender Serial *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sender_serial" name="sender_serial">
                             </div>
@@ -39,9 +39,9 @@
                             <label>Max Time offline *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="sender_max_time_offline" name="sender_max_time_offline">
+                                <input type="number" class="form-control" id="sender_max_time_offline" name="sender_max_time_offline">
                             </div>
                         </div>
                     </div>

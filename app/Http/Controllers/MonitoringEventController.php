@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Hash;
 class MonitoringEventController extends Controller
 {
     public function index() {
-        $user_roles = ParameterSystem::list_byType('000002');
+        $user_roles = ParameterSystem::list_byType('000006');
         $parameter_list = Parameter::lista_parameter();
         $block_list = Block::lista_block();
         $sensor_list = Sensor::lista_sensor();

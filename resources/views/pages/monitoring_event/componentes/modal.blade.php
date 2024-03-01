@@ -61,7 +61,7 @@
                             <label>Description *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="me_description" name="me_description">
                             </div>
@@ -72,9 +72,9 @@
                             <label>Limit Value *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="me_limit_value" name="me_limit_value">
+                                <input type="number" class="form-control" id="me_limit_value" name="me_limit_value">
                             </div>
                         </div>
                     </div>

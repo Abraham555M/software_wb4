@@ -12,7 +12,7 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Sender *</label>
                             <select class="form-control" name="sender_id" id="sender_id">
@@ -28,7 +28,7 @@
                             <label>User Agent *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sr_user_agent" name="sr_user_agent">
                             </div>
@@ -39,7 +39,7 @@
                             <label>Date Time sender *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="date" class="form-control" id="sr_datetime_sender" name="sr_datetime_sender">
                             </div>
@@ -50,13 +50,13 @@
                             <label>Header *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="lock"></i></span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="sr_header" name="sr_header">
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Sr Status *</label>
                             <select class="form-control" name="psis_sr_status" id="psis_sr_status">

@@ -4,7 +4,7 @@ var crud = new crud_administracion();
 
 $(document).ready(function() {
 	crud.iniciar({
-        title: "Usuario",
+        title: "Person",
         fields: [
           "user_id",
           "person_name",
