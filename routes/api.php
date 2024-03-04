@@ -32,7 +32,7 @@ Route::group([
     Route::post('historico/{block_id}', [estacionController::class, 'historico']);
     Route::post('comparaciones_parametro', [estacionController::class, 'comparaciones_parametro']);
     Route::post('test', [estacionController::class, 'test']);
-    Route::post('resumen/{block_id}', [BlockController::class, 'detalle_estacion']);
+    Route::get('resumen/{block_id}', [BlockController::class, 'detalle_estacion']);
 
 });
 
