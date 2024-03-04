@@ -18,7 +18,7 @@ class PersonController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000003');
-        $user_list = User::lista_user();
+        $user_list = User::listar_usuarios_sin_personas();
 
         return View::make('pages.person.index.content')
             ->with("psis_document_type", $user_roles)
@@ -65,7 +65,6 @@ class PersonController extends Controller
         $person_id = $request->input("person_id", 0);
 
         return Person::get($person_id);
-
     }
 
     public function dar_baja (Request $request){

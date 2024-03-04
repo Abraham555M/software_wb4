@@ -70,7 +70,7 @@ class Person extends Model
                     select
                     *
                     from person_busqueda
-                    --order by ".$columnName." ".$columnSortOrder."
+                    order by ".$columnName." ".$columnSortOrder."
                     offset (select start from datos_input)
                     limit (select rowperpage from datos_input)
                 )
