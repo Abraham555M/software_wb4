@@ -134,6 +134,17 @@ class Slot extends Model
         }
     }
 
+    static public function lista_sensor(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                slot_id
+                FROM slot
+            "),
+            [ ]
+        );
+    }
+
     static public function get_detalle($slot_id){
         if(empty($slot_id)){
             return respuesta::error("Parametros no validos.");

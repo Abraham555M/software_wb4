@@ -83,24 +83,13 @@
             ],
             columns: [
                 { data: 'measurement_id' },
-                { data: 'sensor_codename' },
+                { data: 'sm_name' },
+                { data: 'up_danger_limit' },
+                { data: 'up_risk_limit' },
+                { data: 'down_risk_limit' },
+                { data: 'down_danger_limit' },
                 { data: 'measurement_date' },
                 { data: 'measurement_value' },
-                {
-                    data: 'measurement_status',
-                    render: function( data, type, row ) {
-                        switch (data) {
-                            case 1:
-                                return '<span class="shadow-none badge badge-primary">Activo</span>';
-                            break;
-                            case 0:
-                                return '<span class="shadow-none badge badge-danger">Inactivo</span>';
-                            break;
-                            default:
-                                return '<span class="shadow-none badge badge-warning">No conocido</span>';
-					    }
-                    }
-                },
                 {
 					data: 'measurement_id',
 					render: function( data, type, row ) {

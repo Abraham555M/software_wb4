@@ -130,5 +130,18 @@ class Sensor extends Model
             [ ]
         );
     }
+    static public function lista_sensor_name(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            MAX(s.sensor_id) AS sensor_id
+            ,sm.sm_name
+            FROM sensor s
+			JOIN sensor_model sm ON sm.sm_id = s.sm_id
+            GROUP BY sm_name;
+            "),
+            [ ]
+        );
+    }
 
 }

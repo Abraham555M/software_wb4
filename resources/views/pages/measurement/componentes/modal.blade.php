@@ -17,12 +17,22 @@
                             <select class="form-control" name="sensor_id" id="sensor_id">
                                 <option value="" disabled>Elije un sensor</option>
                                 @foreach ($lista_sensor as $key => $p)
-                                <option value="{{$p->sensor_id}}" >{{$p->sensor_codename}}</option>
+                                <option value="{{$p->sensor_id}}" >{{$p->sm_name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
-
+                    <div class="col-12 col-md-12" id="sensor-list">
+                        <div class="form-group">
+                            <label>Id Slot *</label>
+                            <select class="form-control" name="slot_id" id="slot_id">
+                                <option value="" disabled>Elije un sensor</option>
+                                @foreach ($slot_list_id as $key => $p)
+                                <option value="{{$p->slot_id}}" >{{$p->slot_id}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Measurement Date *</label>

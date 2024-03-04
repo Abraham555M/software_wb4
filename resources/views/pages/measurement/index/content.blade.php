@@ -24,10 +24,13 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Sensor codename</th>
+                                    <th>Sensor name</th>
+                                    <th>Up danger limit</th>
+                                    <th>Up risk limit</th>
+                                    <th>Down risk limit</th>
+                                    <th>Down danger limit</th>
                                     <th>Date</th>
                                     <th>Value</th>
-                                    <th>Estatus</th>
                                     <th>Opciones</th>
                                 </tr>
                             </thead>

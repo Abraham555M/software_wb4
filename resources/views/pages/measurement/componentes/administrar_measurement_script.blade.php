@@ -7,6 +7,7 @@ $(document).ready(function() {
         title: "Measurement",
         fields: [
             "sensor_id",
+            "slot_id",
             "measurement_date",
             "measurement_value",
         ],

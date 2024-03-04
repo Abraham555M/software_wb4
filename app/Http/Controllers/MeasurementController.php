@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Measurement;
 use App\Models\Sensor;
+use App\Models\Slot;
 use App\Models\ParameterSystem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,11 +16,13 @@ class MeasurementController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
-        $sensor_list = Sensor::lista_sensor();
+        $sensor_list = Sensor::lista_sensor_name();
+        $slot_list_id = Slot::lista_sensor();
 
         return View::make('pages.measurement.index.content')
         ->with("psis_user_roles", $user_roles)
-        ->with("lista_sensor", $sensor_list);
+        ->with("lista_sensor", $sensor_list)
+        ->with("slot_list_id", $slot_list_id);
     }
     public function lista_ajax (Request $request){
         ## Read value
@@ -97,7 +100,7 @@ class MeasurementController extends Controller
         } catch (ValidationException $e) {
             return respuesta::error($e->getMessage());
         }*/
-        $data_request = $request->only(['sensor_id', 'measurement_date', 'measurement_value']);
+        $data_request = $request->only(['sensor_id', 'slot_id', 'measurement_date', 'measurement_value']);
         $data_request["measurement_status"] = 1;
 
         return Measurement::crear($data_request);
@@ -118,7 +121,7 @@ class MeasurementController extends Controller
         }
         */
         $measurement_id = $request->input("measurement_id", 0);
-        $data_request = $request->only(['sensor_id', 'measurement_date', 'measurement_value']);
+        $data_request = $request->only(['sensor_id', 'slot_id', 'measurement_date', 'measurement_value']);
 
         return Measurement::actualizar($measurement_id, $data_request);
     }
