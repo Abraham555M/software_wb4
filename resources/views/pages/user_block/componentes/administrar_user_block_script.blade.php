@@ -4,50 +4,45 @@ var crud = new crud_administracion();
 
 $(document).ready(function() {
 	crud.iniciar({
-        title: "Unidad de Medicion",
+        title: "User Block",
         fields: [
-            {
-                name: "mu_code",
-                id_field: "code",
-                requiere: false
-            },
-            {
-                name: "mu_group",
-                id_field: "group",
-                requiere: false
-            }
+            "user_id",
+            "block_id",
+            "psis_ub_role",
+            "ub_notification_status",
+            "ub_codename",
         ],
         create_requiere : [],
-        pk: "mu_id",
+        pk: "ub_id",
         rutas : {
-            crear: "crud/measurement_unit/create",
-            obtener_data: "crud/measurement_unit/data",
-            guardar_data: "crud/measurement_unit/update",
-            dar_baja: "crud/measurement_unit/dar_baja",
-            dar_alta: "crud/measurement_unit/dar_alta",
+            crear: "crud/user_block/create",
+            obtener_data: "crud/user_block/data",
+            guardar_data: "crud/user_block/update",
+            dar_baja: "crud/user_block/dar_baja",
+            dar_alta: "crud/user_block/dar_alta",
         }
     });
 
     crud.validation_before_create = function(){
-        return true;
+       return true;
     }
 
     crud.validation_before_update = function(){
-        return true;
+       return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {
 		let row_id = $(this).attr("row_id");
         crud.modal_editar(row_id);
     });
-	
+
     $("body").on("click", ".btn-dar-baja", function () {
 		let row_id = $(this).attr("row_id");
         crud.dar_baja(row_id, ()=>{
             tabla_ajax.ajax.reload();
         });
     });
-    
+
     $("body").on("click", ".btn-dar-alta", function () {
 		let row_id = $(this).attr("row_id");
         crud.dar_alta(row_id, ()=>{

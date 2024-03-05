@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('titulo','USUARIOS')
+@section('titulo','BLOCK')
 
-@include("pages.usuarios.index.script")
-@include("pages.usuarios.index.head")
+@include("pages.block.index.script")
+@include("pages.block.index.head")
 
 @section('content')
 
@@ -14,7 +14,7 @@
             <div class="col-md-12 col-12 layout-spacing">
                 <div class="widget widget-chart-one">
                     <div class="widget-heading">
-                        <h5 class="">Unidades de Medición</h5>
+                        <h5 class="">Block</h5>
                         <button class="btn btn-success mb-2 mr-2 btn-registrar"><i data-feather="plus-circle"></i> Crear</button>
 
                     </div>
@@ -24,13 +24,17 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>Block Type</th>
+                                    <th>Codename</th>
                                     <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Rol</th>
-                                    <th>Estatus</th>
+                                    <th>Serial</th>
+                                    <th>Longitude</th>
+                                    <th>Latitude</th>
+                                    <th>Descrition</th>
+                                    <th>Estado</th>
                                     <th>Opciones</th>
                                 </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                     </div>
@@ -41,6 +45,6 @@
 
     </div>
 
-    @include("pages.usuarios.componentes.modal");
+    @include("pages.block.componentes.modal");
 
 @endsection

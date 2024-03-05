@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('titulo','USUARIOS')
+@section('titulo','MODELO DE SENSOR')
 
-@include("pages.usuarios.index.script")
-@include("pages.usuarios.index.head")
+@include("pages.sensor_model.index.script")
+@include("pages.sensor_model.index.head")
 
 @section('content')
 
@@ -24,13 +24,17 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Rol</th>
-                                    <th>Estatus</th>
+                                    <th>Nombre Parametro</th>
+                                    <th>Measurement Code</th>
+                                    <th>Nombre</th>
+                                    <th>Nombre Clave</th>
+                                    <th>Modelo</th>
+                                    <th>Max limite</th>
+                                    <th>Min limite</th>
+                                    <th>Estado</th>
                                     <th>Opciones</th>
                                 </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                     </div>
@@ -41,6 +45,6 @@
 
     </div>
 
-    @include("pages.usuarios.componentes.modal");
+    @include("pages.sensor_model.componentes.modal");
 
 @endsection
