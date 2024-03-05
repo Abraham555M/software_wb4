@@ -68,33 +68,7 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        /*
-        try {
-            $validatedData = $request->validate([
-                'psis_block_type' => 'required|min:6',
-                'block_codename' => 'required|min:4',
-                'block_name' => 'required|min:4',
-                'block_serial' => 'required|min:6',
-                'parent_block_id' => 'required',
-                'block_longitude' => 'required',
-                'block_latitude' => 'required',
-                'block_description' => 'required'
-            ],[
-                'name.required' => "El usuario es obligatorio",
-                'name.min' => "El nombre de usuario debe ser almenos :min catacteres.",
-                'user_email.required' => "El correo electrónico es obligatorio",
-                'user_email.min' => "El correo electrónico debe tener almenos :min caracteres.",
-                'user_email.email' => "El correo electrónico no es valido.",
-                'password.required' => "La contraseña es obligatorio.",
-                'password.min' => "La contraseña debe tener almenos :min caracteres.",
-                // 'password.regex' => "La contraseña no es suficientemente segura (Mayuscula, minuscula, número, caracter especial).",
-                'password.regex' => "La contraseña no es suficientemente segura (Mayuscula, minuscula).",
-            ]);
-
-        } catch (ValidationException $e) {
-            return respuesta::error($e->getMessage());
-        }*/
-        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description']);
+        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description', 'block_reporting_period', 'block_config']);
         $data_request["block_status"] = 1;
 
         return Block::crear($data_request);
@@ -106,25 +80,8 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        /*
-        try {
-            $validatedData = $request->validate([
-                'name' => 'required|min:4',
-                'user_email' => 'required|email:rfc|min:4',
-            ],[
-                'name.required' => "El usuario es obligatorio",
-                'name.min' => "El nombre de usuario debe ser almenos :min catacteres.",
-                'user_email.required' => "El correo electrónico es obligatorio",
-                'user_email.min' => "El correo electrónico debe tener almenos :min caracteres.",
-                'user_email.email' => "El correo electrónico no es valido.",
-            ]);
-
-        } catch (ValidationException $e) {
-            return respuesta::error($e->getMessage());
-        }
-        */
         $block_id = $request->input("block_id", 0);
-        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description']);
+        $data_request = $request->only(['psis_block_type', 'block_codename', 'block_name', 'block_serial', 'block_longitude', 'block_latitude', 'block_description', 'block_reporting_period', 'block_config']);
 
         return Block::actualizar($block_id, $data_request);
     }
@@ -134,7 +91,6 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_id = $request->input("block_id", 0);
 
         return Block::dar_baja($block_id);
@@ -145,7 +101,6 @@ class BlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_id = $request->input("block_id", 0);
 
         return Block::dar_alta($block_id);

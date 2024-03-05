@@ -254,6 +254,8 @@ class Block extends Model
                     ,b.block_longitude
                     ,b.block_latitude
                     ,b.block_description
+					,b.block_reporting_period
+					,b.block_config
                     ,b.block_status
                     ,count(b.block_id) over() as totalrecords
                     from block b

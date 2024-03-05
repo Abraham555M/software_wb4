@@ -12,7 +12,9 @@ $(document).ready(function() {
             "block_serial",
             "block_longitude",
             "block_latitude",
-            "block_description"
+            "block_description",
+            "block_reporting_period",
+            "block_config",
         ],
         create_requiere : [],
         pk: "block_id",

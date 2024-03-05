@@ -71,7 +71,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Latitude *</label>
@@ -83,7 +82,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Description *</label>
@@ -92,6 +90,28 @@
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
                                 <input type="text" class="form-control" id="block_description" name="block_description">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Reporting Period *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="number" class="form-control" id="block_reporting_period" name="block_reporting_period">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Config *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="block_config" name="block_config">
                             </div>
                         </div>
                     </div>

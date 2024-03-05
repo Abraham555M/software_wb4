@@ -41,7 +41,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="person_lastname" name="person_lastname">
+                                <input type="textare" class="form-control" id="person_lastname" name="person_lastname">
                             </div>
                         </div>
                     </div>

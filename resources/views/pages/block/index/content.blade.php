@@ -30,9 +30,9 @@
                                     <th>Serial</th>
                                     <th>Longitude</th>
                                     <th>Latitude</th>
-                                    <th>Descrition</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
+                                    <th>Description</th>
+                                    <th>Estatus</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>
