@@ -90,13 +90,6 @@ class SensorController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        /*
-        try {
-            $validatedData = $request->validate([
-            ]);
-        } catch (ValidationException $e) {
-            return respuesta::error($e->getMessage());
-        }*/
         $data_request = $request->only(['sm_id', 'sensor_codename', 'sensor_serial']);
         $data_request["sensor_status"] = 1;
 

@@ -14,7 +14,7 @@
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Sensor Name *</label>
+                            <label>Model *</label>
                             <select class="form-control" name="sm_id" id="sm_id">
                                 <option value="" disabled>Elije un sensor</option>
                                 @foreach ($lista_sensor_model as $key => $rol)
@@ -26,7 +26,7 @@
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Sensor Codename *</label>
+                            <label>Codename *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
@@ -38,7 +38,7 @@
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Sensor Serial *</label>
+                            <label>Serial *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>

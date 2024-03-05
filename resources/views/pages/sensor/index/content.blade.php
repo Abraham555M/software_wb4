@@ -25,7 +25,7 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Name</th>
-                                    <th>Sensor Codename</th>
+                                    <th>Codename</th>
                                     <th>Serial</th>
                                     <th>Estatus</th>
                                     <th>Opciones</th>
