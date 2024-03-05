@@ -241,7 +241,7 @@ class PSISSeeder extends Seeder
             [
                 'psis_code' => '000025',
                 'psis_type_code' => '000006',
-                'psis_value' => 'RIESGO',
+                'psis_value' => 'DESCONECTADO',
                 'psis_order' => 2,
                 'psis_status' => 1,
                 'created_at' => $now,
@@ -250,30 +250,12 @@ class PSISSeeder extends Seeder
             [
                 'psis_code' => '000026',
                 'psis_type_code' => '000006',
-                'psis_value' => 'PELIGRO',
+                'psis_value' => 'ERROR',
                 'psis_order' => 3,
                 'psis_status' => 1,
                 'created_at' => $now,
                 'updated_at' => $now
-            ],
-            [
-                'psis_code' => '000027',
-                'psis_type_code' => '000006',
-                'psis_value' => 'DESCONECTADO',
-                'psis_order' => 4,
-                'psis_status' => 1,
-                'created_at' => $now,
-                'updated_at' => $now
-            ],
-            [
-                'psis_code' => '000028',
-                'psis_type_code' => '000006',
-                'psis_value' => 'ERROR',
-                'psis_order' => 5,
-                'psis_status' => 1,
-                'created_at' => $now,
-                'updated_at' => $now
-            ],
+            ]
         ]);
     }
 }

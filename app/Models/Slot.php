@@ -54,6 +54,9 @@ class Slot extends Model
 				   	,s.down_risk_limit
 				   	,s.down_danger_limit
 				   	,ps.psis_value
+					,s.slot_config
+					,s.slot_visible
+					,s.slot_supervise
                     ,s.slot_status
 					,count(s.slot_id) over() as totalrecords
 					from slot s

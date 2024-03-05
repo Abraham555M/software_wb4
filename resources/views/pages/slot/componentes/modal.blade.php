@@ -1,4 +1,12 @@
 <!-- Modal -->
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/css/select2.min.css" rel="stylesheet" />
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/js/select2.min.js"></script>
+
 <div class="modal fade" id="crudModal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -35,19 +43,17 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6" id="parameter-list">
                         <div class="form-group">
                             <label>Name Parameter *</label>
                             <select class="form-control" name="parameter_id" id="parameter_id">
                                 <option value="" disabled>Elije un parameter</option>
                                 @foreach ($lista_parameter as $key => $p)
-                                <option value="{{$p->parameter_id}}" >{{$p->parameter_name}}</option>
+                                    <option value="{{$p->parameter_id}}">{{$p->parameter_name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Up Danger Limit *</label>
@@ -59,7 +65,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Up Risk Limit</label>
@@ -71,7 +76,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Down Risk Limit</label>
@@ -83,7 +87,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Down Ranger Limit</label>
@@ -95,7 +98,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Monithoring Status *</label>
@@ -107,7 +109,39 @@
                             </select>
                         </div>
                     </div>
-
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Config *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="slot_config" name="slot_config">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Visible *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="slot_visible" name="slot_visible">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Supervise *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="text" class="form-control" id="slot_supervise" name="slot_supervise">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </form>
             <div class="row">

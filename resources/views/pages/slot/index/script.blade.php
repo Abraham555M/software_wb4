@@ -90,7 +90,22 @@
                 { data: 'up_risk_limit' },
                 { data: 'down_risk_limit' },
                 { data: 'down_danger_limit' },
-                { data: 'psis_value' },
+                {
+                    data: 'psis_value',
+                    render: function( data, type, row ) {
+                        switch (data) {
+                            case 'NORMAL':
+                                return '<span class="shadow-none badge badge-primary">Normal</span>';
+                            break;
+                            case 'DESCONECTADO':
+                                return '<span class="shadow-none badge badge-warning">Desconectado</span>';
+                            break;
+                            default:
+                                return '<span class="shadow-none badge badge-danger">Error</span>';
+                            break;
+					    }
+                    }
+                },
                 {
                     data: 'slot_status',
                     render: function( data, type, row ) {

@@ -13,7 +13,10 @@ $(document).ready(function() {
             "up_risk_limit",
             "down_risk_limit",
             "down_danger_limit",
-            "psis_monitoring_status"
+            "psis_monitoring_status",
+            "slot_config",
+            "slot_visible",
+            "slot_supervise"
         ],
         create_requiere : [],
         pk: "slot_id",
@@ -27,28 +30,12 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == password_confirmation){
-            return true;
-        }
-
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        $('#parameter_id').select2();
+        return true;
     }
 
     crud.validation_before_update = function(){
-        let password = $("#password").val();
-        let password_confirmation= $("#password_confirm").val();
-        if(password == "" && password_confirmation == ""){
-            return true;
-        }
-
-        if(password == password_confirmation){
-            return true
-        }
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
-        return false;
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

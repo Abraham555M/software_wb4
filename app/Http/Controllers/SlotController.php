@@ -106,7 +106,7 @@ class SlotController extends Controller
         } catch (ValidationException $e) {
             return respuesta::error($e->getMessage());
         }*/
-        $data_request = $request->only(['block_id', 'sensor_id', 'parameter_id', 'up_danger_limit', 'up_risk_limit', 'down_risk_limit', 'down_danger_limit', 'psis_monitoring_status']);
+        $data_request = $request->only(['block_id', 'sensor_id', 'parameter_id', 'up_danger_limit', 'up_risk_limit', 'down_risk_limit', 'down_danger_limit', 'psis_monitoring_status', 'slot_config', 'slot_visible', 'slot_supervise']);
         $data_request["slot_status"] = 1;
 
         return Slot::crear($data_request);
@@ -127,7 +127,7 @@ class SlotController extends Controller
         }
         */
         $slot_id = $request->input("slot_id", 0);
-        $data_request = $request->only(['block_id', 'sensor_id', 'parameter_id', 'up_danger_limit', 'up_risk_limit', 'down_risk_limit', 'down_danger_limit', 'psis_monitoring_status']);
+        $data_request = $request->only(['block_id', 'sensor_id', 'parameter_id', 'up_danger_limit', 'up_risk_limit', 'down_risk_limit', 'down_danger_limit', 'psis_monitoring_status', 'slot_config', 'slot_visible', 'slot_supervise']);
 
         return Slot::actualizar($slot_id, $data_request);
     }
