@@ -73,6 +73,9 @@ class Sender extends Model
 					,st.st_name
 					,s.sender_serial
 					,s.sender_max_time_offline
+					,s.sender_sim_number
+					,s.sender_config
+					,s.sender_last_heart_beat
 					,s.sender_status
 					,count(s.sender_id) over() as totalrecords
 					from sender s

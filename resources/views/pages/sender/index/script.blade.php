@@ -86,6 +86,7 @@
                 { data: 'st_name' },
                 { data: 'sender_serial' },
                 { data: 'sender_max_time_offline' },
+                { data: 'sender_last_heart_beat' },
                 {
                     data: 'sender_status',
                     render: function( data, type, row ) {

@@ -45,6 +45,27 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Sim Number *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                                <input type="number" class="form-control" id="sender_sim_number" name="sender_sim_number">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-12">
+                        <div class="form-group">
+                            <label>Config *</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
+                                </div>
+                            <textarea class="form-control" id="sender_config" name="sender_config"> </textarea>                            </div>
+                        </div>
+                    </div>
                 </div>
             </form>
             <div class="row">

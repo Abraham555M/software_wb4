@@ -24,11 +24,12 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Numero Serial</th>
-                                    <th>Max Fuera de Linea</th>
+                                    <th>Name</th>
+                                    <th>Serial</th>
+                                    <th>Max Time offline</th>
+                                    <th>Last Heart Beat</th>
                                     <th>Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

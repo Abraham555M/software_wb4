@@ -9,6 +9,8 @@ $(document).ready(function() {
             "st_id",
             "sender_serial",
             "sender_max_time_offline",
+            "sender_sim_number",
+            "sender_config"
         ],
         create_requiere : [],
         pk: "sender_id",
@@ -26,7 +28,7 @@ $(document).ready(function() {
     }
 
     crud.validation_before_update = function(){
-        return true; 
+        return true;
     }
 
 	$("body").on("click", ".btn-editar", function () {

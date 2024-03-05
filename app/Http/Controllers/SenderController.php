@@ -91,7 +91,7 @@ class SenderController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $data_request = $request->only(['st_id', 'sender_serial', 'sender_max_time_offline']);
+        $data_request = $request->only(['st_id', 'sender_serial', 'sender_max_time_offline', 'sender_sim_number', 'sender_config', 'sender_last_heart_beat']);
         $data_request["sender_status"] = 1;
 
         return Sender::crear($data_request);
@@ -104,7 +104,7 @@ class SenderController extends Controller
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
         $sender_id = $request->input("sender_id", 0);
-        $data_request = $request->only(['st_id', 'sender_serial', 'sender_max_time_offline']);
+        $data_request = $request->only(['st_id', 'sender_serial', 'sender_max_time_offline', 'sender_sim_number', 'sender_config', 'sender_last_heart_beat']);
 
         return Sender::actualizar($sender_id, $data_request);
     }
