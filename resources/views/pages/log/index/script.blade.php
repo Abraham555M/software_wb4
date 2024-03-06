@@ -16,7 +16,7 @@ $(function () {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    
+
     var tabla_ajax =  $('#tabla_lista').DataTable({
         processing: true,
         serverSide: true,
@@ -92,7 +92,7 @@ $(function () {
         ],
         columns: [
             { data: 'sender_serial' },
-            {   
+            {
                 data: 'created_at',
                 render: function( data, type, row ) {
                     return (data == null)? "" : moment(data).format("DD/MM/YY  HH:mm:ss");

@@ -16,12 +16,21 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-
-        const tabla_ajax =  $('#tabla_lista').DataTable({
-            processing: true,
-            serverSide: true,
-            // scrollX: true,
-            // ajax: "venta_lista_ajax",
+        var tabla_ajax =  $('#tabla_lista').DataTable({
+        processing: true,
+        serverSide: true,
+        //scrollX: true,
+        initComplete : function() {
+            var input = $('.dataTables_filter input').unbind(),
+            self = this.api(),
+            $searchButton = $('<button class="btn btn-success mb-2 ml-2">')
+                       .text('Buscar')
+                       .click(function() {
+                          self.search(input.val()).draw();
+                       })
+            $('.dataTables_filter').append($searchButton);
+        },
+        // ajax: "venta_lista_ajax",
             ajax: {
                 "url": "crud/block/lista_ajax",
                 "data": function (d) {

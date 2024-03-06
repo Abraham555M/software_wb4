@@ -67,7 +67,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="block_longitude" name="block_longitude">
+                                <input type="number" class="form-control" id="block_longitude" name="block_longitude">
                             </div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="block_latitude" name="block_latitude">
+                                <input type="number" class="form-control" id="block_latitude" name="block_latitude">
                             </div>
                         </div>
                     </div>
@@ -104,14 +104,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-12">
                         <div class="form-group">
                             <label>Config *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="block_config" name="block_config">
+                                <textarea class="form-control" id="block_config" name="block_config"> </textarea>
                             </div>
                         </div>
                     </div>

@@ -39,36 +39,29 @@ class SenderRequest extends Model
                     :rowperpage::int as rowperpage,
                     :searchvalue::varchar(50) as palabra
                 ),
-                sender_request_datos as (
-                    select
-					sr.sr_id
-					,s.sender_serial
-					,sr.sr_user_agent
-					,sr.sr_datetime_sender
-					,sr.sr_header
-					,p.psis_value
-					,count(sr.sr_id) over() as totalrecords
-					from sender_request sr
-					JOIN sender s ON s.sender_id = sr.sender_id
-					JOIN parameter_system p ON p.psis_code = sr.psis_sr_status
-				),
-                sender_request_busqueda as (
-                    select p.* , count(sr_id) over() as totalrecordswithfilter
-                    from sender_request_datos p
-                    cross join datos_input di
-                    where sr_user_agent::text ilike  '%'||di.palabra||'%'
-					or sr_datetime_sender::text ilike  '%'||di.palabra||'%'
-					or sr_header::text ilike  '%'||di.palabra||'%'
+                conteo as(
+                    select count(sr.sr_id) as totalrecords from sender_request sr
                 ),
-                sender_request_paginado as (
+                request_busqueda as (
+                    select sr.*
+                    , count(sr_id) over() as totalrecordswithfilter
+                    from sender_request sr
+                    cross join datos_input di
+                    where
+                    sender_serial ilike  '%'||di.palabra||'%'
+                    or
+                    sr_content_request ilike '%'||di.palabra||'%'
+                ),
+                request_paginado as (
                     select
                     *
-                    from sender_request_busqueda
+                    from request_busqueda
+                    cross join conteo
                     order by ".$columnName." ".$columnSortOrder."
                     offset (select start from datos_input)
                     limit (select rowperpage from datos_input)
                 )
-                select * from sender_request_paginado
+                select * from request_paginado
             "),
             ["searchvalue"=>$searchValue, "skip"=> $start, "rowperpage"=>$rowperpage ]
         );
