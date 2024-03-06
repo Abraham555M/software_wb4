@@ -32,8 +32,8 @@
                                         <th>Down Risk Limit</th>
                                         <th>Down Danger Limit</th>
                                         <th>Monithoring Status</th>
-                                        <th>Estado</th>
-                                        <th>Opciones</th>
+                                        <th>Estatus</th>
+                                        <th>Options</th>
                                     </tr>
                                 </thead>
                             </table>

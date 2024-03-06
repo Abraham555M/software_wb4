@@ -137,17 +137,26 @@ class Slot extends Model
         }
     }
 
-    static public function lista_sensor(){
+    static public function lista_slot_sensor(){
         return DB::select(
             DB::raw("
                 SELECT
-                slot_id
-                FROM slot
+                st.slot_id
+                ,s.sensor_id
+                ,CONCAT(sm.sm_name, ' - ', s.sensor_serial) AS concatenado
+                FROM slot st
+                JOIN sensor s ON s.sensor_id = st.sensor_id
+                JOIN sensor_model sm ON sm.sm_id = s.sm_id
             "),
             [ ]
         );
     }
-
+    static public function obtener_sensor_id_por_slot($slot_id) {
+        return DB::table('slot')
+            ->join('sensor', 'sensor.sensor_id', '=', 'slot.sensor_id')
+            ->where('slot.slot_id', $slot_id)
+            ->value('sensor.sensor_id');
+    }
     static public function get_detalle($slot_id){
         if(empty($slot_id)){
             return respuesta::error("Parametros no validos.");

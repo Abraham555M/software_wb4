@@ -30,8 +30,7 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        $('#parameter_id').select2();
-        return true;
+       return true;
     }
 
     crud.validation_before_update = function(){

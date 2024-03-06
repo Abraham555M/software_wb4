@@ -83,11 +83,6 @@
             ],
             columns: [
                 { data: 'measurement_id' },
-                { data: 'sm_name' },
-                { data: 'up_danger_limit' },
-                { data: 'up_risk_limit' },
-                { data: 'down_risk_limit' },
-                { data: 'down_danger_limit' },
                 { data: 'measurement_date' },
                 { data: 'measurement_value' },
                 {

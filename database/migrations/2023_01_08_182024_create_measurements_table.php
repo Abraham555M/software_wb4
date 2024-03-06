@@ -19,7 +19,6 @@ class CreateMeasurementsTable extends Migration
             $table->integer('slot_id')->nullable();
             $table->timestamp('measurement_date')->useCurrent();
             $table->decimal('measurement_value', 10, 4)->nullable();
-            $table->integer('measurement_status')->nullable();;
             $table->timestamps();
         });
     }

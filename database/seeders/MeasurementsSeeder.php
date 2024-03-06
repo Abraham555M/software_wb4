@@ -21,6 +21,7 @@ class MeasurementsSeeder extends Seeder
         DB::table('measurement')->insert(
             [
                 // 'me_id' => 1,
+                'slot_id' => 1,
                 'sensor_id' => 1,
                 'measurement_date' => '07/07/12',
                 'measurement_value' => 1,

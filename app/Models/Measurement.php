@@ -89,18 +89,14 @@ class Measurement extends Model
                 measurement_datos as (
                     select
                     m.measurement_id
-					,sm.sm_name
-					,st.up_danger_limit
-					,st.up_risk_limit
-					,st.down_risk_limit
-					,st.down_danger_limit
+					,s.sensor_id
+					,st.slot_id
 					,m.measurement_date
 					,m.measurement_value
 					,count(m.measurement_id) over() as totalrecords
                     from measurement m
 					JOIN sensor s ON m.sensor_id = s.sensor_id
-					JOIN slot st ON st.slot_id = m.slot_id
-					JOIN sensor_model sm ON sm.sm_id = s.sm_id
+					JOIN slot st ON st.slot_id = m.slot_id					
                 ),
                 measurement_busqueda as (
                     select b.* , count(measurement_id) over() as totalrecordswithfilter
