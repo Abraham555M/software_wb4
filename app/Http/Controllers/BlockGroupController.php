@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
 use App\Models\BlockGroup;
+use App\Models\User;
 use App\Models\ParameterSystem;
 
 
@@ -17,9 +18,11 @@ class BlockGroupController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
+        $user_list = User::lista_user_owner();
 
         return View::make('pages.block_group.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_user_roles", $user_roles)
+            ->with("lista_user_owner", $user_list);
     }
 
     public function lista_ajax (Request $request){
@@ -57,7 +60,6 @@ class BlockGroupController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_group_id = $request->input("block_group_id", 0);
 
         return BlockGroup::get($block_group_id);
@@ -68,8 +70,6 @@ class BlockGroupController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
-
         $data_request = $request->only(['block_group_name', 'user_id_owner', 'block_group_contador']);
         $data_request["block_group_status"] = 1;
         return BlockGroup::crear($data_request);
@@ -81,7 +81,6 @@ class BlockGroupController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_group_id = $request->input("block_group_id", 0);
         $data_request = $request->only(['block_group_name', 'user_id_owner', 'block_group_contador']);
 
@@ -93,7 +92,6 @@ class BlockGroupController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_group_id  = $request->input("block_group_id", 0);
 
         return BlockGroup::dar_baja($block_group_id );
@@ -104,7 +102,6 @@ class BlockGroupController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $block_group_id  = $request->input("block_group_id", 0);
 
         return BlockGroup::dar_alta($block_group_id);

@@ -37,12 +37,13 @@ class BlockGroup extends Model
                     select
 					bg.block_group_id
 					,bg.block_group_name
-					,bg.user_id_owner
+					,ut.name
 					,bg.block_group_contador
 					,bg.block_group_status
 
 					,count(bg.block_group_id) over() as totalrecords
 					from block_group bg
+					JOIN user_table ut ON ut.user_id = bg.user_id_owner
                 ),
                 block_group_busqueda as (
                     select p.* , count(block_group_id) over() as totalrecordswithfilter

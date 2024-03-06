@@ -26,12 +26,12 @@
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Id Owner *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="number" class="form-control" id="user_id_owner" name="user_id_owner">
-                            </div>
+                            <select class="form-control" name="user_id_owner" id="user_id_owner">
+                                <option value="" disabled>Elije un owner</option>
+                                @foreach ($lista_user_owner as $key => $rol)
+                                    <option value="{{$rol->user_id}}" >{{$rol->id_name_user}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 

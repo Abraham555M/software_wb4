@@ -1,4 +1,7 @@
 {{-- <script> --}}
+    <link href="ruta/a/tu/css/select2.min.css" rel="stylesheet" />
+    <script src="ruta/a/tu/js/jquery.min.js"></script>
+    <script src="ruta/a/tu/js/select2.min.js"></script>
 
 var crud = new crud_administracion();
 
@@ -23,6 +26,11 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
+        $('#sender_id').select2({
+            theme: 'bootstrap', // Puedes cambiar el tema según tus preferencias
+            allowClear: true    // Puedes permitir despejar la selección si lo deseas
+            // Otras opciones de configuración...
+        });
         return true;
     }
 

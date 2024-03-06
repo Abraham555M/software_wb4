@@ -84,7 +84,7 @@
             columns: [
                 { data: 'block_group_id' },
                 { data: 'block_group_name' },
-                { data: 'user_id_owner' },
+                { data: 'name' },
                 { data: 'block_group_contador'},
                 {
                     data: 'block_group_status',

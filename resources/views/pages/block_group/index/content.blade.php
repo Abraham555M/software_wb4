@@ -25,7 +25,7 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Name</th>
-                                    <th>Id Owner</th>
+                                    <th>User Name</th>
                                     <th>Group Contador</th>
                                     <th>Estatus</th>
                                     <th>Opciones</th>
