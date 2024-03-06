@@ -121,6 +121,21 @@ class UserBlock extends Model
         }
     }
 
+    static public function lista_slot_sensor($noti_status){
+        return DB::select(
+            DB::raw("
+                SELECT
+                st.slot_id
+                ,s.sensor_id
+                ,CONCAT(sm.sm_name, ' - ', s.sensor_serial) AS concatenado
+                FROM slot st
+                JOIN sensor s ON s.sensor_id = st.sensor_id
+                JOIN sensor_model sm ON sm.sm_id = s.sm_id
+            "),
+            [ ]
+        );
+    }
+
 
 }
 
