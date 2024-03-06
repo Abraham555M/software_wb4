@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlockController;
 use App\Http\Controllers\estacionController;
 use App\Http\Controllers\SlotController;
 use App\Http\Controllers\WebhookController;
@@ -31,6 +32,8 @@ Route::group([
     Route::post('historico/{block_id}', [estacionController::class, 'historico']);
     Route::post('comparaciones_parametro', [estacionController::class, 'comparaciones_parametro']);
     Route::post('test', [estacionController::class, 'test']);
+    Route::get('resumen/{block_id}', [BlockController::class, 'detalle_estacion']);
+
 });
 
 
