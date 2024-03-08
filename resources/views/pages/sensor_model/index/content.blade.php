@@ -24,15 +24,15 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre Parametro</th>
+                                    <th>Parameter Name</th>
                                     <th>Measurement Code</th>
-                                    <th>Nombre</th>
-                                    <th>Nombre Clave</th>
-                                    <th>Modelo</th>
+                                    <th>Name</th>
+                                    <th>Codename</th>
+                                    <th>Model</th>
                                     <th>Max limite</th>
                                     <th>Min limite</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
+                                    <th>Estatus</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

@@ -13,6 +13,7 @@ use App\Models\SensorModel;
 use App\Models\ParameterSystem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 class SensorModelController extends Controller
 {
@@ -64,7 +65,6 @@ class SensorModelController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-
         $sm_id= $request->input("sm_id", 0);
 
         return SensorModel::get($sm_id);
@@ -78,6 +78,14 @@ class SensorModelController extends Controller
         $data_request = $request->only(['parameter_id', 'mu_id', 'sm_name', 'sm_codename', 'sm_model', 'sm_max_limit', 'sm_min_limit']);
         $data_request["sm_status"] = 1;
 
+          // Validar que el sensor_serial sea único
+          $validator = Validator::make($data_request, [
+            'sm_model' => 'unique:sensor_model,sm_model',
+        ]);
+        if ($validator->fails()) {
+            return respuesta::error("El campo Model debe ser único.");
+        }
+
         return SensorModel::crear($data_request);
     }
 
@@ -89,6 +97,14 @@ class SensorModelController extends Controller
         }
         $sm_id= $request->input("sm_id", 0);
         $data_request = $request->only(['parameter_id', 'mu_id', 'sm_name', 'sm_codename', 'sm_model', 'sm_max_limit', 'sm_min_limit']);
+
+         // Validar que el sensor_serial sea único
+         $validator = Validator::make($data_request, [
+            'sm_model' => 'unique:sensor_model,sm_model',
+        ]);
+        if ($validator->fails()) {
+            return respuesta::error("El campo Model debe ser único.");
+        }
 
         return SensorModel::actualizar($sm_id, $data_request);
     }

@@ -58,7 +58,7 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <div class="form-group">
-                            <label>Modelo *</label>
+                            <label>Model *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
@@ -69,7 +69,7 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <div class="form-group">
-                            <label>Limite maximo *</label>
+                            <label>Max Limit *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
@@ -80,7 +80,7 @@
                     </div>
                     <div class="col-12 col-md-4">
                         <div class="form-group">
-                            <label>Limite minimo *</label>
+                            <label>Min Limit *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
