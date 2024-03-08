@@ -26,7 +26,7 @@ class BlockGroupSeeder extends Seeder
                 // 'person_id' => 1,
                 'block_group_name' => 'PRUEBAS DTU',
                 'user_id_owner' => 1,
-                'block_group_contador' => 0,
+                'block_group_contador' => 3,
                 'block_group_status' => 1,
                 'created_at' => $now,
                 'updated_at' => $now
@@ -34,7 +34,7 @@ class BlockGroupSeeder extends Seeder
                 // 'person_id' => 1,
                 'block_group_name' => 'SUNASS 2021',
                 'user_id_owner' => 1,
-                'block_group_contador' => 0,
+                'block_group_contador' => 1,
                 'block_group_status' => 1,
                 'created_at' => $now,
                 'updated_at' => $now
