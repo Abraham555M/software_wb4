@@ -27,7 +27,7 @@ class User extends Authenticatable implements JWTSubject
     protected $fillable = [
         'name',
         'password',
-        'user_state',
+        'user_status',
         'user_email',
         'expiration_date',
         'user_creator',
@@ -79,7 +79,7 @@ class User extends Authenticatable implements JWTSubject
             $rowperpage = null;
         }
 
-        return DB::select( 
+        return DB::select(
             DB::raw("
                 with
                 datos_input as (
@@ -92,9 +92,9 @@ class User extends Authenticatable implements JWTSubject
                     select
 					u.user_id
 					,u.name
-					,u.user_status
 					,u.user_email
 					,u.psis_user_role
+                    ,u.user_status
 					,count(u.user_id) over() as totalrecords
 					from user_table u
                 ),
@@ -143,8 +143,6 @@ class User extends Authenticatable implements JWTSubject
     }
 
     static public function cambiar_estado($user_id, $estado){
-        
-
         return self::actualizar($user_id,[
             "user_status" => $estado
         ]);
@@ -171,6 +169,18 @@ class User extends Authenticatable implements JWTSubject
         } else {
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
+    }
+
+    static public function lista_user(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            user_id
+		    ,name
+            FROM user_table
+            "),
+            [ ]
+        );
     }
 
 }

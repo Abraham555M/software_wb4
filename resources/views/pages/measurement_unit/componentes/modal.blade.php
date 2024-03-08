@@ -14,7 +14,7 @@
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Codigo *</label>
+                            <label>Measurement Unit Code *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
@@ -25,17 +25,15 @@
                     </div>
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Grupo *</label>
+                            <label>Measurement Unit Group *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5">@</span>
+                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="mu_group" name="mu_group">
+                                <input type="number" class="form-control" id="mu_group" name="mu_group">
                             </div>
                         </div>
                     </div>
-                    
-                    
                 </div>
             </form>
             <div class="row">
@@ -48,7 +46,7 @@
         <div class="modal-footer">
             <button class="btn" data-dismiss="modal"> <i data-feather="x-circle"></i> Cerrar</button>
             <button type="button" class="btn btn-primary btn-confirmar">Confirmar</button>
-            
+
         </div>
     </div>
     </div>

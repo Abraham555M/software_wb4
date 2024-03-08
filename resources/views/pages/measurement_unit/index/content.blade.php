@@ -29,7 +29,7 @@
                                     <th>Estado</th>
                                     <th>Opciones</th>
                                 </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                     </div>
@@ -40,6 +40,6 @@
 
     </div>
 
-    @include("pages.mesurement_unit.componentes.modal");
+    @include("pages.measurement_unit.componentes.modal");
 
 @endsection

@@ -18,7 +18,7 @@
         });
 
         const exportDataTable = 'UnidadesDeMedicion';
-        
+
         const tabla_ajax =  $('#tabla_lista').DataTable({
             processing: true,
             serverSide: true,
@@ -87,7 +87,7 @@
                 { data: 'mu_id' },
                 { data: 'mu_code' },
                 { data: 'mu_group' },
-                { 
+                {
                     data: 'mu_status',
                     render: function( data, type, row ) {
                         switch (data) {
@@ -102,7 +102,7 @@
 					    }
                     }
                 },
-                { 
+                {
 					data: 'mu_id',
 					render: function( data, type, row ) {
 						let boton_editar = '<span title="Editar" row_id="'+data+'" class="icon-option icon-option-primary btn-editar"><i data-feather="edit"></i></span>';
@@ -116,7 +116,7 @@
 						} else {
                             boton_estado = '<span title="Dar Baja" row_id="'+data+'" class="icon-option icon-option-delete btn-dar-baja"><i data-feather="x-circle"></i></span>';
                         }
-                        
+
 						return boton_editar+' '+boton_estado;
 					}
 				}

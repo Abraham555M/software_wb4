@@ -31,7 +31,7 @@ class SenderType extends Model
             $rowperpage = null;
         }
 
-        return DB::select( 
+        return DB::select(
             DB::raw("
                 with
                 datos_input as (
@@ -98,7 +98,7 @@ class SenderType extends Model
     }
 
     static public function cambiar_estado($id, $estado){
-        
+
         return self::actualizar($id,[
             self::$status => $estado
         ]);
@@ -125,6 +125,19 @@ class SenderType extends Model
         } else {
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
+    }
+
+    static public function lista_sender_type(){
+        return DB::select(
+            DB::raw("
+            SELECT
+           	st_id
+            ,st_name
+			,st_model
+            FROM sender_type
+            "),
+            [ ]
+        );
     }
 
 
