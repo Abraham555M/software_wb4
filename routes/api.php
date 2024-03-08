@@ -48,6 +48,7 @@ Route::group([
     Route::post('dar-alta/{block_group_id}', [BlockGroupController::class, 'usuario_dar_alta']);
     Route::get('ver/{block_group_id}', [BlockGroupController::class, 'usuario_ver']);
     Route::post('listar', [BlockGroupController::class, 'usuario_listar']);
+    Route::get('listar-estaciones', [BlockGroupController::class, 'usuario_listar_estaciones']);
     
 });
 
