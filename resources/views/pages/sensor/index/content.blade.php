@@ -28,7 +28,7 @@
                                     <th>Codename</th>
                                     <th>Serial</th>
                                     <th>Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

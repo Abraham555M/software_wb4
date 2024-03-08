@@ -10,6 +10,7 @@ use App\Http\Controllers\respuesta;
 use App\Models\Sensor;
 use App\Models\SensorModel;
 use App\Models\ParameterSystem;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 class SensorController extends Controller
@@ -93,6 +94,14 @@ class SensorController extends Controller
         $data_request = $request->only(['sm_id', 'sensor_codename', 'sensor_serial']);
         $data_request["sensor_status"] = 1;
 
+        // Validar que el sensor_serial sea único
+        $validator = Validator::make($data_request, [
+            'sensor_serial' => 'unique:sensor,sensor_serial',
+        ]);
+        if ($validator->fails()) {
+            return respuesta::error("El campo Serial debe ser único.");
+        }
+
         return Sensor::crear($data_request);
     }
 
@@ -102,16 +111,16 @@ class SensorController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        /*
-        try {
-            $validatedData = $request->validate([
-            ]);
-        } catch (ValidationException $e) {
-            return respuesta::error($e->getMessage());
-        }
-        */
         $sensor_id= $request->input("sensor_id", 0);
         $data_request = $request->only(['sm_id', 'sensor_codename', 'sensor_serial']);
+
+        // Validar que el sensor_serial sea único
+        $validator = Validator::make($data_request, [
+            'sensor_serial' => 'unique:sensor,sensor_serial',
+        ]);
+        if ($validator->fails()) {
+            return respuesta::error("El campo Serial debe ser único.");
+        }
 
         return Sensor::actualizar($sensor_id, $data_request);
     }
