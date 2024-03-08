@@ -6,12 +6,14 @@ $(document).ready(function() {
 	crud.iniciar({
         title: "Monitoring Event",
         fields: [
+            "slot_id",
             "parameter_id",
             "block_id",
             "sensor_id",
+            "measurement_id",
             "psis_monitoring_status",
             "me_description",
-            "me_limit_value",
+            "me_limit_value"
         ],
         create_requiere : [],
         pk: "me_id",
@@ -33,6 +35,12 @@ $(document).ready(function() {
     }
 
 	$("body").on("click", ".btn-editar", function () {
+        document.getElementById("lista-parameter").style.display = "block";
+        document.getElementById("lista-block").style.display = "block";
+        document.getElementById("lista-sensor").style.display = "block";
+        $("#parameter_id").prop("disabled", true);
+        $("#block_id").prop("disabled", true);
+        $("#sensor_id").prop("disabled", true);
 		let row_id = $(this).attr("row_id");
         crud.modal_editar(row_id);
     });
@@ -52,6 +60,9 @@ $(document).ready(function() {
     });
 
     $("body").on("click", ".btn-registrar", function () {
+        document.getElementById("lista-parameter").style.display = "none";
+        document.getElementById("lista-block").style.display = "none";
+        document.getElementById("lista-sensor").style.display = "none";
         crud.modal_crear();
     });
 

@@ -12,7 +12,7 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id = 'lista-parameter'>
                         <div class="form-group">
                             <label>Parameter Name *</label>
                             <select class="form-control" name="parameter_id" id="parameter_id">
@@ -23,7 +23,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id = 'lista-block'>
                         <div class="form-group">
                             <label>Block Name *</label>
                             <select class="form-control" name="block_id" id="block_id">
@@ -34,13 +34,36 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6" id = 'lista-sensor'>
                         <div class="form-group">
                             <label>Sensor Codename *</label>
                             <select class="form-control" name="sensor_id" id="sensor_id">
                                 <option value="" disabled>Elije un sensor</option>
                                 @foreach ($lista_sensor as $key => $rol)
                                 <option value="{{$rol->sensor_id}}" >{{$rol->sensor_codename}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6" id = 'lista-parameter'>
+                        <div class="form-group">
+                            <label>Slot Id *</label>
+                            <select class="form-control" name="slot_id" id="slot_id">
+                                <option value="" disabled>Elije un parameter</option>
+                                @foreach ($lista_slot as $key => $rol)
+                                <option value="{{$rol->slot_id}}" >{{$rol->concatenacion}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6" id = 'lista-sensor'>
+                        <div class="form-group">
+                            <label>Measurement value *</label>
+                            <select class="form-control" name="measurement_id" id="measurement_id">
+                                <option value="" disabled>Elije un sensor</option>
+                                @foreach ($lista_measurement as $key => $rol)
+                                <option value="{{$rol->measurement_id}}" >{{$rol->measurement_value}}</option>
                                 @endforeach
                             </select>
                         </div>

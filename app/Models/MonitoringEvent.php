@@ -22,7 +22,7 @@ class MonitoringEvent extends Model
         'sensor_id',
         'measurement_id',
         'me_description',
-        'me_limit_value',       
+        'me_limit_value',
         'me_status'
     ];
     static public function listado_datatable ($columnName, $columnSortOrder, $searchValue, $start, $rowperpage){
@@ -42,9 +42,7 @@ class MonitoringEvent extends Model
                 monitoring_event_datos as (
                     select
 					me.me_id
-					,p.parameter_name
-					,b.block_name
-					,s.sensor_codename
+					,CONCAT(s.slot_id, ' - ',b.block_codename, ' - ',se.sensor_serial, ' - ',p.parameter_name) AS concatenacion
 					,m.measurement_value
                     ,ps.psis_value
 					,me.me_description
@@ -52,11 +50,12 @@ class MonitoringEvent extends Model
 					,me.me_status
 					,count(me.me_id) over() as totalrecords
 					from monitoring_event me
-					JOIN parameter p ON p.parameter_id = me.parameter_id
-					JOIN block b on b.block_id = me.block_id
-					JOIN sensor s ON s.sensor_id = me.sensor_id
 					JOIN measurement m ON m.measurement_id = me.measurement_id
                     JOIN parameter_system ps ON ps.psis_code = me.psis_monitoring_status
+					JOIN slot s ON s.slot_id = me.slot_id
+					JOIN parameter p ON p.parameter_id = me.parameter_id
+					JOIN block b ON b.block_id = me.block_id
+					JOIN sensor se ON se.sensor_id = me.sensor_id
                 ),
                 monitoring_event_busqueda as (
                     select p.* , count(me_id) over() as totalrecordswithfilter

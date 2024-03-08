@@ -83,9 +83,8 @@
             ],
             columns: [
                 { data: 'me_id' },
-                { data: 'parameter_name' },
-                { data: 'block_name' },
-                { data: 'sensor_codename' },
+                { data: 'concatenacion' },
+                { data: 'measurement_value' },
                 { data: 'psis_value' },
                 { data: 'me_description' },
                 { data: 'me_limit_value' },

@@ -21,11 +21,13 @@ class UserBlockController extends Controller
         $user_roles = ParameterSystem::list_byType('000005');
         $user_list = User::lista_user();
         $user_block = Block::lista_block();
+        $lista = UserBlock::lista();
 
         return View::make('pages.user_block.index.content')
             ->with("psis_ub_role", $user_roles)
             ->with("lista_user", $user_list)
-            ->with("lista_bloques", $user_block);
+            ->with("lista_bloques", $user_block)
+            ->with("lista", $lista);
     }
 
     public function lista_ajax (Request $request){

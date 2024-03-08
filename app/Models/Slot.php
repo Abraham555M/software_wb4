@@ -54,9 +54,6 @@ class Slot extends Model
 				   	,s.down_risk_limit
 				   	,s.down_danger_limit
 				   	,ps.psis_value
-					,s.slot_config
-					,s.slot_visible
-					,s.slot_supervise
                     ,s.slot_status
 					,count(s.slot_id) over() as totalrecords
 					from slot s
@@ -147,6 +144,21 @@ class Slot extends Model
                 FROM slot st
                 JOIN sensor s ON s.sensor_id = st.sensor_id
                 JOIN sensor_model sm ON sm.sm_id = s.sm_id
+            "),
+            [ ]
+        );
+    }
+    static public function lista_slot_componentes(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                s.slot_id
+            ,CONCAT(s.slot_id, ' - ',b.block_codename, ' - ',se.sensor_serial, ' - ',p.parameter_name) AS concatenacion
+                FROM slot st
+                JOIN slot s ON s.slot_id = s.slot_id
+                JOIN parameter p ON p.parameter_id = s.parameter_id
+                JOIN block b ON b.block_id = s.block_id
+                JOIN sensor se ON se.sensor_id = s.sensor_id
             "),
             [ ]
         );

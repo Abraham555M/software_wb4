@@ -96,7 +96,7 @@ class Measurement extends Model
 					,count(m.measurement_id) over() as totalrecords
                     from measurement m
 					JOIN sensor s ON m.sensor_id = s.sensor_id
-					JOIN slot st ON st.slot_id = m.slot_id					
+					JOIN slot st ON st.slot_id = m.slot_id
                 ),
                 measurement_busqueda as (
                     select b.* , count(measurement_id) over() as totalrecordswithfilter
@@ -170,5 +170,15 @@ class Measurement extends Model
             return respuesta::error("No se ha logrado hacer el cambio de informacion.");
         }
     }
-
+    static public function lista_measurement(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                measurement_id,
+                measurement_value
+                FROM measurement;
+            "),
+            [ ]
+        );
+    }
 }

@@ -1,4 +1,8 @@
 <!-- Modal -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/css/select2.min.css" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/JgiBpGaknLZg1qUws5O7dNInI" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/js/select2.min.js" integrity="sha384-vM1a9cFwnR5TKktFayFDBv4R3LJ/Cq5S5/S+L9VOE0ZbNcKC2L3dA3yCMVTG6p7q" crossorigin="anonymous"></script>
+
 <div class="modal fade" id="crudModal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -11,18 +15,26 @@
             <form id="formulario_registrar_cliente" type="post" autocomplete="off" action="javascript:void(0);">
 
                 <div class="row">
-
                     <div class="col-12 col-md-6" id="block-list">
                         <div class="form-group">
                             <label>User Name *</label>
                             <select class="form-control" name="user_id" id="user_id">
-                                <option value="" disabled>Elije un user</option>
                                 @foreach ($lista_user as $key => $p)
                                 <option value="{{$p->user_id}}" >{{$p->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
+                    <div id="miModal" class="modal">
+                        <div class="modal-content">
+                            <label for="miSelect">Selecciona algo:</label>
+                            <select id="miSelect" class="mi-select" style="width: 100%;">
+                                <!-- Opciones del select -->
+                            </select>
+                        </div>
+                    </div>
+
+
                     <div class="col-12 col-md-6" id="block-list">
                         <div class="form-group">
                             <label>Name Block *</label>
@@ -42,6 +54,16 @@
                                 @foreach ($psis_ub_role as $key => $rol)
                                 <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
                                 @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label>Notification *</label>
+                            <select class="form-control" name="ub_notification_status" id="ub_notification_status">
+                                <option value="" disabled>Elije una notificación</option>
+                                <option>0</option>
+                                <option>1</option>
                             </select>
                         </div>
                     </div>

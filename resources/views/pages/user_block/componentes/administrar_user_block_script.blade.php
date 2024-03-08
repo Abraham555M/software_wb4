@@ -3,7 +3,11 @@
 var crud = new crud_administracion();
 
 $(document).ready(function() {
-	crud.iniciar({
+	var ss = $(".basic").select2({
+        tags: true,
+    });
+    crud.iniciar({
+
         title: "User Block",
         fields: [
             "user_id",
@@ -24,7 +28,7 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-       return true;
+        return true;
     }
 
     crud.validation_before_update = function(){

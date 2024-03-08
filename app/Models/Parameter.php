@@ -131,6 +131,13 @@ class Parameter extends Model
             [ ]
         );
     }
+    static public function obtener_parameter_id_por_slot($slot_id) {
+        return DB::table('slot')
+            ->join('parameter', 'parameter.parameter_id', '=', 'slot.parameter_id')
+            ->where('slot.slot_id', $slot_id)
+            ->value('parameter.parameter_id');
+    }
+
 
 
 

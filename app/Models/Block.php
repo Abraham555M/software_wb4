@@ -346,4 +346,12 @@ class Block extends Model
             [ ]
         );
     }
+    static public function obtener_block_id_por_slot($slot_id) {
+        return DB::table('slot')
+            ->join('block', 'block.block_id', '=', 'slot.block_id')
+            ->where('slot.slot_id', $slot_id)
+            ->value('block.block_id');
+    }
+
 }
+

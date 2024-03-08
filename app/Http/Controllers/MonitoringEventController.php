@@ -10,6 +10,7 @@ use App\Http\Controllers\respuesta;
 use App\Models\MonitoringEvent;
 use App\Models\Parameter;
 use App\Models\Block;
+use App\Models\Slot;
 use App\Models\Sensor;
 use App\Models\Measurement;
 use App\Models\ParameterSystem;
@@ -21,15 +22,19 @@ class MonitoringEventController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000006');
-        $parameter_list = Parameter::lista_parameter();
-        $block_list = Block::lista_block();
+        $measurement_list = Measurement::lista_measurement();
+        $slot_list = Slot::lista_slot_componentes();
         $sensor_list = Sensor::lista_sensor();
+        $block_list = Block::lista_block();
+        $parameter_list = Parameter::lista_parameter();
 
         return View::make('pages.monitoring_event.index.content')
             ->with("psis_monitoring_status", $user_roles)
-            ->with("lista_parameter", $parameter_list)
-            ->with("lista_block", $block_list)
-            ->with("lista_sensor", $sensor_list);
+            ->with("lista_measurement",  $measurement_list)
+            ->with("lista_slot", $slot_list)
+            ->with("lista_parameter",  $parameter_list)
+            ->with("lista_sensor", $sensor_list)
+            ->with("lista_block", $block_list);
     }
 
     public function lista_ajax (Request $request){
@@ -78,10 +83,17 @@ class MonitoringEventController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $data_request = $request->only(['parameter_id', 'block_id', 'sensor_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
+        $data_request = $request->only(['measurement_id', 'slot_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
         $data_request["me_status"] = 1;
-        $data_request["slot_id"] = 1;
-        $data_request["measurement_id"] = 1;
+
+        $slot_id = $data_request['slot_id'];
+        $sensor_id = Slot::obtener_sensor_id_por_slot($slot_id);
+        $parameter_id = Parameter::obtener_parameter_id_por_slot($slot_id);
+        $block_id = block::obtener_block_id_por_slot($slot_id);
+
+        $data_request["sensor_id"] = $sensor_id;
+        $data_request["parameter_id"] =  $parameter_id;
+        $data_request["block_id"] =  $block_id;
 
         return MonitoringEvent::crear($data_request);
     }
@@ -92,8 +104,17 @@ class MonitoringEventController extends Controller
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
         $me_id = $request->input("me_id", 0);
-        $data_request = $request->only(['parameter_id', 'block_id', 'sensor_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
+        $data_request = $request->only(['measurement_id', 'slot_id', 'psis_monitoring_status', 'me_description', 'me_limit_value']);
 
+        $slot_id = $data_request['slot_id'];
+        $sensor_id = Slot::obtener_sensor_id_por_slot($slot_id);
+        $parameter_id = Parameter::obtener_parameter_id_por_slot($slot_id);
+        $block_id = block::obtener_block_id_por_slot($slot_id);
+
+        $data_request["sensor_id"] = $sensor_id;
+        $data_request["parameter_id"] =  $parameter_id;
+        $data_request["block_id"] =  $block_id;
+        
         return MonitoringEvent::actualizar($me_id, $data_request);
     }
 

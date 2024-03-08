@@ -16,7 +16,7 @@ $(document).ready(function() {
             "psis_monitoring_status",
             "slot_config",
             "slot_visible",
-            "slot_supervise"
+            "slot_supervise",
         ],
         create_requiere : [],
         pk: "slot_id",

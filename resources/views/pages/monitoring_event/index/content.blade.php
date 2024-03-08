@@ -24,9 +24,8 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Parameter Name</th>
-                                    <th>Block Name</th>
-                                    <th>Sensor Codename</th>
+                                    <th>Val</th>
+                                    <th>Measurement Value</th>
                                     <th>Monitoring Status</th>
                                     <th>Decription</th>
                                     <th>Limit Value</th>
