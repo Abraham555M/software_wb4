@@ -162,6 +162,12 @@ class BlockGroupController extends Controller
         return respuesta::ok($block_group_id);
     }
 
+    public function usuario_listar_estaciones ($block_group_id){
+        $usuario_id = auth()->user()->user_id;
+
+        return respuesta::ok($block_group_id);
+    }
+
     public function usuario_listar (Request $request){
         $usuario_id = auth()->user()->user_id;
 
