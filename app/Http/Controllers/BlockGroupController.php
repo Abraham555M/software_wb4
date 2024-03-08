@@ -132,9 +132,28 @@ class BlockGroupController extends Controller
             return respuesta::error($e->getMessage());
         }
 
+        $data_request = $request->only(['block_group_name']);
+        $lista_bloques = $request->input("detail", []);
 
+        $data_request["user_id_owner"] = $usuario_id;
+        $data_request["block_group_contador"] = 0;
+        $data_request["block_group_status"] = 1;
+        $blockGroup = BlockGroup::crear($data_request);
+        if(!$blockGroup["estado"]){
+            return respuesta::error("Se ha generado un error en la creación del grupo.");
+        }
+        $blockGroup = $blockGroup["payload"];
 
-        return respuesta::ok($request->all());
+        if(empty($lista_bloques)){
+            return respuesta::ok();
+        }
+        $blockGroupDetail = BlockGroup::actualizar_detalle_grupo($blockGroup["block_group_id"], self::array2StringQuery($lista_bloques));
+
+        if(!$blockGroupDetail["estado"]){
+            return respuesta::error("Se ha creado el grupo, pero ocurrio un problema con la asignacion de estaciones.");
+        }
+
+        return respuesta::ok();
     }
 
     public function usuario_actualizar (Request $request){
