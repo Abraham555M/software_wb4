@@ -87,6 +87,9 @@
                     <li>
                         <a href="{{route('sender_request')}}"> Sender Request </a>
                     </li>
+                    <li>
+                        <a href="{{route('block_group_detail')}}"> Block Group Detail </a>
+                    </li>
                 </ul>
             </li>
 
@@ -113,6 +116,7 @@
                     <li>
                         <a href="{{route('sensor_model')}}" > Modelos de Sensor </a>
                     </li>
+
                 </ul>
             </li>
 

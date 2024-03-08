@@ -28,6 +28,7 @@ use App\Http\Controllers\MeasurementController;
 use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SenderController;
 use App\Http\Controllers\BlockGroupController;
+use App\Http\Controllers\BlockGroupDetailController;
 use App\Http\Controllers\SenderBlockController;
 use App\Http\Controllers\SensorSenderController;
 use App\Http\Controllers\SenderRequestController;
@@ -71,6 +72,7 @@ Route::middleware(["auth:web"])->group(function(){
     Route::get('/user', [UserController::class, 'index'])->name('user');
     Route::get('/user_block', [UserBlockController::class, 'index'])->name('user_block');
     Route::get('/monitoring_event', [MonitoringEventController::class, 'index'])->name('monitoring_event');
+    Route::get('/block_group_detail', [BlockGroupDetailController::class, 'index'])->name('block_group_detail');
 
     // Estaciones
     Route::get('/block', [BlockController::class, 'index'])->name('block');
@@ -224,6 +226,18 @@ Route::group([
     Route::post('dar_baja', [BlockGroupController::class, 'dar_baja']);
     Route::post('dar_alta', [BlockGroupController::class, 'dar_alta']);
     Route::post('create', [BlockGroupController::class, 'create']);
+});
+
+Route::group([
+    'prefix' => 'crud/block_group_detail',
+    'middleware' => 'auth:web'
+], function () {
+    Route::get('lista_ajax', [BlockGroupDetailController::class, 'lista_ajax']);
+    Route::post('data', [BlockGroupDetailController::class, 'data']);
+    Route::post('update', [BlockGroupDetailController::class, 'update']);
+    Route::post('dar_baja', [BlockGroupDetailController::class, 'dar_baja']);
+    Route::post('dar_alta', [BlockGroupDetailController::class, 'dar_alta']);
+    Route::post('create', [BlockGroupDetailController::class, 'create']);
 });
 
 Route::group([

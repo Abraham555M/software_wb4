@@ -378,6 +378,19 @@ class Block extends Model
             [ ]
         );
     }
+    static public function lista_block_condicional(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            block_id,
+            block_name
+            FROM block
+            WHERE block_status = 1
+                AND psis_block_type = '000001';
+            "),
+            [ ]
+        );
+    }
     static public function obtener_block_id_por_slot($slot_id) {
         return DB::table('slot')
             ->join('block', 'block.block_id', '=', 'slot.block_id')

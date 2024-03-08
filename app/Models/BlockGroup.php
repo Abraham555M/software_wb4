@@ -120,22 +120,22 @@ class BlockGroup extends Model
     }
 
     static public function actualizar_detalle_grupo_byUser ($block_group_id, $block_list, $user_id){
-        
-        
+
+
         try {
             $actualizacion = DB::select(
                 DB::raw("
-                    with 
+                    with
                     datos_input as
                     (
-                        select 
+                        select
                         :block_list::int[] as in_ary_block_id
                         ,:block_group_id::int as in_block_group_id
                     ),
                     datos as(
-                        select 
+                        select
                         *
-                        from block_group_detail bgd 
+                        from block_group_detail bgd
                         full join (select in_block_group_id,unnest(in_ary_block_id) as in_block_id from datos_input) di
                             on bgd.block_id=di.in_block_id
                             and bgd.block_group_id=di.in_block_group_id
@@ -145,13 +145,13 @@ class BlockGroup extends Model
                         insert into block_group_detail(block_group_id,block_id,bgd_status)
                         select in_block_group_id,in_block_id,1
                         from datos
-                        where bgd_id is null 
+                        where bgd_id is null
                         returning *
                     ),
                     delete_datos as(
                         delete from block_group_detail
                         using datos d
-                        where d.bgd_id=block_group_detail.bgd_id 
+                        where d.bgd_id=block_group_detail.bgd_id
                         and d.in_block_id is null
                         returning *
                     ),
@@ -172,7 +172,7 @@ class BlockGroup extends Model
 
             return respuesta::error("No se ha podido actualizar los registros del grupo.");
         }
-        
+
         return respuesta::ok();
 
     }
@@ -214,6 +214,17 @@ class BlockGroup extends Model
         } else {
             return respuesta::error("No se ha encontrado data relacionada.");
         }
+    }
+    static public function lista_block_group(){
+        return DB::select(
+            DB::raw("
+                SELECT
+                block_group_id,
+                block_group_name
+                FROM block_group;
+            "),
+            [ ]
+        );
     }
 
 }
