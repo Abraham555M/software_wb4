@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use App\Models\Request;
 use App\Http\Controllers\respuesta;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Log;
@@ -199,6 +198,21 @@ class BlockGroup extends Model
 
     static public function dar_alta_byUser ($block_group_id, $user_id){
         return self::cambiar_estado($block_group_id, 1);
+    }
+
+    static public function get_byUser($block_group_id, $user_id){
+        if(empty($block_group_id)){
+            return respuesta::error("Datos no validos para la busqueda.");
+        }
+
+        $res = self::where("block_group_id", $block_group_id)
+                ->first();
+
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha encontrado data relacionada.");
+        }
     }
 
 }

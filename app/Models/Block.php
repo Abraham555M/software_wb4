@@ -52,6 +52,38 @@ class Block extends Model
         }
     }
 
+    static public function listar_estaciones_byUser($user_id){
+        if(empty($user_id)){
+            return respuesta::error("Parametros no validos.");
+        }
+
+        $res = DB::select(
+            DB::raw("
+                select
+                    b.block_id
+                    ,b.block_codename
+                    ,b.block_name
+                    ,b.block_serial
+                    ,b.block_description
+                    ,to_char(b.updated_at, 'YYYY-MM-DD HH24:MI:SS') as updated_at
+                from  block b
+                join user_block ub
+                on ub.block_id = b.block_id
+                where ub.user_id = :user_id
+                and b.psis_block_type = '000001'
+                and b.block_status > 0
+                order by b.block_id asc
+            "),
+            ["user_id" => $user_id ]
+        );
+
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se puede obtener la informacion");
+        }
+    }
+
     static public function ver_estacion($estacion_id, $estado=NULL){
         if(isset($estado)){
             $estacion = self::where('block_id', $estacion_id)

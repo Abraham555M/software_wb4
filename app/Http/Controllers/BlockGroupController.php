@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
+use App\Models\Block;
 use App\Models\BlockGroup;
+use App\Models\BlockGroupDetail;
 use App\Models\ParameterSystem;
 use Illuminate\Database\QueryException;
 
@@ -214,14 +216,20 @@ class BlockGroupController extends Controller
 
     public function usuario_ver ($block_group_id){
         $usuario_id = auth()->user()->user_id;
+        $blockGroup = BlockGroup::get_byUser($block_group_id, $usuario_id);
+        if(!$blockGroup["estado"]){
+            return respuesta::error("El grupo no ha sido encontrado.");
+        }
+        $blockGroup = $blockGroup["payload"];
+        $blockGroup["detail"] = BlockGroupDetail::listar_byUser($block_group_id, $usuario_id);
 
-        return respuesta::ok($block_group_id);
+        return respuesta::ok($blockGroup);
     }
 
     public function usuario_listar_estaciones (){
         $usuario_id = auth()->user()->user_id;
 
-        return respuesta::ok($usuario_id);
+        return Block::listar_estaciones_byUser($usuario_id);
     }
 
     public function usuario_listar (Request $request){
