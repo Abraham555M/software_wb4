@@ -188,7 +188,7 @@ class BlockGroupController extends Controller
         if(empty($lista_bloques)){
             return respuesta::ok();
         }
-        
+
         $blockGroupDetail = BlockGroup::actualizar_detalle_grupo_byUser($block_group_id, self::array2StringQuery($lista_bloques), $usuario_id);
 
         if(!$blockGroupDetail["estado"]){
@@ -203,13 +203,13 @@ class BlockGroupController extends Controller
         // $user_request = Auth::guard('web')->user();
         $usuario_id = auth()->user()->user_id;
 
-        return respuesta::ok($block_group_id);
+        return BlockGroup::dar_baja_byUser($block_group_id, $usuario_id);
     }
 
     public function usuario_dar_alta ($block_group_id){
         $usuario_id = auth()->user()->user_id;
 
-        return respuesta::ok($block_group_id);
+        return BlockGroup::dar_alta_byUser($block_group_id, $usuario_id);
     }
 
     public function usuario_ver ($block_group_id){

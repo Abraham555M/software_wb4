@@ -193,4 +193,12 @@ class BlockGroup extends Model
         }
     }
 
+    static public function dar_baja_byUser ($block_group_id, $user_id){
+        return self::cambiar_estado($block_group_id, 0);
+    }
+
+    static public function dar_alta_byUser ($block_group_id, $user_id){
+        return self::cambiar_estado($block_group_id, 1);
+    }
+
 }
