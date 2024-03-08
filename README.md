@@ -114,5 +114,3 @@ php artisan db:seed --class=WebhookSeeder
 ## Modificaciones para estaciones antiguas
 php artisan db:seed --class=MeasurementUnitSeeder
 php artisan db:seed --class=WF12ES21_Seeder
-
-
