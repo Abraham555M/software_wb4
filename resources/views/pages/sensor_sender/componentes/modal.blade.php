@@ -12,13 +12,13 @@
 
                 <div class="row">
 
-                    <div class="col-12 col-md-6" id="sensor-list">
+                    <div class="col-12 col-md-12" id="sensor-list">
                         <div class="form-group">
-                            <label>Codename Sensor *</label>
+                            <label>Sensor Value *</label>
                             <select class="form-control" name="sensor_id" id="sensor_id">
                                 <option value="" disabled>Elije un sensor</option>
                                 @foreach ($lista_sensor as $key => $p)
-                                <option value="{{$p->sensor_id}}" >{{$p->sensor_codename}}</option>
+                                <option value="{{$p->sensor_id}}" >{{$p->sensor_value}}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -44,15 +44,14 @@
                                 <input type="text" class="form-control" id="ss_channel" name="ss_channel">
                             </div>
                         </div>
-                    </div><div class="col-12 col-md-6">
+                    </div><div class="col-12 col-md-12">
                         <div class="form-group">
                             <label>Config *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="text" class="form-control" id="ss_config" name="ss_config">
-                            </div>
+                            <textarea class="form-control" id="ra-descripcion" name="ra-descripcion"> </textarea>                            </div>
                         </div>
                     </div>
                 </div>

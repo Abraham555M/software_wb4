@@ -143,5 +143,16 @@ class Sensor extends Model
             [ ]
         );
     }
+    static public function lista_sensor_serial(){
+        return DB::select(
+            DB::raw("
+            SELECT
+            sensor_id,
+            CONCAT(sensor_codename,' - ',sensor_serial) as sensor_value
+            FROM sensor
+            "),
+            [ ]
+        );
+    }
 
 }

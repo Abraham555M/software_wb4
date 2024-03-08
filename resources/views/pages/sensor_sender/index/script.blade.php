@@ -83,7 +83,7 @@
             ],
             columns: [
                 { data: 'ss_id' },
-                { data: 'sensor_codename' },
+                { data: 'sensor_value' },
                 { data: 'sender_serial' },
                 { data: 'ss_channel' },
                 { data: 'ss_config' },

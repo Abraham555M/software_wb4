@@ -17,7 +17,7 @@ class SensorSenderController extends Controller
 {
     public function index() {
         $user_roles = ParameterSystem::list_byType('000002');
-        $sensor_list = Sensor::lista_sensor();
+        $sensor_list = Sensor::lista_sensor_serial();
         $sender_list = Sender::lista_sender();
 
         return View::make('pages.sensor_sender.index.content')

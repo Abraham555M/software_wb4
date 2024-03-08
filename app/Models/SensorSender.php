@@ -69,7 +69,7 @@ class SensorSender extends Model
                 sensor_sender_datos as (
                     select
 					ss.ss_id
-					,s.sensor_codename
+					,CONCAT(s.sensor_codename, ' - ',s.sensor_serial) as sensor_value
 					,se.sender_serial
 					,ss.ss_channel
                     ,ss.ss_config

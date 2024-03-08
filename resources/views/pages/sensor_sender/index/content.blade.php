@@ -24,12 +24,12 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre clave</th>
-                                    <th>Numero Serial</th>
-                                    <th>Reminente</th>
-                                    <th>Configuración</th>
+                                    <th>Sensor value</th>
+                                    <th>Sender Serial</th>
+                                    <th>Channel</th>
+                                    <th>Config</th>
                                     <th>Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>
