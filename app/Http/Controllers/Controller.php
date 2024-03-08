@@ -34,5 +34,17 @@ class Controller extends BaseController
         }
         return true;
     }
+
+    public static function array2StringQuery($array){
+        // Verifica si el array está vacío
+        if (empty($array)) {
+            return '{}';
+        }
+
+        // Convierte el array en una cadena separada por comas
+        $string = '{' . implode(',', $array) . '}';
+
+        return $string;
+    }
   
 }

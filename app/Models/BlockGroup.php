@@ -5,8 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use App\Models\Request;
 use App\Http\Controllers\respuesta;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Log;
 
 class BlockGroup extends Model
 {
@@ -118,6 +119,101 @@ class BlockGroup extends Model
         }
     }
 
+    static public function actualizar_detalle_grupo_byUser ($block_group_id, $block_list, $user_id){
+        
+        
+        try {
+            $actualizacion = DB::select(
+                DB::raw("
+                    with 
+                    datos_input as
+                    (
+                        select 
+                        :block_list::int[] as in_ary_block_id
+                        ,:block_group_id::int as in_block_group_id
+                    ),
+                    datos as(
+                        select 
+                        *
+                        from block_group_detail bgd 
+                        full join (select in_block_group_id,unnest(in_ary_block_id) as in_block_id from datos_input) di
+                            on bgd.block_id=di.in_block_id
+                            and bgd.block_group_id=di.in_block_group_id
+                        where bgd.block_group_id = (select distinct in_block_group_id from datos_input) or bgd.bgd_id is null
+                    ),
+                    insert_datos as(
+                        insert into block_group_detail(block_group_id,block_id,bgd_status)
+                        select in_block_group_id,in_block_id,1
+                        from datos
+                        where bgd_id is null 
+                        returning *
+                    ),
+                    delete_datos as(
+                        delete from block_group_detail
+                        using datos d
+                        where d.bgd_id=block_group_detail.bgd_id 
+                        and d.in_block_id is null
+                        returning *
+                    ),
+                    update_contador as(
+                        update block_group
+                        set block_group_contador=array_length(di.in_ary_block_id,1)
+                        from datos_input di
+                        where di.in_block_group_id=block_group.block_group_id
+                        returning *
+                    )
+                    select * from datos;
+                "),
+                ["block_group_id"=>$block_group_id, "block_list"=> $block_list ]
+            );
 
+        } catch (QueryException $e) {
+            Log::error($e->getMessage());
+
+            return respuesta::error("No se ha podido actualizar los registros del grupo.");
+        }
+        
+        return respuesta::ok();
+
+    }
+
+    static public function actualizar_byUser ($block_group_id, $data, $user_id){
+        if(empty($block_group_id) || empty($data)){
+            return respuesta::error("Datos no validos para realizar el cambio de informacion.");
+        }
+
+        $res = self::where("block_group_id", $block_group_id)
+                ->where("user_id_owner", $user_id)
+                ->update($data);
+
+        if(isset($res)){
+            return respuesta::ok();
+        } else {
+            return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
+    }
+
+    static public function dar_baja_byUser ($block_group_id, $user_id){
+        return self::cambiar_estado($block_group_id, 0);
+    }
+
+    static public function dar_alta_byUser ($block_group_id, $user_id){
+        return self::cambiar_estado($block_group_id, 1);
+    }
+
+    static public function get_byUser($block_group_id, $user_id){
+        if(empty($block_group_id)){
+            return respuesta::error("Datos no validos para la busqueda.");
+        }
+
+        $res = self::where("block_group_id", $block_group_id)
+                ->first();
+
+        if(isset($res)){
+            return respuesta::ok($res);
+        } else {
+            return respuesta::error("No se ha encontrado data relacionada.");
+        }
+    }
 
 }

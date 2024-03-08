@@ -71,6 +71,7 @@ php artisan db:seed --class=MeasurementUnitSeeder
 php artisan db:seed --class=ParameterSeeder
 php artisan db:seed --class=SensorModelSeeder
 php artisan db:seed --class=WF14ES22_Seeder
+php artisan db:seed --class=BlockGroupSeeder
 
 update block set block_status=0 where block_serial = 'WF14-ES22-01';
 update block set block_latitude = -5.394428333, block_longitude = -80.61093333, block_name='Nueva Zona More', block_status=1 where block_serial = 'WF14-ES22-02';
@@ -114,4 +115,3 @@ php artisan db:seed --class=WebhookSeeder
 ## Modificaciones para estaciones antiguas
 php artisan db:seed --class=MeasurementUnitSeeder
 php artisan db:seed --class=WF12ES21_Seeder
-

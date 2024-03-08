@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('bgd_id');
             $table->integer('block_group_id')->nullable();
             $table->integer('block_id')->nullable();
-            $table->integer('user_status')->nullable();
+            $table->integer('bgd_status')->nullable();
             $table->timestamps();
         });
     }
