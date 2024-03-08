@@ -119,7 +119,7 @@ class BlockGroup extends Model
         }
     }
 
-    static public function actualizar_detalle_grupo ($block_group_id, $block_list){
+    static public function actualizar_detalle_grupo_byUser ($block_group_id, $block_list, $user_id){
         
         
         try {
@@ -177,5 +177,20 @@ class BlockGroup extends Model
 
     }
 
+    static public function actualizar_byUser ($block_group_id, $data, $user_id){
+        if(empty($block_group_id) || empty($data)){
+            return respuesta::error("Datos no validos para realizar el cambio de informacion.");
+        }
+
+        $res = self::where("block_group_id", $block_group_id)
+                ->where("user_id_owner", $user_id)
+                ->update($data);
+
+        if(isset($res)){
+            return respuesta::ok();
+        } else {
+            return respuesta::error("No se ha logrado hacer el cambio de informacion.");
+        }
+    }
 
 }

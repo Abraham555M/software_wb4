@@ -147,7 +147,7 @@ class BlockGroupController extends Controller
         if(empty($lista_bloques)){
             return respuesta::ok();
         }
-        $blockGroupDetail = BlockGroup::actualizar_detalle_grupo($blockGroup["block_group_id"], self::array2StringQuery($lista_bloques));
+        $blockGroupDetail = BlockGroup::actualizar_detalle_grupo_byUser($blockGroup["block_group_id"], self::array2StringQuery($lista_bloques), $usuario_id);
 
         if(!$blockGroupDetail["estado"]){
             return respuesta::error("Se ha creado el grupo, pero ocurrio un problema con la asignacion de estaciones.");
@@ -159,7 +159,44 @@ class BlockGroupController extends Controller
     public function usuario_actualizar (Request $request){
         $usuario_id = auth()->user()->user_id;
 
-        return respuesta::ok($request->all());
+        try {
+            $validatedData = $request->validate([
+                'block_group_id' => 'required',
+                'block_group_name' => 'required|min:4',
+                'detail' => 'required',
+            ],[
+                'block_group_id.required' => "No se ha proporcionado el identificador del grupo",
+                'block_group_name.required' => "El nombre del grupo es obligatorio",
+                'block_group_name.min' => "El nombre del grupo debe ser de almenos :min catacteres.",
+                'detail.required' => "La lista de estaciones es obligatoria",
+            ]);
+
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }
+
+        $block_group_id = $request->input("block_group_id", 0);
+        $data_request = $request->only(['block_group_name']);
+        $lista_bloques = $request->input("detail", []);
+
+        $blockGroup =  BlockGroup::actualizar_byUser($block_group_id, $data_request, $usuario_id);
+        
+        if(!$blockGroup["estado"]){
+            return respuesta::error("Se ha generado un error en la creación del grupo.");
+        }
+
+        if(empty($lista_bloques)){
+            return respuesta::ok();
+        }
+        
+        $blockGroupDetail = BlockGroup::actualizar_detalle_grupo_byUser($block_group_id, self::array2StringQuery($lista_bloques), $usuario_id);
+
+        if(!$blockGroupDetail["estado"]){
+            return respuesta::error("Se ha creado el grupo, pero ocurrio un problema con la asignacion de estaciones.");
+        }
+
+        return respuesta::ok();
+
     }
 
     public function usuario_dar_baja ($block_group_id){

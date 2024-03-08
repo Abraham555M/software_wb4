@@ -43,7 +43,7 @@ Route::group([
 ], function () {
     
     Route::post('crear', [BlockGroupController::class, 'usuario_crear']);
-    Route::post('actualizar', [BlockGroupController::class, 'usuario_actualizar']);
+    Route::put('actualizar', [BlockGroupController::class, 'usuario_actualizar']);
     Route::post('dar-baja/{block_group_id}', [BlockGroupController::class, 'usuario_dar_baja']);
     Route::post('dar-alta/{block_group_id}', [BlockGroupController::class, 'usuario_dar_alta']);
     Route::get('ver/{block_group_id}', [BlockGroupController::class, 'usuario_ver']);
