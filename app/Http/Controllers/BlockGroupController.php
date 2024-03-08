@@ -109,4 +109,98 @@ class BlockGroupController extends Controller
 
         return BlockGroup::dar_alta($block_group_id);
     }
+
+
+    /******************
+    Web service para API
+    ********************/
+    
+    public function usuario_crear (Request $request){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+        
+        try {
+            $validatedData = $request->validate([
+                'block_group_name' => 'required|min:4',
+                'detail' => 'required',
+            ],[
+                'block_group_name.required' => "El nombre del grupo es obligatorio",
+                'block_group_name.min' => "El nombre del grupo debe ser de almenos :min catacteres.",
+                'detail.required' => "La lista de estaciones es obligatoria",
+            ]);
+
+        } catch (ValidationException $e) {
+            return respuesta::error($e->getMessage());
+        }
+
+
+
+        return respuesta::ok($request->all());
+    }
+
+    public function usuario_actualizar (Request $request){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+
+        return respuesta::ok($request->all());
+    }
+
+    public function usuario_dar_baja ($block_group_id){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+
+        return respuesta::ok($block_group_id);
+    }
+
+    public function usuario_dar_alta ($block_group_id){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+
+        return respuesta::ok($block_group_id);
+    }
+
+    public function usuario_ver ($block_group_id){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+
+        return respuesta::ok($block_group_id);
+    }
+
+    public function usuario_listar (){
+        $user_request = Auth::guard('web')->user();
+        $usuario_id = $user_request["user_id"];
+
+        $respuesta = '
+        {
+            "data": [
+              {
+                "block_group_id": 1,
+                "block_group_name": "Group A",
+                "block_group_contador": 100
+              },
+              {
+                "block_group_id": 2,
+                "block_group_name": "Group B",
+                "block_group_contador": 150
+              }
+            ],
+            "pagination": {
+              "currentPage": 1,
+              "totalPages": 5,
+              "pageSize": 10,
+              "totalCount": 50
+            },
+            "sort": {
+              "column": "block_group_name",
+              "direction": "asc"
+            },
+            "search": {
+              "query": "search_term"
+            }
+          }
+        ';
+
+        return respuesta::ok();
+    }
+
 }
