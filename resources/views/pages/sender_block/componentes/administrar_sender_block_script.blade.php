@@ -1,7 +1,4 @@
 {{-- <script> --}}
-    <link href="ruta/a/tu/css/select2.min.css" rel="stylesheet" />
-    <script src="ruta/a/tu/js/jquery.min.js"></script>
-    <script src="ruta/a/tu/js/select2.min.js"></script>
 
 var crud = new crud_administracion();
 
@@ -26,11 +23,6 @@ $(document).ready(function() {
     });
 
     crud.validation_before_create = function(){
-        $('#sender_id').select2({
-            theme: 'bootstrap', // Puedes cambiar el tema según tus preferencias
-            allowClear: true    // Puedes permitir despejar la selección si lo deseas
-            // Otras opciones de configuración...
-        });
         return true;
     }
 
@@ -62,6 +54,22 @@ $(document).ready(function() {
     });
 
     $("body").on("click", ".btn-confirmar", function () {
-		crud.confirmar();
+        // Obtén el valor del campo de fecha
+        const sbDateStartInput = document.getElementById('sb_date_start');
+        const fechaInicio = new Date(sbDateStartInput.value);
+
+        // Formatea la fecha como "YYYY-MM-DD"
+        const fechaFormateada = `${fechaInicio.getFullYear()}-${String(fechaInicio.getMonth() + 1).padStart(2, '0')}-${String(fechaInicio.getDate()).padStart(2, '0')}`;
+
+        // Asigna la fecha formateada al campo de fecha
+        sbDateStartInput.value = fechaFormateada;
+
+        // Continúa con tu lógica para confirmar y enviar al servidor
+        crud.confirmar();
     });
+    // Agrega la siguiente sección para formatear la fecha al cargar la página
+    const sbDateStartInput = document.getElementById('sb_date_start');
+    const fechaInicio = new Date(sbDateStartInput.value);
+    const formatoFechaInicio = fechaInicio.toLocaleDateString('es-ES', { year: 'numeric', month: 'numeric', day: 'numeric' });
+    sbDateStartInput.value = formatoFechaInicio;
 });

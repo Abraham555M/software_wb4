@@ -1,7 +1,4 @@
 <!-- Modal -->
-<link href="ruta/a/tu/css/select2.min.css" rel="stylesheet" />
-<script src="ruta/a/tu/js/jquery.min.js"></script>
-<script src="ruta/a/tu/js/select2.min.js"></script>
 
 <div class="modal fade" id="crudModal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -45,7 +42,8 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
                                 </div>
-                                <input type="date" class="form-control" id="sb_date_start" name="sb_date_start" value="{{ old('sb_date_start') }}" placeholder="YYYY-MM-DD" autocomplete="off">
+                                <input type="date" class="form-control" id="sb_date_start" name="sb_date_start" autocomplete="off">
+
                             </div>
                         </div>
                     </div>

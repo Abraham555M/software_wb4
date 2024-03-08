@@ -17,8 +17,8 @@ return new class extends Migration
             $table->bigIncrements('sb_id');
             $table->integer('block_id')->nullable();
             $table->integer('sender_id')->nullable();
-            $table->timestamp('sb_date_start')->nullable();
-            $table->timestamp('sb_date_finish')->nullable();
+            $table->date('sb_date_start')->nullable();
+            $table->date('sb_date_finish')->nullable();
             $table->integer('sb_status')->nullable();
             $table->timestamps();
         });

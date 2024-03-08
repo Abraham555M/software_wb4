@@ -14,7 +14,9 @@ class SenderBlock extends Model
 {
     protected $primaryKey = "sb_id";
     protected $table = "sender_block";
-
+    protected $casts = [
+        'sb_date_start' => 'date:Y-m-d',
+    ];
     protected $fillable = [
         'block_id',
         'sender_id',

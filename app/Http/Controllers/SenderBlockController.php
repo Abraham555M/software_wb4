@@ -11,6 +11,7 @@ use App\Models\SenderBlock;
 use App\Models\Block;
 use App\Models\Sender;
 use App\Models\ParameterSystem;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 
 class SenderBlockController extends Controller
@@ -94,6 +95,10 @@ class SenderBlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
+        $data = $request->all();
+        // Formatear la fecha antes de guardarla
+        $data['sb_date_start'] = Carbon::createFromFormat('Y-m-d', $data['sb_date_start']);
+
         $data_request = $request->only(['block_id', 'sender_id', 'sb_date_start', 'sb_date_finish']);
         $data_request["sb_status"] = 1;
 
