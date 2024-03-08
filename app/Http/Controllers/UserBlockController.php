@@ -77,9 +77,18 @@ class UserBlockController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $data_request = $request->only(['user_id', 'block_id', 'psis_ub_role', 'ub_notification_status', 'ub_codename']);
-        $data_request["ub_status"] = 1;
 
+        $data_request = $request->only(['user_id', 'block_id','ub_notification_status', 'psis_ub_role', 'ub_codename']);
+        $data_request["ub_status"] = 1;
+        /*
+        $ub_notification_status = $request['psis_ub_role'];
+        if($ub_notification_status == 'Inactivo'){
+            $ub_notification_status = 0;
+        }else{
+            $ub_notification_status = 1;
+        }
+        $data_request["ub_status"] = $ub_notification_status;
+        */
         return UserBlock::crear($data_request);
     }
 

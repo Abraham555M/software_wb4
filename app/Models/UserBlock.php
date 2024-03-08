@@ -34,19 +34,22 @@ class UserBlock extends Model
                     :searchvalue::varchar(50) as palabra
                 ),
 				user_block_datos as (
-                    select
-					ub.ub_id
-					,ut.name
-					,b.block_name
-					,p.psis_value
-					,ub.ub_notification_status
-					,ub.ub_codename
-					,ub.ub_status
-					,count(ub.ub_id) over() as totalrecords
-					from user_block ub
-					JOIN user_table ut ON ub.user_id = ut.user_id
-					JOIN block b ON ub.block_id = b.block_id
-					JOIN parameter_system p ON p.psis_code = ub.psis_ub_role
+                    SELECT
+                    ub.ub_id,
+                    ut.name,
+                    b.block_name,
+                    p.psis_value,
+                    CASE
+                        WHEN ub.ub_notification_status = 1 THEN 'Activo'
+                        WHEN ub.ub_notification_status = 0 THEN 'Inactivo'
+                    END AS ub_notification_status,
+                    ub.ub_codename,
+                    ub.ub_status,
+                    COUNT(ub.ub_id) OVER () AS totalrecords
+                    FROM user_block ub
+                    JOIN user_table ut ON ub.user_id = ut.user_id
+                    JOIN block b ON ub.block_id = b.block_id
+                    JOIN parameter_system p ON p.psis_code = ub.psis_ub_role
                 ),
                 user_block_busqueda as (
                     select p.* , count(ub_id) over() as totalrecordswithfilter

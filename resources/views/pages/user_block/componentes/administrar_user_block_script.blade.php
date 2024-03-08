@@ -3,9 +3,6 @@
 var crud = new crud_administracion();
 
 $(document).ready(function() {
-	var ss = $(".basic").select2({
-        tags: true,
-    });
     crud.iniciar({
 
         title: "User Block",

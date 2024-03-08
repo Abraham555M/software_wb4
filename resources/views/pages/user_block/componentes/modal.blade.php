@@ -1,7 +1,4 @@
 <!-- Modal -->
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/css/select2.min.css" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/JgiBpGaknLZg1qUws5O7dNInI" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/js/select2.min.js" integrity="sha384-vM1a9cFwnR5TKktFayFDBv4R3LJ/Cq5S5/S+L9VOE0ZbNcKC2L3dA3yCMVTG6p7q" crossorigin="anonymous"></script>
 
 <div class="modal fade" id="crudModal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -25,16 +22,6 @@
                             </select>
                         </div>
                     </div>
-                    <div id="miModal" class="modal">
-                        <div class="modal-content">
-                            <label for="miSelect">Selecciona algo:</label>
-                            <select id="miSelect" class="mi-select" style="width: 100%;">
-                                <!-- Opciones del select -->
-                            </select>
-                        </div>
-                    </div>
-
-
                     <div class="col-12 col-md-6" id="block-list">
                         <div class="form-group">
                             <label>Name Block *</label>
@@ -62,20 +49,9 @@
                             <label>Notification *</label>
                             <select class="form-control" name="ub_notification_status" id="ub_notification_status">
                                 <option value="" disabled>Elije una notificación</option>
-                                <option>0</option>
-                                <option>1</option>
+                                <option value="0">Inactivo</option>
+                                <option value="1">Activo</option>
                             </select>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <div class="form-group">
-                            <label>Notification Status *</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
-                                </div>
-                                <input type="text" class="form-control" id="ub_notification_status" name="ub_notification_status">
-                            </div>
                         </div>
                     </div>
                     <div class="col-12 col-md-6">
