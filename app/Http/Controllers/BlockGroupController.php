@@ -116,8 +116,7 @@ class BlockGroupController extends Controller
     ********************/
     
     public function usuario_crear (Request $request){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        $usuario_id = auth()->user()->user_id;
         
         try {
             $validatedData = $request->validate([
@@ -139,36 +138,32 @@ class BlockGroupController extends Controller
     }
 
     public function usuario_actualizar (Request $request){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        $usuario_id = auth()->user()->user_id;
 
         return respuesta::ok($request->all());
     }
 
     public function usuario_dar_baja ($block_group_id){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        // $user_request = Auth::guard('web')->user();
+        $usuario_id = auth()->user()->user_id;
 
         return respuesta::ok($block_group_id);
     }
 
     public function usuario_dar_alta ($block_group_id){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        $usuario_id = auth()->user()->user_id;
 
         return respuesta::ok($block_group_id);
     }
 
     public function usuario_ver ($block_group_id){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        $usuario_id = auth()->user()->user_id;
 
         return respuesta::ok($block_group_id);
     }
 
     public function usuario_listar (){
-        $user_request = Auth::guard('web')->user();
-        $usuario_id = $user_request["user_id"];
+        $usuario_id = auth()->user()->user_id;
 
         $respuesta = '
         {
