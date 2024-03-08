@@ -30,7 +30,8 @@ class BlockGroupDetail extends Model
             ->select(
                 'block.block_id',
                 'block.block_codename',
-                'block.block_name'
+                'block.block_name',
+                'block.block_serial'
             )    
             ->get();
 

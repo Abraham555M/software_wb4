@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
+use App\Models\Block;
 use App\Models\BlockGroup;
 use App\Models\BlockGroupDetail;
 use App\Models\ParameterSystem;
@@ -228,7 +229,7 @@ class BlockGroupController extends Controller
     public function usuario_listar_estaciones (){
         $usuario_id = auth()->user()->user_id;
 
-        return respuesta::ok($usuario_id);
+        return Block::listar_estaciones_byUser($usuario_id);
     }
 
     public function usuario_listar (Request $request){
