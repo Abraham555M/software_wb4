@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
 use App\Models\BlockGroup;
 use App\Models\ParameterSystem;
-
+use Illuminate\Database\QueryException;
 
 class BlockGroupController extends Controller
 {
@@ -162,40 +162,56 @@ class BlockGroupController extends Controller
         return respuesta::ok($block_group_id);
     }
 
-    public function usuario_listar (){
+    public function usuario_listar (Request $request){
         $usuario_id = auth()->user()->user_id;
 
-        $respuesta = '
-        {
-            "data": [
-              {
-                "block_group_id": 1,
-                "block_group_name": "Group A",
-                "block_group_contador": 100
-              },
-              {
-                "block_group_id": 2,
-                "block_group_name": "Group B",
-                "block_group_contador": 150
-              }
-            ],
-            "pagination": {
-              "currentPage": 1,
-              "totalPages": 5,
-              "pageSize": 10,
-              "totalCount": 50
-            },
-            "sort": {
-              "column": "block_group_name",
-              "direction": "asc"
-            },
-            "search": {
-              "query": "search_term"
-            }
-          }
-        ';
+        $data = $request->all();
 
-        return respuesta::ok();
+        
+        $columnName = $data["sort"]['column'];
+        $columnSortOrder = $data["sort"]['direction'];
+        $searchValue = (empty($data["search"]['query']))? '': $data["search"]['query'];
+        $start = $data["pagination"]['currentPage'];
+        $rowperpage = $data["pagination"]['pageSize'];
+        $start = ($start - 1)*$rowperpage;
+
+        $respuesta = [
+            "data" => [],
+            "pagination" => [
+                "currentPage" => $data["pagination"]['currentPage'],
+                "totalPages" => 0,
+                "pageSize" => $rowperpage,
+                "totalCount" => 0,
+                "totalCountWithFilter" => 0
+            ],
+            "sort" => [
+                "column" => $columnName,
+                "direction" => $columnSortOrder
+            ],
+            "search" => [
+                "query" => $searchValue
+            ]
+        ];
+
+        try {
+            $lista = BlockGroup::listado_datatable($columnName, $columnSortOrder, $searchValue, $start, $rowperpage );
+            
+        } catch (QueryException $e) {
+            Log::error($e->getMessage());
+
+            return $respuesta;
+        }
+
+        $totalRecords = (count($lista)>0)? $lista[0]->totalrecords: 0;
+        $totalRecordswithFilter = (count($lista)>0)? $lista[0]->totalrecordswithfilter: 0;
+        $totalPages = round(($totalRecords/$rowperpage), 0, PHP_ROUND_HALF_UP);
+        
+        $respuesta["data"] = $lista;
+        $respuesta["pagination"]["totalPages"] = $totalPages; 
+        $respuesta["pagination"]["totalCount"] = $totalRecords; 
+        $respuesta["pagination"]["totalCountWithFilter"] = $totalRecordswithFilter;
+
+        return $respuesta;
     }
 
 }
