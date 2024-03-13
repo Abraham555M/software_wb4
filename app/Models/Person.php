@@ -46,6 +46,7 @@ class Person extends Model
 				person_datos as (
                     select
 					p.person_id
+                    ,u.user_id
 					,u.name
 					,CONCAT(p.person_name,' ',p.person_lastname) as nombre_completo
 					,pe.psis_value

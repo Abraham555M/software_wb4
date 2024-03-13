@@ -91,12 +91,15 @@ class User extends Authenticatable implements JWTSubject
                 user_datos as (
                     select
 					u.user_id
+                    ,p2.person_id
 					,u.name
 					,u.user_email
-					,u.psis_user_role
+					,p.psis_value
                     ,u.user_status
 					,count(u.user_id) over() as totalrecords
 					from user_table u
+					JOIN parameter_system p ON p.psis_code = u.psis_user_role
+                    LEFT JOIN person p2 ON u.user_id = p2.user_id
                 ),
                 user_busqueda as (
                     select u.* , count(user_id) over() as totalrecordswithfilter

@@ -85,7 +85,7 @@
                 { data: 'user_id' },
                 { data: 'name' },
                 { data: 'user_email' },
-                { data: 'psis_user_role' },
+                { data: 'psis_value' },
                 {
                     data: 'user_status',
                     render: function( data, type, row ) {
@@ -104,17 +104,18 @@
                 {
 					data: 'user_id',
 					render: function( data, type, row ) {
-						let boton_editar = '<span title="Editar" row_id="'+data+'" class="icon-option icon-option-primary btn-editar"><i data-feather="edit"></i></span>';
+						let boton_editar = '<span title="Editar" row_id="'+data+'" class="icon-option icon-option-primary btn-editar-usuario"><i data-feather="edit"></i></span>';
+                        let boton_editar_persona = '<span title="Editar Persona" row_id="'+row["persona_id"]+'" class="icon-option icon-option-primary btn-editar-persona"><i data-feather="user"></i></span>';
 
 						let marca_estado = row["user_status"];
 						let boton_estado = "";
 						if(marca_estado == 1 ){
-							boton_estado = '<span title="Dar Baja" row_id="'+data+'" class="icon-option icon-option-delete btn-dar-baja"><i data-feather="x-circle"></i></span>';
+                            boton_estado = '<span title="Dar Baja" row_id="'+data+'" class="icon-option icon-option-delete btn-dar-baja-usuario"><i data-feather="x-circle"></i></span>';
 						} else if(marca_estado == 0){
-							boton_estado = '<span title="Dar Alta" row_id="'+data+'" class="icon-option icon-option-activate btn-dar-alta"><i data-feather="check-circle"></i></span>';
+							boton_estado = '<span title="Dar Alta" row_id="'+data+'" class="icon-option icon-option-activate btn-dar-alta-usuario"><i data-feather="check-circle"></i></span>';
 						}
 
-						return boton_editar+' '+boton_estado;
+						return boton_editar+' '+boton_estado+' '+boton_editar_persona;
 					}
 				}
             ],
@@ -169,6 +170,7 @@
 
         @include('inc.crud_administrador_script');
         @include('pages.user_table.componentes.administrar_user_table_script');
+        @include('pages.person.componentes.administrar_person_script');
 
     });
 

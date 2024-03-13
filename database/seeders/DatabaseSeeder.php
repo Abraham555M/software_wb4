@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(PSISSeeder::class);
         $this->call(PSIS_TIPOSeeder::class);
+        //$this->call(PersonSeeder::class);
         $this->call(UsuariosIniciales::class);
         $this->call(SenderTypeSeeder::class);
         $this->call(MeasurementUnitSeeder::class);
@@ -23,7 +24,6 @@ class DatabaseSeeder extends Seeder
         $this->call(MonitoringEventSeeder::class);
         $this->call(MeasurementsSeeder::class);
 
-        $this->call(PersonSeeder::class);
         $this->call(BlocksSeeder::class);
         $this->call(WF13ES22_Seeder::class);
         $this->call(WF14ES22_Seeder::class);

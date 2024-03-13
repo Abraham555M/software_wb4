@@ -1,4 +1,5 @@
 <!-- Modal -->
+
 <div class="modal fade" id="crudModal" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -26,10 +27,10 @@
                     <div class="col-12 col-md-6">
                         <div class="form-group">
                             <label>Id Owner *</label>
-                            <select class="form-control" name="user_id_owner" id="user_id_owner">
+                            <select class="form-control select2" name="2" id="user_id_owner">
                                 <option value="" disabled>Elije un owner</option>
                                 @foreach ($lista_user_owner as $key => $rol)
-                                    <option value="{{$rol->user_id}}" >{{$rol->id_name_user}}</option>
+                                    <option value="{{$rol->user_id}}">{{$rol->id_name_user}}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -63,3 +64,4 @@
     </div>
     </div>
 </div>
+<!-- Inicialización de Select2 -->

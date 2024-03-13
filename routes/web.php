@@ -131,6 +131,9 @@ Route::group([
     Route::post('dar_baja', [PersonController::class, 'dar_baja']);
     Route::post('dar_alta', [PersonController::class, 'dar_alta']);
     Route::post('create', [PersonController::class, 'create']);
+
+    Route::post('datausuario', [PersonController::class, 'dataUsuario']);
+    Route::post('updateusuario', [PersonController::class, 'updateUsuario']);
 });
 
 Route::group([

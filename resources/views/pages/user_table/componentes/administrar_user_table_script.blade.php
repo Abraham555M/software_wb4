@@ -1,16 +1,17 @@
 {{-- <script> --}}
 
-var crud = new crud_administracion();
+var crud_usuario = new crud_administracion();
 
 $(document).ready(function() {
-	crud.iniciar({
+	crud_usuario.iniciar({
         title: "User",
         fields: [
+            "person_id",
             "name",
             "user_email",
             "psis_user_role",
             "password",
-            "password_confirmation"
+            "password_confirmation",
         ],
         create_requiere : [],
         pk: "user_id",
@@ -23,18 +24,20 @@ $(document).ready(function() {
         }
     });
 
-    crud.validation_before_create = function(){
+    crud_usuario.modal.id="#crudModalusuario";
+
+    crud_usuario.validation_before_create_usuario = function(){
         let password = $("#password").val();
         let password_confirmation= $("#password_confirm").val();
         if(password == password_confirmation){
             return true;
         }
 
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
+        crud_usuario.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
         return false;
     }
 
-    crud.validation_before_update = function(){
+    crud_usuario.validation_before_update_usuario = function(){
         let password = $("#password").val();
         let password_confirmation= $("#password_confirm").val();
         if(password == "" && password_confirmation == ""){
@@ -44,34 +47,34 @@ $(document).ready(function() {
         if(password == password_confirmation){
             return true
         }
-        crud.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
+        crud_usuario.mensaje_error = "Debe colocar la misma contraseña en la confirmación.";
         return false;
     }
 
-	$("body").on("click", ".btn-editar", function () {
+	$("body").on("click", ".btn-editar-usuario", function () {
 		let row_id = $(this).attr("row_id");
-        crud.modal_editar(row_id);
+        crud_usuario.modal_editar(row_id);
     });
 
-    $("body").on("click", ".btn-dar-baja", function () {
+    $("body").on("click", ".btn-dar-baja-usuario", function () {
 		let row_id = $(this).attr("row_id");
-        crud.dar_baja(row_id, ()=>{
+        crud_usuario.dar_baja(row_id, ()=>{
             tabla_ajax.ajax.reload();
         });
     });
 
-    $("body").on("click", ".btn-dar-alta", function () {
+    $("body").on("click", ".btn-dar-alta-usuario", function () {
 		let row_id = $(this).attr("row_id");
-        crud.dar_alta(row_id, ()=>{
+        crud_usuario.dar_alta(row_id, ()=>{
             tabla_ajax.ajax.reload();
         });
     });
 
-    $("body").on("click", ".btn-registrar", function () {
-        crud.modal_crear();
+    $("body").on("click", ".btn-registrar-usuario", function () {
+        crud_usuario.modal_crear();
     });
 
-    $("body").on("click", ".btn-confirmar", function () {
-		crud.confirmar();
+    $("body").on("click", ".btn-confirmar-usuario", function () {
+		crud_usuario.confirmar();
     });
 });

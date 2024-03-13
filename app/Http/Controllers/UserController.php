@@ -10,15 +10,21 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Validation\ValidationException;
 use App\Http\Controllers\respuesta;
 use App\Models\User;
+use App\Models\Person;
 use App\Models\ParameterSystem;
+use Illuminate\Contracts\Auth\UserProvider;
 
 class UserController extends Controller
 {
     public function index() {
-        $user_roles = ParameterSystem::list_byType('000002');
+        $psis_document_type = ParameterSystem::list_byType('000003');
+        $psis_user_roles = ParameterSystem::list_byType('000002');
+        $lista_user = User::listar_usuarios_sin_personas();
 
         return View::make('pages.user_table.index.content')
-            ->with("psis_user_roles", $user_roles);
+            ->with("psis_document_type", $psis_document_type)
+            ->with("psis_user_roles", $psis_user_roles)
+            ->with("lista_user", $lista_user);
     }
 
     public function lista_ajax (Request $request){
@@ -141,7 +147,26 @@ class UserController extends Controller
 
         $user_id = $request->input("user_id", 0);
 
-        return User::dar_baja($user_id);
+        $personaResponse = Person::dar_baja($user_id);
+
+        if ($personaResponse["estado"]) {
+            $persona = Person::find($user_id);
+
+            if ($persona) {
+                $usuario_id = $persona->user_id;
+                $usuarioResponse = User::cambiar_estado($usuario_id, 0);
+
+                if ($usuarioResponse["estado"]) {
+                    return respuesta::ok("Persona y usuario dados de baja correctamente.");
+                } else {
+                    return respuesta::error("Error al dar de baja al usuario.");
+                }
+            } else {
+                return respuesta::error("No se encontró la persona.");
+            }
+        } else {
+            return respuesta::error("Error al dar de baja a la persona.");
+        }
     }
 
     public function dar_alta (Request $request){
@@ -152,6 +177,25 @@ class UserController extends Controller
 
         $user_id = $request->input("user_id", 0);
 
-        return User::dar_alta($user_id);
+        $personaResponse = Person::dar_alta($user_id);
+
+        if ($personaResponse["estado"]) {
+            $persona = Person::find($user_id);
+
+            if ($persona) {
+                $usuario_id = $persona->user_id;
+                $usuarioResponse = User::cambiar_estado($usuario_id, 1);
+
+                if ($usuarioResponse["estado"]) {
+                    return respuesta::ok("Persona y usuario dados de alta correctamente.");
+                } else {
+                    return respuesta::error("Error al dar de alta al usuario.");
+                }
+            } else {
+                return respuesta::error("No se encontró la persona.");
+            }
+        } else {
+            return respuesta::error("Error al dar de alta a la persona.");
+        }
     }
 }

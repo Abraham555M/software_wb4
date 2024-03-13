@@ -15,7 +15,7 @@
                 <div class="widget widget-chart-one">
                     <div class="widget-heading">
                         <h5 class="">User </h5>
-                        <button class="btn btn-success mb-2 mr-2 btn-registrar"><i data-feather="plus-circle"></i> Crear</button>
+                        <button class="btn btn-success mb-2 mr-2 btn-registrar-usuario"><i data-feather="plus-circle"></i> Crear</button>
 
                     </div>
                     <div class="widget-content">
@@ -41,6 +41,7 @@
 
     </div>
 
-    @include("pages.user_table.componentes.modal");
+    @include("pages.user_table.componentes.modal_user");
+    @include("pages.person.componentes.modal_persona");
 
 @endsection

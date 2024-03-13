@@ -1,9 +1,9 @@
 {{-- <script> --}}
 
-var crud = new crud_administracion();
+var crud_persona = new crud_administracion();
 
 $(document).ready(function() {
-	crud.iniciar({
+	crud_persona.iniciar({
         title: "Person",
         fields: [
           "user_id",
@@ -25,39 +25,42 @@ $(document).ready(function() {
             dar_alta: "crud/person/dar_alta",
         }
     });
+    crud_persona.modal.id="#crudModalpersona";
 
-    crud.validation_before_create = function(){
+    crud_persona.validation_before_create_persona = function(){
         return true;
     }
 
-    crud.validation_before_update = function(){
+    crud_persona.validation_before_update_persona = function(){
        return true;
     }
 
-	$("body").on("click", ".btn-editar", function () {
+	$("body").on("click", ".btn-editar-persona", function () {
+        document.getElementById("lista-usuarios").style.display = "none";
 		let row_id = $(this).attr("row_id");
-        crud.modal_editar(row_id);
+        crud_persona.modal_editar(row_id);
     });
 
-    $("body").on("click", ".btn-dar-baja", function () {
+    $("body").on("click", ".btn-dar-baja-persona", function () {
 		let row_id = $(this).attr("row_id");
-        crud.dar_baja(row_id, ()=>{
+        crud_persona.dar_baja(row_id, ()=>{
             tabla_ajax.ajax.reload();
         });
     });
 
-    $("body").on("click", ".btn-dar-alta", function () {
+    $("body").on("click", ".btn-dar-alta-persona", function () {
 		let row_id = $(this).attr("row_id");
-        crud.dar_alta(row_id, ()=>{
+        crud_persona.dar_alta(row_id, ()=>{
             tabla_ajax.ajax.reload();
         });
     });
 
-    $("body").on("click", ".btn-registrar", function () {
-        crud.modal_crear();
+    $("body").on("click", ".btn-registrar-persona", function () {
+        document.getElementById("lista-usuarios").style.display = "block";
+        crud_persona.modal_crear();
     });
 
-    $("body").on("click", ".btn-confirmar", function () {
-		crud.confirmar();
+    $("body").on("click", ".btn-confirmar-persona", function () {
+		crud_persona.confirmar();
     });
 });
