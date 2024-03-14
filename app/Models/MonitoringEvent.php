@@ -111,7 +111,6 @@ class MonitoringEvent extends Model
             return respuesta::error("No se ha podido registrar");
         }
     }
-
     static public function get($me_id)
     {
         if (empty($me_id)) {

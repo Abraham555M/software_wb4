@@ -122,10 +122,9 @@ class Sensor extends Model
         return DB::select(
             DB::raw("
             SELECT
-            MAX(sensor_id) AS sensor_id,
+            sensor_id,
             sensor_codename
             FROM sensor
-            GROUP BY sensor_codename;
             "),
             [ ]
         );

@@ -95,6 +95,9 @@ class MeasurementController extends Controller
         $slot_id = $data_request['slot_id'];
 
         $sensor_id = Slot::obtener_sensor_id_por_slot($slot_id);
+        if($sensor_id == null){
+            return respuesta::error("No existe sensor_id con esos parametros");
+        }
         $data_request["sensor_id"] = $sensor_id;
         return Measurement::crear($data_request);
     }
@@ -110,6 +113,9 @@ class MeasurementController extends Controller
         $slot_id = $data_request['slot_id'];
 
         $sensor_id = Slot::obtener_sensor_id_por_slot($slot_id);
+        if($sensor_id == null){
+            return respuesta::error("No existe sensor_id con esos parametros");
+        }
         $data_request["sensor_id"] = $sensor_id;
 
         return Measurement::actualizar($measurement_id, $data_request);

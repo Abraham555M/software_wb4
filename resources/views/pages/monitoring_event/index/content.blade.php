@@ -15,8 +15,6 @@
                 <div class="widget widget-chart-one">
                     <div class="widget-heading">
                         <h5 class="">Monitoring Event </h5>
-                        <button class="btn btn-success mb-2 mr-2 btn-registrar"><i data-feather="plus-circle"></i> Crear</button>
-
                     </div>
                     <div class="widget-content">
                         <div class="table-responsive">

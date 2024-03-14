@@ -32,11 +32,14 @@
         },
         // ajax: "venta_lista_ajax",
             ajax: {
-                "url": "crud/block/lista_ajax",
-                "data": function (d) {
-                        // d.tipo_comprobante_id = $("#tipo-comprobante").val()
-                },
-            },
+                url: "crud/block/lista_ajax",
+                data: function (d) {
+                    d.block_name = $('#block_name_input').val(); // Obtener el valor del campo block_name
+                    d.block_codename = $('#block_codename_input').val(); // Obtener el valor del campo block_codename
+                    d.block_serial = $('#block_serial_input').val(); // Obtener el valor del campo block_serial
+                    // Puedes agregar más campos aquí si es necesario
+                }
+        },
             "pageLength": 25,
             "language": {
                 "lengthMenu": "Mostrando _MENU_ ficheros por página",
