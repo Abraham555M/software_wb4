@@ -21,7 +21,7 @@ function crud_administracion(){
     this.mensaje_error = "No se ha podido realizar la acción correctamente.";
 
     this.row_id = null;
-	
+
 	this.iniciar = function(config){
 		let self = this;
         if("fields" in config){
@@ -105,7 +105,7 @@ function crud_administracion(){
         console.log(self.fields);
         self.clean_form();
         self.row_id = row_id;
-        
+
         let values = {};
         values[self.pk] = row_id;
 
@@ -121,10 +121,10 @@ function crud_administracion(){
 			datos: values
 		}, function(response){
             $(self.modal.id).modal('show');
-			
+
             for(let i of self.fields){
                 if(i.name in response){
-                    $("#"+i.id_field).val(response[i.name]);    
+                    $("#"+i.id_field).val(response[i.name]);
                 }
             }
 		});
@@ -134,7 +134,7 @@ function crud_administracion(){
         let self = this;
         if(!self.enable){swal("Error", "0008 - La aplicación no esta correctamente configurada.", 'error');}
         self.row_id = null;
-        
+
         $("#"+self.modal.id_title).text("Registrar "+ this.modal.title);
         self.clean_form();
         $(self.modal.id).modal('show');
@@ -166,6 +166,9 @@ function crud_administracion(){
         let self = this;
         for(let i of self.fields){
             if(i.requiere_create){
+                if(i.name !== "ub_codename"){
+                    return true;
+                }
                 if($("#"+i.id_field).val() == ""){
                     $("#"+i.id_field).focus();
                     console.log("Falta", i);
@@ -181,11 +184,15 @@ function crud_administracion(){
         let self = this;
         for(let i of self.fields){
             if(i.requiere_update){
+                if(i.name !== "ub_codename"){
+                    return true;
+                }
                 if($("#"+i.id_field).val() == ""){
                     $("#"+i.id_field).focus();
                     swal("Error", "0009 - No se tienen todos los campos requeridos para actualizar.", 'error');
                     return false;
                 }
+
             }
         }
         return true;
@@ -287,7 +294,7 @@ function crud_administracion(){
             }
 		});
     }
-    
+
     this.guardar_cambios = function(){
         let self = this;
         if(!self.enable){swal("Error", "0006 - La aplicación no esta correctamente configurada.", 'error');}
@@ -350,9 +357,9 @@ function crud_administracion(){
             	if(response.estado){
             		if (typeof callback == "function") {
 	                    callback(response.payload);
-	                }	
+	                }
             	} else {
-            		swal("Error", response.mensaje, 'error');		
+            		swal("Error", response.mensaje, 'error');
             	}
             }
         });
