@@ -55,8 +55,10 @@ class UserBlock extends Model
                     select p.* , count(ub_id) over() as totalrecordswithfilter
                     from user_block_datos p
                     cross join datos_input di
-                    where ub_codename::text ilike  '%'||di.palabra||'%'
-					or ub_notification_status::text ilike  '%'||di.palabra||'%'
+                    where ub_codename::text ilike '%'||di.palabra||'%'
+                    or name::text ilike '%'||di.palabra||'%'
+                    or ub_notification_status::text ilike '%'||di.palabra||'%'
+                    or block_name::text ilike '%'||di.palabra||'%'
                 ),
                 user_block_paginado as (
                     select

@@ -16,18 +16,29 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
+        var tabla_ajax =  $('#tabla_lista').DataTable({
 
-        const tabla_ajax =  $('#tabla_lista').DataTable({
-            processing: true,
-            serverSide: true,
-            // scrollX: true,
-            // ajax: "venta_lista_ajax",
+        processing: true,
+        serverSide: true,
+        //scrollX: true,
+        initComplete: function () {
+        var input = $('.dataTables_filter input').unbind(),
+            self = this.api(),
+            $searchButton = $('<button class="btn btn-success mb-2 ml-2">')
+                .text('Buscar')
+                .click(function () {
+                    self.search(input.val()).draw();
+                })
+        $('.dataTables_filter').append($searchButton);
+        },
+        // ajax: "venta_lista_ajax",
             ajax: {
-                "url": "crud/user_block/lista_ajax",
-                "data": function (d) {
-                        // d.tipo_comprobante_id = $("#tipo-comprobante").val()
-                },
-            },
+                url: "crud/user_block/lista_ajax",
+                data: function (d) {
+                    d.block_name = $('#block_name_input').val();
+                    d.name = $('#name_input').val();
+                }
+        },
             "pageLength": 25,
             "language": {
                 "lengthMenu": "Mostrando _MENU_ ficheros por página",
@@ -83,7 +94,7 @@
             ],
             columns: [
                 { data: 'ub_id' },
-                { data: 'name' },
+                { data: 'name'},
                 { data: 'block_name' },
                 { data: 'psis_value' },
                 { data: 'ub_notification_status' },
