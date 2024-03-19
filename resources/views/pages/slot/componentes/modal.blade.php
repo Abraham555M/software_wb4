@@ -15,7 +15,7 @@
                         <div class="form-group">
                             <label>Block Name *</label>
                             <select class="form-control" name="block_id" id="block_id">
-                                <option value="" disabled>Elije un parameter</option>
+                                <option value="" disabled>Select a name</option>
                                 @foreach ($lista_bloques as $key => $p)
                                     <option value="{{$p->block_id}}">{{$p->block_name}}</option>
                                 @endforeach
@@ -26,7 +26,7 @@
                         <div class="form-group">
                             <label>Sensor Codename *</label>
                             <select class="form-control" name="sensor_id" id="sensor_id">
-                                <option value="" disabled>Elije un parameter</option>
+                                <option value="" disabled>Select a codename</option>
                                 @foreach ($lista_sensor as $key => $p)
                                     <option value="{{$p->sensor_id}}">{{$p->sensor_codename}}</option>
                                 @endforeach
@@ -37,7 +37,7 @@
                         <div class="form-group">
                             <label>Name Parameter *</label>
                             <select class="form-control" name="parameter_id" id="parameter_id">
-                                <option value="" disabled>Elije un parameter</option>
+                                <option value="" disabled>Select a parameter</option>
                                 @foreach ($lista_parameter as $key => $p)
                                     <option value="{{$p->parameter_id}}" >{{$p->parameter_name}}</option>
                                 @endforeach
@@ -96,7 +96,7 @@
                         <div class="form-group">
                             <label>Monithoring Status *</label>
                             <select class="form-control" name="psis_monitoring_status" id="psis_monitoring_status">
-                                <option value="" disabled>Elije un rol</option>
+                                <option value="" disabled>Select a rol</option>
                                 @foreach ($psis_monitoring_status as $key => $rol)
                                 <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
                                 @endforeach

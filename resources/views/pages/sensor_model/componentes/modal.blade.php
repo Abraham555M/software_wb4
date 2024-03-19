@@ -16,7 +16,7 @@
                         <div class="form-group">
                             <label>Parameter Name *</label>
                             <select class="form-control" name="parameter_id" id="parameter_id">
-                                <option value="" disabled>Elije un nombre</option>
+                                <option value="" disabled>Select a parameter</option>
                                 @foreach ($lista_parameter as $key => $p)
                                 <option value="{{$p->parameter_id}}" >{{$p->parameter_name}}</option>
                                 @endforeach
@@ -27,7 +27,7 @@
                         <div class="form-group">
                             <label>Measurement unit code *</label>
                             <select class="form-control" name="mu_id" id="mu_id">
-                                <option value="" disabled>Elije un codigo</option>
+                                <option value="" disabled>Select a code</option>
                                 @foreach ($lista_mu as $key => $p)
                                 <option value="{{$p->mu_id}}" >{{$p->mu_code}}</option>
                                 @endforeach

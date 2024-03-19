@@ -16,6 +16,7 @@
                         <div class="form-group">
                             <label>User Name *</label>
                             <select class="form-control" name="user_id" id="user_id">
+                                <option value="" disabled>Select a name</option>
                                 @foreach ($lista_user as $key => $p)
                                 <option value="{{$p->user_id}}" >{{$p->name}}</option>
                                 @endforeach
@@ -26,7 +27,7 @@
                         <div class="form-group">
                             <label>Name Block *</label>
                             <select class="form-control" name="block_id" id="block_id">
-                                <option value="" disabled>Elije un block</option>
+                                <option value="" disabled>Select a block</option>
                                 @foreach ($lista_bloques as $key => $p)
                                 <option value="{{$p->block_id}}" >{{$p->block_name}}</option>
                                 @endforeach
@@ -37,7 +38,7 @@
                         <div class="form-group">
                             <label>Rol *</label>
                             <select class="form-control" name="psis_ub_role" id="psis_ub_role">
-                                <option value="" disabled>Elije un rol</option>
+                                <option value="" disabled>Select a rol</option>
                                 @foreach ($psis_ub_role as $key => $rol)
                                 <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
                                 @endforeach
@@ -48,7 +49,7 @@
                         <div class="form-group">
                             <label>Notification *</label>
                             <select class="form-control" name="ub_notification_status" id="ub_notification_status">
-                                <option value="" disabled>Elije una notificación</option>
+                                <option value="" disabled>Select a notification</option>
                                 <option value="0">Inactivo</option>
                                 <option value="1">Activo</option>
                             </select>

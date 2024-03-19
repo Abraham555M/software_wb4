@@ -74,30 +74,18 @@ class PersonController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $user_id= $request->input("person_id", 0);
 
-        $personaResponse = Person::dar_baja($user_id);
-
-        if ($personaResponse["estado"]) {
-            $persona = Person::find($user_id);
-
-            if ($persona) {
-                $usuario_id = $persona->user_id;
-                $usuarioResponse = User::cambiar_estado($usuario_id, 0);
-
-                if ($usuarioResponse["estado"]) {
-                    return respuesta::ok("Persona y usuario dados de baja correctamente.");
-                } else {
-                    return respuesta::error("Error al dar de baja al usuario.");
-                }
-
-            } else {
-                return respuesta::error("No se encontró la persona.");
-            }
-        } else {
-            return respuesta::error("Error al dar de baja a la persona.");
+        $person_id = $request->input("person_id");
+        $status_user = User::obtener_status($person_id);
+        if($status_user == null){
+            return respuesta::error("NO EXISTE UN REGISTRO USER CON ESE ID");
         }
 
+        $user_id = User::obtener_id($person_id);
+        $user_id = $user_id[0]->user_id;
+
+        User::dar_baja($user_id);
+        return Person::dar_baja($person_id);
     }
 
     public function dar_alta (Request $request){
@@ -105,30 +93,19 @@ class PersonController extends Controller
         if( $user_request["psis_user_role"] != '000023' ){
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
-        $user_id= $request->input("person_id", 0);
 
+        $person_id = $request->input("person_id");
+        $status_user = User::obtener_status($person_id);
 
-        $personaResponse = Person::dar_alta($user_id);
-
-        if ($personaResponse["estado"]) {
-            $persona = Person::find($user_id);
-
-            if ($persona) {
-                $usuario_id = $persona->user_id;
-                $usuarioResponse = User::cambiar_estado($usuario_id, 1);
-
-                if ($usuarioResponse["estado"]) {
-                    return respuesta::ok("Persona y usuario activados correctamente.");
-                } else {
-                    return respuesta::error("Error al activar el usuario.");
-                }
-
-            } else {
-                return respuesta::error("No se encontró la persona.");
-            }
-        } else {
-            return respuesta::error("Error al activar la persona.");
+        if($status_user == null){
+            return respuesta::error("NO EXISTE UN REGISTRO USER CON ESE ID");
         }
+
+        $user_id = User::obtener_id($person_id);
+        $user_id = $user_id[0]->user_id;
+
+        User::dar_alta($user_id);
+        return Person::dar_alta($person_id);
     }
     public function create (Request $request){
         $user_request = Auth::guard('web')->user();

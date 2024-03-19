@@ -28,7 +28,7 @@
                                     <th>Email</th>
                                     <th>Rol</th>
                                     <th>Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

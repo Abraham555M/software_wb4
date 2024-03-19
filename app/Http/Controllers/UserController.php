@@ -145,28 +145,17 @@ class UserController extends Controller
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
 
-        $user_id = $request->input("user_id", 0);
-
-        $personaResponse = Person::dar_baja($user_id);
-
-        if ($personaResponse["estado"]) {
-            $persona = Person::find($user_id);
-
-            if ($persona) {
-                $usuario_id = $persona->user_id;
-                $usuarioResponse = User::cambiar_estado($usuario_id, 0);
-
-                if ($usuarioResponse["estado"]) {
-                    return respuesta::ok("Persona y usuario dados de baja correctamente.");
-                } else {
-                    return respuesta::error("Error al dar de baja al usuario.");
-                }
-            } else {
-                return respuesta::error("No se encontró la persona.");
-            }
-        } else {
-            return respuesta::error("Error al dar de baja a la persona.");
+        $user_id = $request->input("user_id");
+        $status_person = Person::obtener_status($user_id);
+        if($status_person == null){
+            return respuesta::error("NO EXISTE UN REGISTRO PERSONA CON ESE ID");
         }
+
+        $person_id = Person::obtener_id($user_id);
+        $person_id = $person_id[0]->person_id;
+
+        Person::dar_baja($person_id);
+        return User::dar_baja($user_id);
     }
 
     public function dar_alta (Request $request){
@@ -175,27 +164,16 @@ class UserController extends Controller
             return respuesta::error("No cuenta con permisos para realizar la acción.");
         }
 
-        $user_id = $request->input("user_id", 0);
-
-        $personaResponse = Person::dar_alta($user_id);
-
-        if ($personaResponse["estado"]) {
-            $persona = Person::find($user_id);
-
-            if ($persona) {
-                $usuario_id = $persona->user_id;
-                $usuarioResponse = User::cambiar_estado($usuario_id, 1);
-
-                if ($usuarioResponse["estado"]) {
-                    return respuesta::ok("Persona y usuario dados de alta correctamente.");
-                } else {
-                    return respuesta::error("Error al dar de alta al usuario.");
-                }
-            } else {
-                return respuesta::error("No se encontró la persona.");
-            }
-        } else {
-            return respuesta::error("Error al dar de alta a la persona.");
+        $user_id = $request->input("user_id");
+        $status_person = Person::obtener_status($user_id);
+        if($status_person == null){
+            return respuesta::error("NO EXISTE UN REGISTRO PERSONA CON ESE ID");
         }
+
+        $person_id = Person::obtener_id($user_id);
+        $person_id = $person_id[0]->person_id;
+
+        Person::dar_alta($person_id);
+        return User::dar_alta($user_id);
     }
 }

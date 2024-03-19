@@ -4,7 +4,7 @@
     <div class="modal-content">
 
         <div class="modal-header" id="ModalLabel">
-            <h4 class="modal-title" id="modal-title">Usuario</h4>
+            <h4 class="modal-title" id="modal-title">Sensor Sender</h4>
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
         <div class="modal-body">
@@ -16,7 +16,7 @@
                         <div class="form-group">
                             <label>Sensor Value *</label>
                             <select class="form-control" name="sensor_id" id="sensor_id">
-                                <option value="" disabled>Elije un sensor</option>
+                                <option value="" disabled>Select a sensor</option>
                                 @foreach ($lista_sensor as $key => $p)
                                 <option value="{{$p->sensor_id}}" >{{$p->sensor_value}}</option>
                                 @endforeach
@@ -27,7 +27,7 @@
                         <div class="form-group">
                             <label>Sender Serial *</label>
                             <select class="form-control" name="sender_id" id="sender_id">
-                                <option value="" disabled>Elije un sensor</option>
+                                <option value="" disabled>Select a serial</option>
                                 @foreach ($lista_sender as $key => $p)
                                 <option value="{{$p->sender_id}}" >{{$p->sender_serial}}</option>
                                 @endforeach

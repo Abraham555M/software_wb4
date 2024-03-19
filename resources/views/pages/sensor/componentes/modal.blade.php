@@ -16,7 +16,7 @@
                         <div class="form-group">
                             <label>Model *</label>
                             <select class="form-control" name="sm_id" id="sm_id">
-                                <option value="" disabled>Elije un modelo</option>
+                                <option value="" disabled>Select a model</option>
                                 @foreach ($lista_sensor_model as $key => $rol)
                                 <option value="{{$rol->sm_id}}" >{{$rol->sm_name}}</option>
                                 @endforeach

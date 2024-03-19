@@ -109,7 +109,7 @@
 					data: 'person_id',
 					render: function( data, type, row ) {
                         let boton_editar = '<span title="Editar" row_id="'+data+'" class="icon-option icon-option-primary btn-editar-persona"><i data-feather="edit"></i></span>';
-                        let boton_editar_usuario = '<span title="Editar Usuario" row_id="'+row["usuario_id"]+'" class="icon-option icon-option-primary btn-editar-usuario"><i data-feather="user"></i></span>';
+                        let boton_editar_usuario = '<span title="Editar Usuario" row_id="'+row["user_id"]+'" class="icon-option icon-option-primary btn-editar-usuario"><i data-feather="user"></i></span>';
 
 						let marca_estado = row["person_status"];
 						let boton_estado = "";

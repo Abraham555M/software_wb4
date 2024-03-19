@@ -212,5 +212,33 @@ class User extends Authenticatable implements JWTSubject
         );
     }
 
+    static public function obtener_status($person_id){
+        $resultado = DB::select(
+            DB::raw("
+                SELECT
+                u.user_status
+                FROM user_table u
+                JOIN person p ON u.user_id = p.user_id
+                WHERE p.person_id = :person_id
+            "),
+            ["person_id" => $person_id]
+        );
+        // Devolver el resultado directamente o null si no hay resultados
+        return $resultado ? $resultado : null;
+    }
+    static public function obtener_id($person_id){
+        $resultado = DB::select(
+            DB::raw("
+                SELECT
+                u.user_id
+                FROM user_table u
+                JOIN person p ON p.user_id = u.user_id
+                WHERE p.person_id = :person_id
+            "),
+            ["person_id" => $person_id]
+        );
+        // Devolver el resultado directamente o null si no hay resultados
+        return $resultado ? $resultado : null;
+    }
 
 }

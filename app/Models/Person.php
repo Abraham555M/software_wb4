@@ -132,4 +132,33 @@ class Person extends Model
         }
     }
 
+    static public function obtener_status($user_id){
+        $resultado = DB::select(
+            DB::raw("
+                SELECT
+                p.person_status
+                FROM person p
+                JOIN user_table u ON p.user_id = u.user_id
+                WHERE u.user_id = :user_id
+            "),
+            ["user_id" => $user_id]
+        );
+        // Devolver el resultado directamente o null si no hay resultados
+        return $resultado ? $resultado : null;
+    }
+
+    static public function obtener_id($user_id){
+        $resultado = DB::select(
+            DB::raw("
+                SELECT
+                p.person_id
+                FROM person p
+                JOIN user_table u ON p.user_id = u.user_id
+                WHERE u.user_id = :user_id
+            "),
+            ["user_id" => $user_id]
+        );
+        // Devolver el resultado directamente o null si no hay resultados
+        return $resultado ? $resultado : null;
+    }
 }
