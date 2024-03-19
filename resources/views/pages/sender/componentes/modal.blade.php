@@ -16,7 +16,7 @@
                         <div class="form-group">
                             <label>Sender Type Name *</label>
                             <select class="form-control" name="st_id" id="st_id">
-                                <option value="" disabled>Elije un rol</option>
+                                <option value="" disabled>Select a sender</option>
                                 @foreach ($lista_st as $key => $rol)
                                 <option value="{{$rol->st_id}}" >{{$rol->st_name}}</option>
                                 @endforeach

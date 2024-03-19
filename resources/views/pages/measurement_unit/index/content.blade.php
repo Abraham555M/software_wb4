@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titulo','Unidades de Medicion')
+@section('titulo','MEASUREMENT UNIT')
 
 @include("pages.measurement_unit.index.script")
 @include("pages.measurement_unit.index.head")
@@ -14,9 +14,8 @@
             <div class="col-md-12 col-12 layout-spacing">
                 <div class="widget widget-chart-one">
                     <div class="widget-heading">
-                        <h5 class="">Unidades de Medición</h5>
+                        <h5 class="">Measurement Unit</h5>
                         <button class="btn btn-success mb-2 mr-2 btn-registrar"><i data-feather="plus-circle"></i> Crear</button>
-
                     </div>
                     <div class="widget-content">
                         <div class="table-responsive">
@@ -24,10 +23,10 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Codigo</th>
-                                    <th>Grupo</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
+                                    <th>Code</th>
+                                    <th>Group</th>
+                                    <th>Estatus</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

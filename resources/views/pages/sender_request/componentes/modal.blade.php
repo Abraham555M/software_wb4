@@ -16,7 +16,7 @@
                         <div class="form-group">
                             <label>Sender *</label>
                             <select class="form-control" name="sender_id" id="sender_id">
-                                <option value="" disabled>Elije un sender</option>
+                                <option value="" disabled>Select a sender</option>
                                 @foreach ($lista_sender as $key => $rol)
                                 <option value="{{$rol->sender_id}}" >{{$rol->sender_serial}}</option>
                                 @endforeach
@@ -60,7 +60,7 @@
                         <div class="form-group">
                             <label>Sr Status *</label>
                             <select class="form-control" name="psis_sr_status" id="psis_sr_status">
-                                <option value="" disabled>Elije un status</option>
+                                <option value="" disabled>Select a status</option>
                                 @foreach ($psis_sr_status as $key => $rol)
                                 <option value="{{$rol->psis_code}}" >{{$rol->psis_value}}</option>
                                 @endforeach

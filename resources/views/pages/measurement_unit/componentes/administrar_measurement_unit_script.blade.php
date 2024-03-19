@@ -4,7 +4,7 @@ var crud = new crud_administracion();
 
 $(document).ready(function() {
 	crud.iniciar({
-        title: "Unidad de Medicion",
+        title: "Measurement Unit",
         fields: [
             "mu_code",
             "mu_group",

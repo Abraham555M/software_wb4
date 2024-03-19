@@ -28,7 +28,7 @@
                         <div class="form-group">
                             <label>Id Owner *</label>
                             <select class="form-control select2" name="2" id="user_id_owner">
-                                <option value="" disabled>Elije un owner</option>
+                                <option value="" disabled>Select a owner</option>
                                 @foreach ($lista_user_owner as $key => $rol)
                                     <option value="{{$rol->user_id}}">{{$rol->id_name_user}}</option>
                                 @endforeach

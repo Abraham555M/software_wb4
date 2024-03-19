@@ -28,7 +28,7 @@
                                     <th>Decription</th>
                                     <th>Limit Value</th>
                                     <th>Status</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

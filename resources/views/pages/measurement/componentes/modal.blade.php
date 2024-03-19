@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-12 col-md-12" id="sensor-list">
                         <div class="form-group">
-                            <label>Slot Id *</label>
+                            <label>Slot *</label>
                             <select class="form-control" name="slot_id" id="slot_id">
                                 <option value="" disabled>Elije un sensor</option>
                                 @foreach ($slot_list as $key => $p)
@@ -24,7 +24,7 @@
                     </div>
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Measurement Date *</label>
+                            <label>Date *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>
@@ -36,7 +36,7 @@
 
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Measurement Value *</label>
+                            <label>Value *</label>
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text" id="basic-addon5"><i data-feather="clipboard"></i></span>

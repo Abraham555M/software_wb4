@@ -28,7 +28,7 @@
                                     <th>User Name</th>
                                     <th>Group Contador</th>
                                     <th>Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

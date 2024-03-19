@@ -13,9 +13,9 @@
                 <div class="row">
                     <div class="col-12 col-md-6">
                         <div class="form-group">
-                            <label>Block Group Name *</label>
+                            <label>Group Name *</label>
                             <select class="form-control" name="block_group_id" id="block_group_id">
-                                <option value="" disabled>Elije un rol</option>
+                                <option value="" disabled>Select a group</option>
                                 @foreach ($block_group_list as $key => $rol)
                                 <option value="{{$rol->block_group_id}}" >{{$rol->block_group_name}}</option>
                                 @endforeach
@@ -26,7 +26,7 @@
                         <div class="form-group">
                             <label>Block Name *</label>
                             <select class="form-control" name="block_id" id="block_id">
-                                <option value="" disabled>Elije un rol</option>
+                                <option value="" disabled>Select a block</option>
                                 @foreach ($block_list as $key => $rol)
                                 <option value="{{$rol->block_id}}" >{{$rol->block_name}}</option>
                                 @endforeach

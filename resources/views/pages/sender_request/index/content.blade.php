@@ -24,12 +24,12 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Numero Serial</th>
+                                    <th>Serial</th>
                                     <th>User</th>
-                                    <th>Fecha</th>
+                                    <th>Datetime</th>
                                     <th>Header</th>
                                     <th>SR Estatus</th>
-                                    <th>Opciones</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

@@ -47,7 +47,7 @@
                     </div>
                     <div class="col-12 col-md-6" id = 'lista-parameter'>
                         <div class="form-group">
-                            <label>Slot Id *</label>
+                            <label>Slot *</label>
                             <select class="form-control" name="slot_id" id="slot_id">
                                 <option value="" disabled>Elije un parameter</option>
                                 @foreach ($lista_slot as $key => $rol)

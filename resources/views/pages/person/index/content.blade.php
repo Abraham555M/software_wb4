@@ -14,7 +14,7 @@
             <div class="col-md-12 col-12 layout-spacing">
                 <div class="widget widget-chart-one">
                     <div class="widget-heading">
-                        <h5 class="">Personas </h5>
+                        <h5 class="">Person </h5>
                         <button class="btn btn-success mb-2 mr-2 btn-registrar-persona"><i data-feather="plus-circle"></i> Crear</button>
 
                     </div>
@@ -26,13 +26,13 @@
                                     <th>ID</th>
                                     <th>User</th>
                                     <th>Name</th>
-                                    <th>Tipo documento</th>
-                                    <th>Documento</th>
-                                    <th>Numero</th>
-                                    <th>Correo</th>
-                                    <th>Direccion</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
+                                    <th>Document Type</th>
+                                    <th>Document Number</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                    <th>Estatus</th>
+                                    <th>Options</th>
                                 </tr>
                             </thead>
                             </table>

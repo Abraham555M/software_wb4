@@ -26,10 +26,10 @@
                                     <th>ID</th>
                                     <th>SERIAL</th>
                                     <th>BLOCK NAME</th>
-                                    <th>FECHA INSTALACION</th>
-                                    <th>FECHA FINALIZACION</th>
+                                    <th>DATE START</th>
+                                    <th>DATE FINISH</th>
                                     <th>STATUS</th>
-                                    <th>OPCIONES</th>
+                                    <th>OPTIONS</th>
                                 </tr>
                             </thead>
                             </table>
