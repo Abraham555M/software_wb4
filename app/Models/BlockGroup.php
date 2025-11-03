@@ -121,7 +121,6 @@ class BlockGroup extends Model
 
     static public function actualizar_detalle_grupo_byUser ($block_group_id, $block_list, $user_id){
 
-
         try {
             $actualizacion = DB::select(
                 DB::raw("
@@ -172,9 +171,7 @@ class BlockGroup extends Model
 
             return respuesta::error("No se ha podido actualizar los registros del grupo.");
         }
-
         return respuesta::ok();
-
     }
 
     static public function actualizar_byUser ($block_group_id, $data, $user_id){
@@ -205,6 +202,10 @@ class BlockGroup extends Model
         if(empty($block_group_id)){
             return respuesta::error("Datos no validos para la busqueda.");
         }
+        $id_owner = self::obtener_id_owner($user_id);
+        if($user_id != $id_owner){
+            return respuesta::error("No pueden ser iguales");
+        }
 
         $res = self::where("block_group_id", $block_group_id)
                 ->first();
@@ -224,6 +225,19 @@ class BlockGroup extends Model
                 FROM block_group;
             "),
             [ ]
+        );
+    }
+    public function obtener_id_owner($user_id){
+        return DB::select(
+            DB::raw("
+            SELECT
+            SELECT
+            block_group_id,
+            user_id_owner
+            FROM block_group
+            where user_id_owner = :user_id
+            "),
+            ['user_id'=>$user_id]
         );
     }
 

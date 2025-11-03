@@ -26,7 +26,7 @@ Route::group([
     'prefix' => 'estacion',
     'middleware' => 'jwt'
 ], function () {
-    
+
     Route::post('listar', [estacionController::class, 'listar']);
     Route::post('ver/{id}', [estacionController::class, 'ver']);
     Route::post('detalle/{block_id}', [estacionController::class, 'detalle']);
@@ -41,7 +41,7 @@ Route::group([
     'prefix' => 'grupo/estacion',
     'middleware' => 'jwt'
 ], function () {
-    
+
     Route::post('crear', [BlockGroupController::class, 'usuario_crear']);
     Route::put('actualizar', [BlockGroupController::class, 'usuario_actualizar']);
     Route::patch('dar-baja/{block_group_id}', [BlockGroupController::class, 'usuario_dar_baja']);
@@ -49,7 +49,6 @@ Route::group([
     Route::get('ver/{block_group_id}', [BlockGroupController::class, 'usuario_ver']);
     Route::post('listar', [BlockGroupController::class, 'usuario_listar']);
     Route::get('listar-estaciones', [BlockGroupController::class, 'usuario_listar_estaciones']);
-    
 });
 
 
